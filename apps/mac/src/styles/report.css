@@ -1,0 +1,221 @@
+/* Ownership: the result reader (direction 4 "Brief, as a page") — the hero, section chips, tiles, ledger, Pick, end
+   rule, Parley's board card, the card thumbnail, and the §8 document typography. Newsreader is the document's voice (title, headline
+   figure, section and tile headings, Pick amount): never body, labels, chips, buttons or anything Parley says. No italic, no caps.
+   Outline and serif is the lead; fill, elevation, the square and Inter is Parley. */
+.rd, .rd-doc { --serif: "Newsreader", "New York", Georgia, serif; }
+
+/* ---- the pane ---- */
+.rd-pane { background: var(--ground); }
+.rd-reader { flex: 1; min-height: 0; display: flex; flex-direction: column; user-select: text; -webkit-user-select: text; cursor: auto; }
+.rd-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; container: rd / inline-size; }
+/* A stored card in the artifact pane is its own container, so its width (340 to 496) picks the narrow sizes as the reader does. The
+   queries are named: an unnamed one would match whatever container the page sits in (the composer, a place column). */
+.rd-doc { container: rd / inline-size; }
+.rd-opening { padding: 28px 36px; }
+.rd-after { padding: 0 36px 28px; max-width: 100%; }
+.rd-after .fine { margin: 14px 0 0; }
+.rd-after .task-release { margin-top: 16px; }
+.rd-at { margin: 4px 0 0; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+
+/* ---- the hero: one dark surface in both themes, surface 3 fading to surface 1 ---- */
+.rd-hero {
+  padding: 26px 20px 22px; color: var(--ink-1);
+  background: linear-gradient(180deg, var(--s3), var(--s1));
+  box-shadow: inset 0 -1px 0 var(--strong);
+}
+.rd-by { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-3); }
+.rd-by b { font-weight: 500; color: var(--ink-2); }
+.rd-title { margin: 14px 0 0; font: 500 40px/42px var(--serif); letter-spacing: -0.8px; text-wrap: balance; color: var(--ink-1); font-optical-sizing: auto; }
+.rd-lede { max-width: 620px; margin: 12px 0 0; font-size: 16px; line-height: 24px; letter-spacing: -0.2px; color: var(--ink-body); text-wrap: pretty; }
+.rd-hfig { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.rd-hfig-v { font: 500 46px/48px var(--serif); letter-spacing: -1px; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--ink-1); }
+.rd-hfig-q { font-size: 16px; line-height: 24px; letter-spacing: -0.2px; color: var(--ink-2); }
+.rd-hfig-l { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-3); }
+.rd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.rd-chip {
+  display: inline-flex; align-items: baseline; gap: 7px; height: 30px; padding: 0 10px; border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--strong); font-size: 12px; line-height: 30px; font-weight: 500; color: var(--ink-1);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.rd-chip small { font-size: 11px; line-height: 30px; font-weight: 400; letter-spacing: 0.05px; color: var(--ink-3); }
+
+/* ---- sticky section chips ---- */
+.rd-jump { position: sticky; top: 0; z-index: var(--z-sticky); height: 44px; background: var(--ground); box-shadow: 0 1px 0 var(--hair); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.rd-jump::-webkit-scrollbar { display: none; }
+.rd-jump-in { display: flex; align-items: center; gap: 2px; height: 44px; padding: 0 30px; width: max-content; min-width: 100%; }
+.rd-jumpchip {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px;
+  font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-2); white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast);
+}
+.rd-jumpchip:hover { color: var(--ink-1); background: var(--hover); }
+.rd-jumpchip.is-on { background: var(--s2); box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink-1); }
+.rd-sq { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+
+/* ---- the Arranged line ---- */
+.rd-arr { display: flex; align-items: center; gap: 12px; margin: 14px 36px 0; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+.rd-toggle { margin-left: auto; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-2); white-space: nowrap; text-decoration: underline; text-decoration-color: var(--strong); text-underline-offset: 3px; border-radius: 4px; }
+.rd-toggle:hover { color: var(--ink-1); }
+
+/* ---- the lead's page: flat on the ground ---- */
+.rd-body { padding: 6px 36px 28px; }
+.rd-sec { margin-top: 26px; scroll-margin-top: 56px; }
+.rd-sec h2 { margin: 0; font: 500 32px/36px var(--serif); letter-spacing: -0.4px; color: var(--ink-1); }
+.rd-sub { display: flex; align-items: center; gap: 6px; margin: 2px 0 0; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-3); }
+.rd-sub > span + span::before { content: "·"; margin-right: 6px; color: var(--ink-4); }
+.rd-credit { display: inline-flex; align-items: center; gap: 6px; }
+.rd-credit b { font-weight: 500; color: var(--ink-2); }
+.rd-para { margin: 10px 0 0; font-size: 15px; line-height: 24px; letter-spacing: -0.08px; color: var(--ink-body); text-wrap: pretty; overflow-wrap: anywhere; white-space: pre-wrap; }
+.rd-para strong { font-weight: 600; color: var(--ink-1); }
+.rd-para.is-quoted { color: var(--ink-3); }
+.rd-code { font-family: var(--font-mono); font-size: 12px; font-weight: 500; padding: 1px 5px; border-radius: 6px; background: var(--s2); }
+.rd-codeblock { margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--strong); font-family: var(--font-mono); font-size: 12px; line-height: 19px; overflow: auto; white-space: pre; color: var(--ink-body); }
+.rd-written { margin: 14px 0 0; font: 400 15px/24px var(--font-sans); letter-spacing: -0.08px; color: var(--ink-body); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* tiles: a strong outline, radius 12, no fill, no shadow, no header row, no pressed state */
+.rd-tiles { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+.rd-tile { margin: 0; padding: 14px 16px 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--strong); background: none; min-width: 0; }
+.rd-tile-n { display: block; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+.rd-tile h3 { margin: 2px 0 0; font: 500 20px/24px var(--serif); letter-spacing: -0.2px; color: var(--ink-1); }
+.rd-tile p { margin: 4px 0 0; font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-body); text-wrap: pretty; overflow-wrap: anywhere; }
+.rd-plist { margin: 10px 0 0; padding-left: 22px; font-size: 15px; line-height: 24px; color: var(--ink-body); }
+.rd-plist li { margin-top: 4px; overflow-wrap: anywhere; }
+@container rd (min-width: 640px) { .rd-tiles { grid-template-columns: 1fr 1fr; gap: 12px; } .rd-tile h3 { font-size: 19px; line-height: 23px; } }
+
+/* ledger: one outlined tile of rows; the total leaves it as the Pick callout */
+.rd-ledger { margin-top: 14px; padding: 4px 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--strong); }
+.rd-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: baseline; padding: 12px 0; box-shadow: 0 -1px 0 var(--hair); }
+.rd-row:first-child { box-shadow: none; }
+.rd-key { font-size: 14px; line-height: 21px; font-weight: 500; letter-spacing: -0.08px; color: var(--ink-1); overflow-wrap: anywhere; }
+.rd-amt { font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-1); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rd-amt.is-none { color: var(--ink-4); }
+.rd-amt-q { color: var(--ink-2); font-size: 12px; }
+.rd-note { grid-column: 1 / -1; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-3); text-wrap: pretty; overflow-wrap: anywhere; }
+.rd-pick { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px; margin-top: 10px; padding: 14px 16px; border-radius: 12px; background: var(--s2); }
+.rd-pick-k { font-size: 14px; line-height: 21px; font-weight: 600; letter-spacing: -0.1px; color: var(--ink-1); }
+.rd-pick-a { font: 500 30px/34px var(--serif); letter-spacing: -0.5px; font-variant-numeric: lining-nums tabular-nums; color: var(--ink-1); white-space: nowrap; text-align: right; }
+.rd-pick .rd-amt-q { font: 500 12px/16px var(--font-sans); letter-spacing: 0; }
+.rd-table { margin-top: 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--strong); overflow: auto; }
+
+/* the end rule: everything under it is Parley's */
+.rd-end { display: flex; align-items: center; gap: 10px; margin-top: 32px; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+.rd-end::before, .rd-end::after { content: ""; flex: 1; height: 1px; background: var(--strong); }
+
+/* From the board: Parley's card — filled, elevated, the square, Inter only */
+.rd-board { margin-top: 16px; }
+.rd-facts { padding: 0 0 4px; }
+.rd-fhead { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; font-size: 12px; line-height: 16px; font-weight: 500; box-shadow: 0 1px 0 var(--hair); }
+.rd-fhead b { font-weight: 600; white-space: nowrap; }
+.rd-fhead-end { margin-left: auto; font-size: 11px; font-weight: 400; letter-spacing: 0.05px; color: var(--ink-3); }
+.rd-fcap { margin: 0; padding: 8px 12px 2px; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+.rd-fnone { margin: 0; padding: 4px 12px 6px; font-size: 13px; line-height: 19px; color: var(--ink-3); }
+.rd-brow { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 6px 12px; box-shadow: 0 1px 0 var(--hair); font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-body); }
+.rd-brow.is-open { color: var(--ink-2); }
+.rd-brow-n { width: 14px; font-size: 11px; color: var(--ink-3); }
+.rd-brow-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rd-brow-note { display: block; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.rd-brow-w { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-2); }
+.rd-ffoot { margin: 0; padding: 8px 12px 6px; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+
+/* the footer: always on screen */
+.rd-foot { flex: none; background: var(--ground); box-shadow: 0 -1px 0 var(--hair); }
+.rd-foot-row { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 16px 0 24px; }
+.rd-foot-row small { margin-right: auto; min-width: 0; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rd-sendback { display: flex; gap: 8px; padding: 12px 16px 0 24px; }
+
+/* the full reader: a 880 column, centred */
+.rd-full .rd-hero { padding: 36px 0 30px; }
+.rd-full .rd-hero > *, .rd-full .rd-jump-in, .rd-full .rd-body, .rd-full .rd-arr { width: 880px; max-width: calc(100% - 48px); margin-left: auto; margin-right: auto; }
+.rd-full .rd-hero .rd-lede { padding-right: 220px; max-width: 880px; }
+.rd-full .rd-hero > * { box-sizing: border-box; }
+.rd-full .rd-title { margin-top: 18px; font-size: 58px; line-height: 60px; letter-spacing: -1.4px; }
+.rd-full .rd-hfig { margin-top: 22px; }
+.rd-full .rd-hfig-v { font-size: 52px; line-height: 54px; }
+.rd-full .rd-jump-in { padding: 0; min-width: 0; width: 880px; }
+.rd-full .rd-arr { margin-top: 14px; }
+.rd-full .rd-body { padding: 6px 0 28px; }
+.rd-full .rd-cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 40px; align-items: start; }
+.rd-full .rd-col { min-width: 0; }
+.rd-pane[data-full] .rd-after { width: 880px; max-width: calc(100% - 48px); margin: 0 auto; padding: 0 0 28px; }
+.rd-panel .rd-hero { padding: 28px 36px 26px; }
+.rd-panel .rd-title { font-size: 50px; line-height: 52px; letter-spacing: -1.1px; }
+.rd-narrow .rd-hero { padding: 22px 20px; }
+.rd-narrow .rd-body, .rd-narrow .rd-arr { padding-left: 0; padding-right: 0; margin-left: 20px; margin-right: 20px; }
+@container rd (max-width: 560px) {
+  .rd-panel .rd-hero { padding: 24px 20px 22px; }
+  .rd-panel .rd-title { font-size: 40px; line-height: 42px; letter-spacing: -0.8px; }
+  .rd-panel .rd-hfig-v { font-size: 40px; line-height: 42px; }
+  .rd-panel .rd-body { padding-left: 20px; padding-right: 20px; }
+  .rd-panel .rd-arr { margin-left: 20px; margin-right: 20px; }
+  .rd-panel .rd-jump-in { padding: 0 14px; }
+  .rd-after { padding-left: 20px; padding-right: 20px; }
+}
+
+/* ---- the thumbnail card: a real miniature of the page, drawn by the same parts ---- */
+.rt-card { width: 320px; overflow: hidden; }
+.rt-thumb { display: block; width: 100%; padding: 0; text-align: left; overflow: hidden; box-shadow: 0 1px 0 var(--hair); cursor: pointer; background: var(--ground); }
+.rt-thumb:focus-visible { outline-offset: -2px; }
+/* The miniature is the narrow page at 0.81 (393 to 320), written out size by size: no CSS `zoom`, no transform. */
+.rt-mini { width: 320px; pointer-events: none; text-align: left; }
+.rt-mini .rd-hero { padding: 18px 16px; }
+.rt-mini .rd-by { gap: 5px; font-size: 10px; line-height: 13px; }
+.rt-mini .dot { --dot-size: 6px; }
+.rt-mini .rd-title { margin-top: 11px; font-size: 32.5px; line-height: 34px; letter-spacing: -0.65px; }
+.rt-mini .rd-lede { margin-top: 10px; font-size: 13px; line-height: 19.5px; letter-spacing: -0.15px; }
+.rt-mini .rd-hfig { margin-top: 18px; gap: 8px; }
+.rt-mini .rd-hfig-v { font-size: 37.5px; line-height: 39px; letter-spacing: -0.8px; }
+.rt-mini .rd-hfig-q { font-size: 13px; line-height: 19.5px; letter-spacing: -0.15px; }
+.rt-mini .rd-hfig-l { font-size: 10px; line-height: 13px; }
+.rt-mini .rd-chips { margin-top: 13px; gap: 6.5px; }
+.rt-mini .rd-chip { gap: 5.5px; height: 24.5px; padding: 0 8px; border-radius: 6.5px; font-size: 10px; line-height: 24.5px; }
+.rt-mini .rd-chip small { font-size: 9px; line-height: 24.5px; }
+.rt-mini .rd-body { margin: 0; padding: 0 16px 16px; }
+.rt-mini .rd-sec { margin-top: 14.5px; }
+.rt-mini .rd-sec h2 { font-size: 26px; line-height: 29.5px; letter-spacing: -0.35px; }
+.rt-mini .rd-tiles { margin-top: 11.5px; gap: 8px; }
+.rt-mini .rd-tile { padding: 11.5px 13px 13px; border-radius: 10px; }
+.rt-mini .rd-tile-n { font-size: 9px; line-height: 11.5px; }
+.rt-mini .rd-tile h3 { margin-top: 1.5px; font-size: 16.3px; line-height: 19.5px; letter-spacing: -0.15px; }
+.rt-mini .rd-tile p { margin-top: 3px; font-size: 11.4px; line-height: 17px; }
+.rt-mini .rd-para { margin-top: 8px; font-size: 12.2px; line-height: 19.5px; }
+.rt-skel { height: 190px; background: linear-gradient(180deg, var(--s3), var(--s1)); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.rt-skel i { display: block; height: 12px; border-radius: 6px; background: var(--strong); }
+.rt-skel i:nth-child(2) { width: 62%; }
+.rt-meta { padding: 10px 12px 0; }
+.rt-meta b { display: block; font-size: 14px; line-height: 21px; font-weight: 600; letter-spacing: -0.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt-meta small { display: block; margin-top: 1px; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+.rt-acts { display: flex; gap: 8px; padding: 10px 12px 12px; }
+.rt-acts > button { flex: 1; }
+.rt-say { margin: 0 0 8px; font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-body); }
+.rt-say b { font-weight: 600; color: var(--ink-1); }
+.rt-say .dot { margin: 0 6px 1px 0; }
+.rt-say.is-quiet { color: var(--ink-2); }
+
+/* ---- a stored result card in the artifact pane: the hero and chip bar run to the pane's edges and the lead's page lines up with
+   Parley's blocks under it (the pane already pads 16 and the document 4, so the reader's own insets would double) ---- */
+.doc-view.is-report .rd-hero { margin: -20px -20px 0; padding-left: 20px; padding-right: 20px; }
+.doc-view.is-report .rd-jump { top: -16px; margin: 0 -20px; }
+.doc-view.is-report .rd-jump-in { padding: 0 20px; }
+.doc-view.is-report .rd-body, .doc-view.is-report .rd-arr { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+
+/* ---- §8: documents read like pages ---- */
+.rd-doc-hero { margin: 0; }
+.pane-body.is-doc .rd-doc-hero { margin: -16px -16px 18px; }
+.json-view { padding: 16px; }
+.json-view .rd-arr { margin: 0 0 12px; }
+.csv-view .rd-doc-hero { margin-bottom: 0; }
+.rd-doc-hero .rd-hero { padding: 24px 20px 22px; }
+.rd-doc-hero .rd-title { font-size: 40px; line-height: 42px; }
+.doc-view.is-paged .doc-prose h1, .doc-view.is-paged .doc-prose h2 { font: 500 28px/32px var(--serif); letter-spacing: -0.4px; color: var(--ink-1); }
+.doc-view.is-paged .doc-prose h3 { font: 500 20px/24px var(--serif); letter-spacing: -0.2px; color: var(--ink-1); }
+.doc-view.is-paged .doc-prose h4, .doc-view.is-paged .doc-prose h5, .doc-view.is-paged .doc-prose h6 { font-size: 14px; line-height: 21px; font-weight: 600; color: var(--ink-1); }
+.doc-view.is-paged .doc-prose, .doc-view.is-paged .block-text { font-size: 15px; line-height: 24px; text-wrap: pretty; }
+.doc-view.is-paged .block-sec { font: 500 28px/32px var(--serif); letter-spacing: -0.4px; }
+.json-lines { margin: 0; padding: 4px 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--strong); }
+.json-line { display: grid; grid-template-columns: minmax(96px, 0.42fr) 1fr; gap: 4px 16px; padding: 10px 0; box-shadow: 0 -1px 0 var(--hair); }
+.json-line:first-child { box-shadow: none; }
+.json-line dt { margin: 0; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-3); overflow-wrap: anywhere; }
+.json-line dd { margin: 0; font-size: 13px; line-height: 19px; color: var(--ink-1); overflow-wrap: anywhere; user-select: text; }
+.csv-chips { display: flex; gap: 8px; padding: 12px 16px 0; }
+.csv-chips .rd-chip { color: var(--ink-1); }
+.bt td.is-num, .bt th.is-num { text-align: right; font-variant-numeric: tabular-nums; }

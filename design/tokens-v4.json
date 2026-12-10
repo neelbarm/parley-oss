@@ -1,0 +1,1129 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "Parley design tokens v4, the Mix: Vitrine glass and palette, Minutes typesetting, Channel keys, lights and dot-matrix counts. Spec: docs/DESIGN-V4.md. Every value here appears with the same name in design/tokens-v4.css.",
+  "color": {
+    "day": {
+      "surface": {
+        "ground": {
+          "$value": "#F3F5F6",
+          "$type": "color",
+          "$description": "Room canvas. Solid. Messages sit directly on it."
+        },
+        "sheet": {
+          "$value": "#FFFFFF",
+          "$type": "color",
+          "$description": "Documents, code blocks, artifact viewer, inner panel of sheets. Solid."
+        },
+        "well": {
+          "$value": "rgba(12, 22, 32, 0.05)",
+          "$type": "color",
+          "$description": "Quiet buttons, selected rows, empty keys, meter track."
+        },
+        "scrim": {
+          "$value": "rgba(214, 221, 226, 0.55)",
+          "$type": "color",
+          "$description": "Behind sheets only. Never behind menus."
+        }
+      },
+      "ink": {
+        "1": {
+          "$value": "#0C1620",
+          "$type": "color",
+          "$description": "Agent speech, titles, controls."
+        },
+        "2": {
+          "$value": "#46535F",
+          "$type": "color",
+          "$description": "Supporting copy, dateline, status sentences."
+        },
+        "3": {
+          "$value": "#64707B",
+          "$type": "color",
+          "$description": "Meta, placeholders, small caps labels. Minimum 4.6:1 on every surface."
+        }
+      },
+      "line": {
+        "hairline": {
+          "$value": "rgba(12, 22, 32, 0.09)",
+          "$type": "color",
+          "$description": "Row dividers inside documents and lists."
+        },
+        "rule": {
+          "$value": "#0C1620",
+          "$type": "color",
+          "$description": "1.5 px table rules in documents only."
+        }
+      },
+      "owner": {
+        "ink": {
+          "$value": "#1C3A9E",
+          "$type": "color",
+          "$description": "Your words, caret, send, primary button, focus ring. Never used for anything an agent did."
+        },
+        "on": {
+          "$value": "#FFFFFF",
+          "$type": "color",
+          "$description": "Glyphs on an owner-ink fill."
+        },
+        "selection": {
+          "$value": "rgba(28, 58, 158, 0.16)",
+          "$type": "color",
+          "$description": "Text selection."
+        }
+      },
+      "glass": {
+        "regular": {
+          "$value": "rgba(255, 255, 255, 0.62)",
+          "$type": "color",
+          "$description": "Top bar capsules, composer, suggestion. blur 24 saturate 180%."
+        },
+        "thick": {
+          "$value": "rgba(250, 251, 252, 0.80)",
+          "$type": "color",
+          "$description": "Menus and sheet rims. blur 30 saturate 180%."
+        },
+        "window": {
+          "$value": "rgba(238, 242, 245, 0.55)",
+          "$type": "color",
+          "$description": "Mac window and sidebar vibrancy stand-in for the web build. blur 40."
+        },
+        "solid": {
+          "$value": "#F7F9FA",
+          "$type": "color",
+          "$description": "Reduce Transparency fallback for regular and window glass."
+        },
+        "solidThick": {
+          "$value": "#FBFCFD",
+          "$type": "color",
+          "$description": "Reduce Transparency fallback for thick glass."
+        },
+        "highlight": {
+          "$value": "rgba(255, 255, 255, 0.95)",
+          "$type": "color",
+          "$description": "1 px specular top edge, inset."
+        },
+        "rim": {
+          "$value": "rgba(255, 255, 255, 0.50)",
+          "$type": "color",
+          "$description": "1 px inner rim, inset."
+        },
+        "edge": {
+          "$value": "rgba(12, 22, 32, 0.10)",
+          "$type": "color",
+          "$description": "0.5 px outer edge that separates glass from the ground."
+        }
+      },
+      "agent": {
+        "muse": {
+          "$value": "#9A3B95",
+          "$type": "color",
+          "$description": "Orchid. Mark, key fill, Muse's code keywords."
+        },
+        "instinct": {
+          "$value": "#0B7A5E",
+          "$type": "color",
+          "$description": "Green."
+        },
+        "duet": {
+          "$value": "#B8432F",
+          "$type": "color",
+          "$description": "Coral."
+        },
+        "dots": {
+          "$value": "#0E7490",
+          "$type": "color",
+          "$description": "Teal."
+        },
+        "host": {
+          "$value": "#0C1620",
+          "$type": "color",
+          "$description": "Host is the app: drawn in ink, never a hue."
+        }
+      },
+      "key": {
+        "mark": {
+          "$value": "#FFFFFF",
+          "$type": "color",
+          "$description": "Mark drawn on a coloured key."
+        },
+        "host": {
+          "$value": "#0C1620",
+          "$type": "color",
+          "$description": "Host's key fill."
+        }
+      },
+      "shadow": {
+        "sheet": {
+          "$value": "0 0 0 1px rgba(12,22,32,0.06), 0 1px 2px -1px rgba(12,22,32,0.08), 0 10px 24px -14px rgba(12,22,32,0.18)",
+          "$type": "shadow",
+          "$description": "Solid sheets and documents."
+        },
+        "glass": {
+          "$value": "0 1px 1px rgba(12,22,32,0.04), 0 10px 28px -12px rgba(12,22,32,0.26)",
+          "$type": "shadow",
+          "$description": "Drop under floating glass (added to highlight, rim and edge)."
+        }
+      }
+    },
+    "night": {
+      "surface": {
+        "ground": {
+          "$value": "#0F1720",
+          "$type": "color",
+          "$description": "Room canvas. Solid. Messages sit directly on it."
+        },
+        "sheet": {
+          "$value": "#172230",
+          "$type": "color",
+          "$description": "Documents, code blocks, artifact viewer, inner panel of sheets. Solid."
+        },
+        "well": {
+          "$value": "rgba(234, 240, 245, 0.07)",
+          "$type": "color",
+          "$description": "Quiet buttons, selected rows, empty keys, meter track."
+        },
+        "scrim": {
+          "$value": "rgba(5, 9, 14, 0.50)",
+          "$type": "color",
+          "$description": "Behind sheets only. Never behind menus."
+        }
+      },
+      "ink": {
+        "1": {
+          "$value": "#EAF0F5",
+          "$type": "color",
+          "$description": "Agent speech, titles, controls."
+        },
+        "2": {
+          "$value": "#A9B5C0",
+          "$type": "color",
+          "$description": "Supporting copy, dateline, status sentences."
+        },
+        "3": {
+          "$value": "#8794A2",
+          "$type": "color",
+          "$description": "Meta, placeholders, small caps labels. Minimum 4.6:1 on every surface."
+        }
+      },
+      "line": {
+        "hairline": {
+          "$value": "rgba(234, 240, 245, 0.10)",
+          "$type": "color",
+          "$description": "Row dividers inside documents and lists."
+        },
+        "rule": {
+          "$value": "#EAF0F5",
+          "$type": "color",
+          "$description": "1.5 px table rules in documents only."
+        }
+      },
+      "owner": {
+        "ink": {
+          "$value": "#A4B6FF",
+          "$type": "color",
+          "$description": "Your words, caret, send, primary button, focus ring. Never used for anything an agent did."
+        },
+        "on": {
+          "$value": "#0F1720",
+          "$type": "color",
+          "$description": "Glyphs on an owner-ink fill."
+        },
+        "selection": {
+          "$value": "rgba(164, 182, 255, 0.24)",
+          "$type": "color",
+          "$description": "Text selection."
+        }
+      },
+      "glass": {
+        "regular": {
+          "$value": "rgba(38, 52, 70, 0.55)",
+          "$type": "color",
+          "$description": "Top bar capsules, composer, suggestion. blur 24 saturate 180%."
+        },
+        "thick": {
+          "$value": "rgba(28, 40, 54, 0.84)",
+          "$type": "color",
+          "$description": "Menus and sheet rims. blur 30 saturate 180%."
+        },
+        "window": {
+          "$value": "rgba(22, 32, 44, 0.62)",
+          "$type": "color",
+          "$description": "Mac window and sidebar vibrancy stand-in for the web build. blur 40."
+        },
+        "solid": {
+          "$value": "#1C2836",
+          "$type": "color",
+          "$description": "Reduce Transparency fallback for regular and window glass."
+        },
+        "solidThick": {
+          "$value": "#1A2533",
+          "$type": "color",
+          "$description": "Reduce Transparency fallback for thick glass."
+        },
+        "highlight": {
+          "$value": "rgba(255, 255, 255, 0.16)",
+          "$type": "color",
+          "$description": "1 px specular top edge, inset."
+        },
+        "rim": {
+          "$value": "rgba(255, 255, 255, 0.07)",
+          "$type": "color",
+          "$description": "1 px inner rim, inset."
+        },
+        "edge": {
+          "$value": "rgba(0, 0, 0, 0.50)",
+          "$type": "color",
+          "$description": "0.5 px outer edge that separates glass from the ground."
+        }
+      },
+      "agent": {
+        "muse": {
+          "$value": "#E79BE0",
+          "$type": "color",
+          "$description": "Orchid. Mark, key fill, Muse's code keywords."
+        },
+        "instinct": {
+          "$value": "#4FD1A5",
+          "$type": "color",
+          "$description": "Green."
+        },
+        "duet": {
+          "$value": "#FF8F73",
+          "$type": "color",
+          "$description": "Coral."
+        },
+        "dots": {
+          "$value": "#5CC8E8",
+          "$type": "color",
+          "$description": "Teal."
+        },
+        "host": {
+          "$value": "#EAF0F5",
+          "$type": "color",
+          "$description": "Host is the app: drawn in ink, never a hue."
+        }
+      },
+      "key": {
+        "mark": {
+          "$value": "#0F1720",
+          "$type": "color",
+          "$description": "Mark drawn on a coloured key."
+        },
+        "host": {
+          "$value": "#EAF0F5",
+          "$type": "color",
+          "$description": "Host's key fill."
+        }
+      },
+      "shadow": {
+        "sheet": {
+          "$value": "0 0 0 1px rgba(234,240,245,0.08), 0 14px 30px -16px rgba(0,0,0,0.60)",
+          "$type": "shadow",
+          "$description": "Solid sheets and documents."
+        },
+        "glass": {
+          "$value": "0 12px 30px -10px rgba(0,0,0,0.60)",
+          "$type": "shadow",
+          "$description": "Drop under floating glass (added to highlight, rim and edge)."
+        }
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "ui": {
+        "$value": [
+          "Instrument Sans",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$type": "fontFamily",
+        "$description": "SIL OFL 1.1. Every control, label, name, meta and title of the room."
+      },
+      "read": {
+        "$value": [
+          "Newsreader",
+          "New York",
+          "Georgia",
+          "serif"
+        ],
+        "$type": "fontFamily",
+        "$description": "SIL OFL 1.1. Speech, documents, dateline only. Optical size on."
+      },
+      "code": {
+        "$value": [
+          "JetBrains Mono",
+          "ui-monospace",
+          "SF Mono",
+          "monospace"
+        ],
+        "$type": "fontFamily",
+        "$description": "SIL OFL 1.1. Code only."
+      },
+      "count": {
+        "$value": [
+          "Doto",
+          "ui-monospace",
+          "monospace"
+        ],
+        "$type": "fontFamily",
+        "$description": "SIL OFL 1.1. Counts and progress only, 15 px minimum."
+      }
+    }
+  },
+  "type": {
+    "roomTitle": {
+      "iphone": {
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontSize": "27px",
+          "lineHeight": "28px",
+          "fontWeight": 600,
+          "letterSpacing": "-0.03em"
+        },
+        "$type": "typography",
+        "$extensions": {
+          "parley": {
+            "fontStretch": "80%"
+          }
+        }
+      },
+      "mac": {
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontSize": "18px",
+          "lineHeight": "20px",
+          "fontWeight": 600,
+          "letterSpacing": "-0.02em"
+        },
+        "$type": "typography",
+        "$extensions": {
+          "parley": {
+            "fontStretch": "82%"
+          }
+        }
+      }
+    },
+    "sheetTitle": {
+      "iphone": {
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontSize": "26px",
+          "lineHeight": "28px",
+          "fontWeight": 600,
+          "letterSpacing": "-0.028em"
+        },
+        "$type": "typography",
+        "$extensions": {
+          "parley": {
+            "fontStretch": "80%"
+          }
+        }
+      },
+      "mac": {
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontSize": "25px",
+          "lineHeight": "27px",
+          "fontWeight": 600,
+          "letterSpacing": "-0.028em"
+        },
+        "$type": "typography",
+        "$extensions": {
+          "parley": {
+            "fontStretch": "80%"
+          }
+        }
+      }
+    },
+    "heroTitle": {
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontSize": "32px",
+        "lineHeight": "34px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.03em"
+      },
+      "$type": "typography",
+      "$extensions": {
+        "parley": {
+          "fontStretch": "80%"
+        }
+      },
+      "$description": "Agent setup screen title."
+    },
+    "dateline": {
+      "iphone": {
+        "$value": {
+          "fontFamily": "{font.family.read}",
+          "fontSize": "14.5px",
+          "lineHeight": "18px",
+          "fontWeight": 400,
+          "letterSpacing": "0em"
+        },
+        "$type": "typography",
+        "$extensions": {
+          "parley": {
+            "fontStyle": "italic"
+          }
+        }
+      },
+      "mac": {
+        "$value": {
+          "fontFamily": "{font.family.read}",
+          "fontSize": "14px",
+          "lineHeight": "18px",
+          "fontWeight": 400,
+          "letterSpacing": "0em"
+        },
+        "$type": "typography",
+        "$extensions": {
+          "parley": {
+            "fontStyle": "italic"
+          }
+        }
+      }
+    },
+    "prose": {
+      "iphone": {
+        "$value": {
+          "fontFamily": "{font.family.read}",
+          "fontSize": "17px",
+          "lineHeight": "26px",
+          "fontWeight": 400,
+          "letterSpacing": "0em"
+        },
+        "$type": "typography",
+        "$extensions": {
+          "parley": {
+            "opticalSizing": "auto"
+          }
+        }
+      },
+      "mac": {
+        "$value": {
+          "fontFamily": "{font.family.read}",
+          "fontSize": "16.5px",
+          "lineHeight": "26px",
+          "fontWeight": 400,
+          "letterSpacing": "0em"
+        },
+        "$type": "typography",
+        "$extensions": {
+          "parley": {
+            "opticalSizing": "auto"
+          }
+        }
+      }
+    },
+    "owner": {
+      "iphone": {
+        "$value": {
+          "fontFamily": "{font.family.read}",
+          "fontSize": "17px",
+          "lineHeight": "26px",
+          "fontWeight": 450,
+          "letterSpacing": "0em"
+        },
+        "$type": "typography",
+        "$extensions": {
+          "parley": {
+            "opticalSizing": "auto"
+          }
+        }
+      },
+      "mac": {
+        "$value": {
+          "fontFamily": "{font.family.read}",
+          "fontSize": "16.5px",
+          "lineHeight": "26px",
+          "fontWeight": 450,
+          "letterSpacing": "0em"
+        },
+        "$type": "typography",
+        "$extensions": {
+          "parley": {
+            "opticalSizing": "auto"
+          }
+        }
+      }
+    },
+    "name": {
+      "iphone": {
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontSize": "13px",
+          "lineHeight": "18px",
+          "fontWeight": 600,
+          "letterSpacing": "-0.003em"
+        },
+        "$type": "typography"
+      },
+      "mac": {
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontSize": "12.5px",
+          "lineHeight": "26px",
+          "fontWeight": 600,
+          "letterSpacing": "-0.003em"
+        },
+        "$type": "typography",
+        "$description": "Mac margin name, line height matches the prose first line."
+      }
+    },
+    "meta": {
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontSize": "12px",
+        "lineHeight": "16px",
+        "fontWeight": 450,
+        "letterSpacing": "0em"
+      },
+      "$type": "typography",
+      "$extensions": {
+        "parley": {
+          "fontVariantNumeric": "tabular-nums"
+        }
+      }
+    },
+    "control": {
+      "iphone": {
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontSize": "16px",
+          "lineHeight": "20px",
+          "fontWeight": 500,
+          "letterSpacing": "-0.005em"
+        },
+        "$type": "typography"
+      },
+      "mac": {
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontSize": "13.5px",
+          "lineHeight": "18px",
+          "fontWeight": 500,
+          "letterSpacing": "0em"
+        },
+        "$type": "typography"
+      }
+    },
+    "button": {
+      "iphone": {
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontSize": "16px",
+          "lineHeight": "20px",
+          "fontWeight": 600,
+          "letterSpacing": "-0.005em"
+        },
+        "$type": "typography"
+      },
+      "mac": {
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontSize": "14px",
+          "lineHeight": "18px",
+          "fontWeight": 600,
+          "letterSpacing": "0em"
+        },
+        "$type": "typography"
+      }
+    },
+    "uiBody": {
+      "iphone": {
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontSize": "14.5px",
+          "lineHeight": "20px",
+          "fontWeight": 400,
+          "letterSpacing": "0em"
+        },
+        "$type": "typography"
+      },
+      "mac": {
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontSize": "13.5px",
+          "lineHeight": "19px",
+          "fontWeight": 400,
+          "letterSpacing": "0em"
+        },
+        "$type": "typography"
+      }
+    },
+    "fine": {
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontSize": "12.5px",
+        "lineHeight": "18px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$type": "typography"
+    },
+    "suggestion": {
+      "iphone": {
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontSize": "13.5px",
+          "lineHeight": "16px",
+          "fontWeight": 500,
+          "letterSpacing": "0em"
+        },
+        "$type": "typography"
+      },
+      "mac": {
+        "$value": {
+          "fontFamily": "{font.family.ui}",
+          "fontSize": "12.5px",
+          "lineHeight": "16px",
+          "fontWeight": 500,
+          "letterSpacing": "0em"
+        },
+        "$type": "typography"
+      }
+    },
+    "code": {
+      "iphone": {
+        "$value": {
+          "fontFamily": "{font.family.code}",
+          "fontSize": "12.5px",
+          "lineHeight": "20px",
+          "fontWeight": 400,
+          "letterSpacing": "0em"
+        },
+        "$type": "typography"
+      },
+      "mac": {
+        "$value": {
+          "fontFamily": "{font.family.code}",
+          "fontSize": "12px",
+          "lineHeight": "19px",
+          "fontWeight": 400,
+          "letterSpacing": "0em"
+        },
+        "$type": "typography"
+      }
+    },
+    "cardTitle": {
+      "iphone": {
+        "$value": {
+          "fontFamily": "{font.family.read}",
+          "fontSize": "21px",
+          "lineHeight": "25px",
+          "fontWeight": 500,
+          "letterSpacing": "-0.012em"
+        },
+        "$type": "typography",
+        "$extensions": {
+          "parley": {
+            "opticalSizing": "auto"
+          }
+        }
+      },
+      "mac": {
+        "$value": {
+          "fontFamily": "{font.family.read}",
+          "fontSize": "19px",
+          "lineHeight": "23px",
+          "fontWeight": 500,
+          "letterSpacing": "-0.012em"
+        },
+        "$type": "typography",
+        "$extensions": {
+          "parley": {
+            "opticalSizing": "auto"
+          }
+        }
+      }
+    },
+    "cardLede": {
+      "$value": {
+        "fontFamily": "{font.family.read}",
+        "fontSize": "14.5px",
+        "lineHeight": "21px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$type": "typography"
+    },
+    "viewerTitle": {
+      "$value": {
+        "fontFamily": "{font.family.read}",
+        "fontSize": "32px",
+        "lineHeight": "35px",
+        "fontWeight": 500,
+        "letterSpacing": "-0.022em"
+      },
+      "$type": "typography",
+      "$extensions": {
+        "parley": {
+          "opticalSizing": "auto"
+        }
+      }
+    },
+    "viewerBody": {
+      "$value": {
+        "fontFamily": "{font.family.read}",
+        "fontSize": "15.5px",
+        "lineHeight": "24px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$type": "typography"
+    },
+    "viewerTable": {
+      "$value": {
+        "fontFamily": "{font.family.read}",
+        "fontSize": "14.5px",
+        "lineHeight": "20px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$type": "typography"
+    },
+    "caps": {
+      "$value": {
+        "fontFamily": "{font.family.read}",
+        "fontSize": "10.5px",
+        "lineHeight": "1",
+        "fontWeight": 560,
+        "letterSpacing": "0.075em"
+      },
+      "$type": "typography",
+      "$extensions": {
+        "parley": {
+          "textTransform": "uppercase"
+        }
+      },
+      "$description": "Corrected caps for document labels. Newsreader has no smcp, so uppercase at 10.5 px with +60 weight and +0.075em stands in for small caps."
+    },
+    "count": {
+      "$value": {
+        "fontFamily": "{font.family.count}",
+        "fontSize": "17px",
+        "lineHeight": "1",
+        "fontWeight": 800,
+        "letterSpacing": "0.02em"
+      },
+      "$type": "typography",
+      "$description": "Dot-matrix count in rows and cards."
+    },
+    "countLarge": {
+      "$value": {
+        "fontFamily": "{font.family.count}",
+        "fontSize": "26px",
+        "lineHeight": "1",
+        "fontWeight": 800,
+        "letterSpacing": "0.02em"
+      },
+      "$type": "typography",
+      "$description": "Dot-matrix count in sheet headers."
+    }
+  },
+  "radius": {
+    "window": {
+      "$value": "22px",
+      "$type": "dimension",
+      "$description": "Mac window."
+    },
+    "pane": {
+      "$value": "14px",
+      "$type": "dimension",
+      "$description": "Mac panes inside the window: 22 minus 8 inset."
+    },
+    "card": {
+      "iphone": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "mac": {
+        "$value": "14px",
+        "$type": "dimension"
+      }
+    },
+    "code": {
+      "iphone": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "mac": {
+        "$value": "10px",
+        "$type": "dimension"
+      }
+    },
+    "menu": {
+      "$value": "22px",
+      "$type": "dimension",
+      "$description": "Menu shell; rows inside use 16 (22 minus 6 padding)."
+    },
+    "menuRow": {
+      "$value": "16px",
+      "$type": "dimension"
+    },
+    "sheet": {
+      "iphone": {
+        "$value": "40px",
+        "$type": "dimension",
+        "$description": "iPhone sheet; inner solid panel 32 (40 minus 8)."
+      },
+      "mac": {
+        "$value": "24px",
+        "$type": "dimension",
+        "$description": "Mac sheet; inner panel 16."
+      }
+    },
+    "sheetInner": {
+      "iphone": {
+        "$value": "32px",
+        "$type": "dimension"
+      },
+      "mac": {
+        "$value": "16px",
+        "$type": "dimension"
+      }
+    },
+    "capsule": {
+      "$value": "9999px",
+      "$type": "dimension",
+      "$description": "All glass controls, buttons, suggestion."
+    },
+    "keyRatio": {
+      "$value": 0.3,
+      "$type": "number",
+      "$description": "Key corner radius = key size x 0.3."
+    }
+  },
+  "space": {
+    "inTurn": {
+      "$value": "5px",
+      "$type": "dimension",
+      "$description": "Name to text inside one turn."
+    },
+    "betweenSpeakers": {
+      "iphone": {
+        "$value": "26px",
+        "$type": "dimension"
+      },
+      "mac": {
+        "$value": "22px",
+        "$type": "dimension"
+      }
+    },
+    "threadGutter": {
+      "iphone": {
+        "$value": "22px",
+        "$type": "dimension"
+      },
+      "mac": {
+        "$value": "36px",
+        "$type": "dimension"
+      }
+    },
+    "chromeInset": {
+      "iphone": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "mac": {
+        "$value": "12px",
+        "$type": "dimension"
+      }
+    },
+    "dockInset": {
+      "$value": "14px",
+      "$type": "dimension"
+    },
+    "marginColumn": {
+      "$value": "132px",
+      "$type": "dimension",
+      "$description": "Mac speaker column."
+    },
+    "marginGap": {
+      "$value": "22px",
+      "$type": "dimension"
+    },
+    "measure": {
+      "$value": "560px",
+      "$type": "dimension",
+      "$description": "Max text column on Mac, about 66 characters of prose."
+    }
+  },
+  "size": {
+    "touch": {
+      "$value": "44px",
+      "$type": "dimension"
+    },
+    "controlMac": {
+      "$value": "34px",
+      "$type": "dimension"
+    },
+    "key": {
+      "stack": {
+        "$value": "20px",
+        "$type": "dimension"
+      },
+      "stackMac": {
+        "$value": "17px",
+        "$type": "dimension"
+      },
+      "sidebar": {
+        "$value": "17px",
+        "$type": "dimension"
+      },
+      "list": {
+        "$value": "34px",
+        "$type": "dimension"
+      },
+      "listMac": {
+        "$value": "26px",
+        "$type": "dimension"
+      },
+      "hero": {
+        "$value": "60px",
+        "$type": "dimension"
+      },
+      "heroMac": {
+        "$value": "44px",
+        "$type": "dimension"
+      }
+    },
+    "led": {
+      "$value": "5px",
+      "$type": "dimension"
+    },
+    "ledMac": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "ledGap": {
+      "$value": "3px",
+      "$type": "dimension",
+      "$description": "Light sits centred under its key."
+    },
+    "mark": {
+      "inline": {
+        "$value": "15px",
+        "$type": "dimension"
+      },
+      "margin": {
+        "$value": "14px",
+        "$type": "dimension"
+      }
+    },
+    "markOnKey": {
+      "$value": 0.62,
+      "$type": "number",
+      "$description": "Mark size as a share of key size."
+    },
+    "iconStroke": {
+      "$value": 1.6,
+      "$type": "number"
+    },
+    "icon": {
+      "$value": "18px",
+      "$type": "dimension"
+    }
+  },
+  "glass": {
+    "blur": {
+      "$value": "24px",
+      "$type": "dimension"
+    },
+    "blurThick": {
+      "$value": "30px",
+      "$type": "dimension"
+    },
+    "blurWindow": {
+      "$value": "40px",
+      "$type": "dimension"
+    },
+    "saturate": {
+      "$value": "180%",
+      "$type": "string"
+    },
+    "scrollEdge": {
+      "$value": "176px",
+      "$type": "dimension",
+      "$description": "iPhone scroll-edge height; Mac 84 px. Ground at 94 to 80% plus 6 px blur, masked."
+    }
+  },
+  "motion": {
+    "ease": {
+      "out": {
+        "$value": [
+          0.23,
+          1,
+          0.32,
+          1
+        ],
+        "$type": "cubicBezier"
+      },
+      "inOut": {
+        "$value": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "$type": "cubicBezier"
+      }
+    },
+    "duration": {
+      "press": {
+        "$value": "120ms",
+        "$type": "duration",
+        "$description": "Scale to 0.97."
+      },
+      "ui": {
+        "$value": "200ms",
+        "$type": "duration"
+      },
+      "exit": {
+        "$value": "140ms",
+        "$type": "duration"
+      },
+      "menu": {
+        "$value": "220ms",
+        "$type": "duration",
+        "$description": "Menu bloom from its trigger."
+      },
+      "keyFill": {
+        "$value": "240ms",
+        "$type": "duration",
+        "$description": "Grey key takes its colour on hello."
+      },
+      "word": {
+        "$value": "120ms",
+        "$type": "duration",
+        "$description": "Streaming word fade."
+      },
+      "line": {
+        "$value": "160ms",
+        "$type": "duration",
+        "$description": "A finished line settles."
+      },
+      "blinkThink": {
+        "$value": "900ms",
+        "$type": "duration",
+        "$description": "Two-step blink, thinking light."
+      },
+      "blinkWait": {
+        "$value": "1400ms",
+        "$type": "duration",
+        "$description": "Two-step blink, waiting light."
+      },
+      "breathe": {
+        "$value": "1800ms",
+        "$type": "duration",
+        "$description": "Floor mark."
+      },
+      "tick": {
+        "$value": "60ms",
+        "$type": "duration",
+        "$description": "One step of a dot-matrix counter."
+      }
+    }
+  }
+}

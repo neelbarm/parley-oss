@@ -1,0 +1,243 @@
+/* Parley design tokens v5: additions and changes on top of design/tokens-v4.css. Import v4 first, then this file.
+   Generated alongside design/tokens-v5.json; the two match name for name.
+   Changed from v4: --space-in-turn (5 to 4), --space-between-speakers-iphone (26 to 18), --space-between-speakers-mac (22 to 18).
+   No longer used by v5: --space-margin-column, --space-margin-gap, --size-mark-margin. */
+
+:root {
+  --color-day-slip-muse: #F5E8F6;
+  --color-day-slip-instinct: #E3F2E7;
+  --color-day-slip-duet: #FBEAE2;
+  --color-day-slip-dots: #E1EEF8;
+  --color-day-slip-host: #FFFFFF;
+  --color-day-slip-owner: #1C3A9E;
+  --color-day-slip-edge-muse: #DDB9DE;
+  --color-day-slip-edge-instinct: #A9D3B8;
+  --color-day-slip-edge-duet: #EBBFAE;
+  --color-day-slip-edge-dots: #A8CBE3;
+  --color-day-slip-edge-host: rgba(12, 22, 32, 0.12);
+  --color-day-slip-quote-agent: rgba(12, 22, 32, 0.055);
+  --color-day-slip-quote-owner: rgba(255, 255, 255, 0.14);
+  --color-day-owner-on-soft: rgba(255, 255, 255, 0.78);
+  --color-night-slip-muse: #33284A;
+  --color-night-slip-instinct: #173B32;
+  --color-night-slip-duet: #43281F;
+  --color-night-slip-dots: #153650;
+  --color-night-slip-host: #1B2838;
+  --color-night-slip-owner: #A4B6FF;
+  --color-night-slip-edge-muse: #5C447A;
+  --color-night-slip-edge-instinct: #27614F;
+  --color-night-slip-edge-duet: #754535;
+  --color-night-slip-edge-dots: #245A80;
+  --color-night-slip-edge-host: rgba(234, 240, 245, 0.14);
+  --color-night-slip-quote-agent: rgba(234, 240, 245, 0.08);
+  --color-night-slip-quote-owner: rgba(15, 23, 32, 0.12);
+  --color-night-owner-on-soft: rgba(15, 23, 32, 0.74);
+  --type-slip-prose-iphone-family: var(--font-family-read);
+  --type-slip-prose-iphone-size: 17px;
+  --type-slip-prose-iphone-leading: 25px;
+  --type-slip-prose-iphone-weight: 400;
+  --type-slip-prose-mac-family: var(--font-family-read);
+  --type-slip-prose-mac-size: 16.5px;
+  --type-slip-prose-mac-leading: 25px;
+  --type-slip-prose-mac-weight: 400;
+  --type-slip-quote-family: var(--font-family-read);
+  --type-slip-quote-size: 14px;
+  --type-slip-quote-leading: 20px;
+  --type-slip-quote-weight: 400;
+  --type-tab-label-family: var(--font-family-ui);
+  --type-tab-label-size: 10.5px;
+  --type-tab-label-leading: 12px;
+  --type-tab-label-weight: 600;
+  --type-section-label-family: var(--font-family-ui);
+  --type-section-label-size: 13px;
+  --type-section-label-leading: 18px;
+  --type-section-label-weight: 600;
+  --type-node-family: var(--font-family-read);
+  --type-node-size: 14.5px;
+  --type-node-leading: 18px;
+  --type-node-weight: 400;
+  --type-node-branch-family: var(--font-family-read);
+  --type-node-branch-size: 15.5px;
+  --type-node-branch-leading: 18px;
+  --type-node-branch-weight: 560;
+  --type-node-outline-family: var(--font-family-read);
+  --type-node-outline-size: 16px;
+  --type-node-outline-leading: 21px;
+  --type-node-outline-weight: 400;
+  --type-todo-family: var(--font-family-read);
+  --type-todo-size: 16.5px;
+  --type-todo-leading: 22px;
+  --type-todo-weight: 400;
+  --type-desk-lead-family: var(--font-family-read);
+  --type-desk-lead-size: 19px;
+  --type-desk-lead-leading: 24px;
+  --type-desk-lead-weight: 500;
+  --type-headline-family: var(--font-family-read);
+  --type-headline-size: 16px;
+  --type-headline-leading: 21px;
+  --type-headline-weight: 500;
+  --type-question-mac-family: var(--font-family-read);
+  --type-question-mac-size: 17px;
+  --type-question-mac-leading: 24px;
+  --type-question-mac-weight: 500;
+  --type-question-iphone-family: var(--font-family-read);
+  --type-question-iphone-size: 17.5px;
+  --type-question-iphone-leading: 24px;
+  --type-question-iphone-weight: 500;
+  --type-desk-lead-page-mac-family: var(--font-family-read);
+  --type-desk-lead-page-mac-size: 25px;
+  --type-desk-lead-page-mac-leading: 31px;
+  --type-desk-lead-page-mac-weight: 500;
+  --type-desk-lead-page-iphone-family: var(--font-family-read);
+  --type-desk-lead-page-iphone-size: 23px;
+  --type-desk-lead-page-iphone-leading: 29px;
+  --type-desk-lead-page-iphone-weight: 500;
+  --type-headline-page-family: var(--font-family-read);
+  --type-headline-page-size: 19px;
+  --type-headline-page-leading: 24px;
+  --type-headline-page-weight: 500;
+  --radius-slip: 18px;
+  --radius-slip-join: 8px;
+  --radius-slip-speaker: 5px;
+  --radius-slip-quote: 10px;
+  --radius-reaction: 12px;
+  --radius-node: 10px;
+  --radius-node-branch: 11px;
+  --radius-node-root: 14px;
+  --radius-tab-bar: 31px;
+  --radius-tab-item: 26px;
+  --radius-sidebar-row: 8px;
+  --radius-thumb: 7px;
+  --radius-option-row: 10px;
+  --radius-picker: 18px;
+  --radius-press-menu: 22px;
+  --space-in-turn: 4px;
+  --space-in-group: 3px;
+  --space-owner-group-gap: 18px;
+  --space-slip-to-card: 6px;
+  --space-between-speakers-iphone: 18px;
+  --space-between-speakers-mac: 18px;
+  --space-slip-pad-x-iphone: 14px;
+  --space-slip-pad-x-mac: 15px;
+  --space-slip-pad-top: 8px;
+  --space-slip-pad-bottom: 9px;
+  --space-mark-gutter: 30px;
+  --space-thread-column: 728px;
+  --space-slip-max-iphone: 318px;
+  --space-slip-max-mac: 592px;
+  --space-owner-slip-max-iphone: 296px;
+  --space-owner-slip-max-mac: 520px;
+  --space-sidebar: 224px;
+  --space-tab-bar-inset: 14px;
+  --space-tab-bar-bottom: 22px;
+  --space-node-gap: 9px;
+  --space-branch-gap: 30px;
+  --size-mark-gutter: 18px;
+  --size-tab-bar: 62px;
+  --size-tab-icon: 22px;
+  --size-reaction: 24px;
+  --size-key-sidebar-room: 13px;
+  --size-node: 32px;
+  --size-node-branch: 36px;
+  --size-node-root: 46px;
+  --size-new-ring: 2px;
+  --size-thumb-width: 64px;
+  --size-thumb-height: 42px;
+  --size-play-button-iphone: 44px;
+  --size-play-button-mac: 36px;
+  --size-option-row-mac: 36px;
+  --size-option-row-iphone: 44px;
+  --size-need-option-mac: 30px;
+  --size-need-option-iphone: 36px;
+  --size-picker-cell-width: 52px;
+  --size-picker-cell-height: 46px;
+  --size-picker-cell-menu-width: 48px;
+  --size-picker-cell-menu-height: 52px;
+  --size-read-line-max-mac: 440px;
+  --size-read-line-max-iphone: 296px;
+  --size-light-halo: 2px;
+  --size-light-halo-opacity: 0.24;
+  --size-doctor-sheet: 540px;
+  --size-press-menu: 262px;
+  --motion-spring-slip: stiffness 420, damping 34, mass 1;
+  --motion-spring-tab: stiffness 500, damping 40, mass 1;
+  --motion-spring-canvas: stiffness 260, damping 30, mass 1;
+  --motion-spring-node: stiffness 380, damping 28, mass 1;
+  --motion-duration-slip-in: 220ms;
+  --motion-duration-slip-fill: 240ms;
+  --motion-duration-reaction: 180ms;
+  --motion-duration-tab-switch: 200ms;
+  --motion-duration-node-in: 240ms;
+  --motion-duration-node-stagger: 40ms;
+  --motion-duration-edge-draw: 280ms;
+  --motion-duration-ring-fade: 600ms;
+  --motion-duration-version-scrub: 160ms;
+  --motion-duration-check: 200ms;
+  --motion-duration-row-out: 140ms;
+}
+
+:root,
+:root[data-theme="day"] {
+  --color-slip-muse: var(--color-day-slip-muse);
+  --color-slip-instinct: var(--color-day-slip-instinct);
+  --color-slip-duet: var(--color-day-slip-duet);
+  --color-slip-dots: var(--color-day-slip-dots);
+  --color-slip-host: var(--color-day-slip-host);
+  --color-slip-owner: var(--color-day-slip-owner);
+  --color-slip-edge-muse: var(--color-day-slip-edge-muse);
+  --color-slip-edge-instinct: var(--color-day-slip-edge-instinct);
+  --color-slip-edge-duet: var(--color-day-slip-edge-duet);
+  --color-slip-edge-dots: var(--color-day-slip-edge-dots);
+  --color-slip-edge-host: var(--color-day-slip-edge-host);
+  --color-slip-quote-agent: var(--color-day-slip-quote-agent);
+  --color-slip-quote-owner: var(--color-day-slip-quote-owner);
+  --color-owner-on-soft: var(--color-day-owner-on-soft);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="day"]) {
+    --color-slip-muse: var(--color-night-slip-muse);
+    --color-slip-instinct: var(--color-night-slip-instinct);
+    --color-slip-duet: var(--color-night-slip-duet);
+    --color-slip-dots: var(--color-night-slip-dots);
+    --color-slip-host: var(--color-night-slip-host);
+    --color-slip-owner: var(--color-night-slip-owner);
+    --color-slip-edge-muse: var(--color-night-slip-edge-muse);
+    --color-slip-edge-instinct: var(--color-night-slip-edge-instinct);
+    --color-slip-edge-duet: var(--color-night-slip-edge-duet);
+    --color-slip-edge-dots: var(--color-night-slip-edge-dots);
+    --color-slip-edge-host: var(--color-night-slip-edge-host);
+    --color-slip-quote-agent: var(--color-night-slip-quote-agent);
+    --color-slip-quote-owner: var(--color-night-slip-quote-owner);
+    --color-owner-on-soft: var(--color-night-owner-on-soft);
+  }
+}
+
+:root[data-theme="night"] {
+  --color-slip-muse: var(--color-night-slip-muse);
+  --color-slip-instinct: var(--color-night-slip-instinct);
+  --color-slip-duet: var(--color-night-slip-duet);
+  --color-slip-dots: var(--color-night-slip-dots);
+  --color-slip-host: var(--color-night-slip-host);
+  --color-slip-owner: var(--color-night-slip-owner);
+  --color-slip-edge-muse: var(--color-night-slip-edge-muse);
+  --color-slip-edge-instinct: var(--color-night-slip-edge-instinct);
+  --color-slip-edge-duet: var(--color-night-slip-edge-duet);
+  --color-slip-edge-dots: var(--color-night-slip-edge-dots);
+  --color-slip-edge-host: var(--color-night-slip-edge-host);
+  --color-slip-quote-agent: var(--color-night-slip-quote-agent);
+  --color-slip-quote-owner: var(--color-night-slip-quote-owner);
+  --color-owner-on-soft: var(--color-night-owner-on-soft);
+}
+
+/* Increase Contrast: slips keep their paper colour; the edge becomes the full agent hue. */
+@media (prefers-contrast: more) {
+  :root,
+  :root[data-theme] {
+    --color-slip-edge-muse: var(--color-agent-muse);
+    --color-slip-edge-instinct: var(--color-agent-instinct);
+    --color-slip-edge-duet: var(--color-agent-duet);
+    --color-slip-edge-dots: var(--color-agent-dots);
+    --color-slip-edge-host: var(--color-ink-3);
+  }
+}

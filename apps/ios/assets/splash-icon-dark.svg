@@ -1,0 +1,7 @@
+<!-- Ownership: Splash mark (night): the frame in night owner ink #A4B6FF on a transparent ground; the splash background
+     is color.night.surface.ground #0F1720 (app.json). Rendered to splash-icon-dark.png (400 x 400). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <g transform="translate(56 56) scale(12)">
+    <rect x="5" y="5" width="14" height="14" rx="2.5" fill="none" stroke="#A4B6FF" stroke-width="3.8"/>
+  </g>
+</svg>

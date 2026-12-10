@@ -1,0 +1,31 @@
+[package]
+name = "parley-mac"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "parley_mac_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+default = []
+# Spike S-C isolation self-test (evil/control pages, PARLEY_SPIKE* switches). Never in release builds.
+spike = []
+
+[build-dependencies]
+tauri-build = { version = "=2.8.0", features = [] }
+
+[dependencies]
+tauri = { version = "=2.13.0", features = ["macos-private-api"] }
+tauri-plugin-notification = "=2.8.1"
+tauri-plugin-opener = "=2.7.3"
+tauri-plugin-autostart = "=2.7.0"
+tauri-plugin-window-state = "=2.5.1"
+tauri-plugin-dialog = "=2.9.0"
+tauri-plugin-fs = "=2.8.0"
+tauri-plugin-http = "=2.10.0"
+keyring = { version = "=3.6.3", features = ["apple-native"] }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.157"
+# Process-group kill for the runner (TR1). Already in Cargo.lock through tauri; pinned to the locked version.
+libc = "=0.2.191"

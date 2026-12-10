@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-runner-pick-binary"
+description = "Enables the runner_pick_binary command without any pre-configured scope."
+commands.allow = ["runner_pick_binary"]
+
+[[permission]]
+identifier = "deny-runner-pick-binary"
+description = "Denies the runner_pick_binary command without any pre-configured scope."
+commands.deny = ["runner_pick_binary"]

@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-reduce-motion="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parley — Motion Lab (12 Signature Moments)</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .motion-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      max-width: 1440px;
+      margin: var(--space-5) auto 0;
+      padding: 0 var(--space-5);
+    }
+
+    .spring-pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      width: 100%;
+    }
+
+    .spring-spec-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-shelf);
+      border: 1px solid var(--border-subtle);
+      font-size: var(--text-xs);
+      color: var(--ink-secondary);
+    }
+
+    .spring-spec-chip strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .motion-grid {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-5) var(--space-8);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      gap: var(--space-5);
+    }
+
+    @media (max-width: 520px) {
+      .motion-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-4) var(--space-3) var(--space-6);
+      }
+      .motion-header-meta {
+        padding: 0 var(--space-3);
+      }
+    }
+
+    .moment-card {
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      background: var(--bg-shelf);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .moment-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .moment-title {
+      margin: 0;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .moment-num {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-xs);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-room);
+      flex-shrink: 0;
+    }
+
+    .moment-sub {
+      margin: 3px 0 0;
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      color: var(--ink-tertiary);
+    }
+
+    .moment-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      min-height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-room-soft);
+      color: var(--accent-room);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      flex-shrink: 0;
+      transition: transform var(--duration-press) var(--ease-out);
+    }
+
+    .moment-stage {
+      position: relative;
+      min-height: 156px;
+      padding: var(--space-3);
+      border-radius: var(--radius-md);
+      background: var(--bg-room);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .moment-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: var(--space-1);
+      border-top: 1px solid var(--border-hairline);
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--ink-tertiary);
+    }
+
+    .token-pill {
+      padding: 2px 7px;
+      border-radius: var(--radius-xs);
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      color: var(--ink-secondary);
+    }
+
+    /* Demo 1: Send-message rise */
+    .demo-send-thread {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 6px;
+      min-height: 76px;
+    }
+    .demo-mini-composer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px 6px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-well);
+      border: 1px solid var(--border-control);
+      font-size: var(--text-xs);
+      color: var(--ink-primary);
+    }
+    .demo-send-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-xs);
+      background: var(--accent-room);
+      color: var(--ink-on-accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Demo 2: Per-word streaming */
+    .stream-word {
+      display: inline;
+    }
+
+    /* Demo 3: Thinking ring -> morph */
+    .morph-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Demo 5: View transition mini card -> pane */
+    .vt-stage {
+      min-height: 168px;
+    }
+    .vt-card-view, .vt-pane-view {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .vt-pane-view {
+      background: var(--bg-shelf);
+      flex: 1;
+    }
+
+    /* Demo 6: Roll call check close */
+    .rc-ring-slot {
+      width: 18px;
+      height: 18px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Demo 7: Checklist strike */
+    .strike-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .strike-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52%;
+      height: 1.5px;
+      background: var(--ink-tertiary);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+    .strike-wrap.is-done .strike-line {
+      transform: scaleX(1);
+    }
+
+    /* Demo 8: Pin flying to shelf */
+    .fly-bookmark {
+      position: absolute;
+      pointer-events: none;
+      z-index: 10;
+      color: var(--accent-room);
+    }
+
+    /* Demo 10: Command palette 0ms */
+    .mini-palette {
+      padding: 8px;
+      border-radius: var(--radius-md);
+      background: var(--bg-popover);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-overlay);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mini-palette[hidden] {
+      display: none;
+    }
+
+    /* Demo 11: 1:1 Pane resize */
+    .mini-split {
+      flex: 1;
+      display: flex;
+      min-height: 120px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+    .mini-split-left {
+      flex: 1;
+      min-width: 0;
+      padding: 10px;
+      background: var(--bg-room);
+      font-size: var(--text-xs);
+      color: var(--ink-secondary);
+    }
+    .mini-split-handle {
+      width: 10px;
+      cursor: col-resize;
+      background: var(--bg-shelf);
+      border-inline: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      touch-action: none;
+    }
+    .mini-split-handle::after {
+      content: "";
+      width: 2px;
+      height: 24px;
+      border-radius: 2px;
+      background: var(--border-control);
+    }
+    .mini-split-right {
+      width: 148px;
+      flex-shrink: 0;
+      padding: 10px;
+      background: var(--bg-shelf);
+      font-size: var(--text-xs);
+      color: var(--ink-primary);
+      overflow: hidden;
+    }
+
+    /* Demo 12: Interactive Drag Sheet */
+    .mini-phone-stage {
+      height: 186px;
+      padding: 0;
+      background: var(--bg-room);
+      justify-content: flex-end;
+    }
+    .mini-phone-bg {
+      padding: 12px;
+      font-size: var(--text-xs);
+      color: var(--ink-tertiary);
+    }
+    .mini-scrim {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-scrim);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .mini-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 144px;
+      border-top-left-radius: var(--radius-lg);
+      border-top-right-radius: var(--radius-lg);
+      background: var(--bg-shelf);
+      border-top: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-overlay);
+      padding: 6px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transform: translateY(100%);
+      touch-action: none;
+      will-change: transform;
+    }
+    .mini-sheet-handle {
+      width: 34px;
+      height: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--border-control);
+      margin: 2px auto 4px;
+      cursor: grab;
+    }
+
+    /* Simulated Reduced Motion override */
+    html[data-reduce-motion="true"] .thinking-ring-arc-group {
+      animation: none !important;
+    }
+    html[data-reduce-motion="true"] .grid-collapse,
+    html[data-reduce-motion="true"] .today-chevron,
+    html[data-reduce-motion="true"] .check-box svg polyline {
+      transition-duration: 150ms !important;
+    }
+    html[data-reduce-motion="true"]::view-transition-group(*) {
+      animation: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="gallery-bar">
+    <div class="gallery-brand">
+      <div class="gallery-mark" aria-hidden="true">
+        <svg class="icon icon-md icon-bold" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+      <div>
+        <h1 class="gallery-title">Parley Motion Lab — 12 Signature Moments</h1>
+        <p class="gallery-sub">Compositor-only (transform / opacity) · 4 Apple-style physics springs · 60 fps target</p>
+      </div>
+    </div>
+
+    <div class="gallery-controls">
+      <div class="seg-group" role="group" aria-label="Theme">
+        <button class="seg-btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
+        <button class="seg-btn" type="button" data-set-theme="light" aria-pressed="false">Light</button>
+      </div>
+
+      <button class="seg-btn" id="reduce-motion-toggle" type="button" aria-pressed="false" style="border:1px solid var(--border-subtle);background:var(--bg-well);padding:6px 12px;">
+        Reduce motion: Off
+      </button>
+
+      <button class="moment-play-btn" id="replay-all-btn" type="button">
+        <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Replay All
+      </button>
+
+      <a class="nav-pill-link" href="./index.html">
+        <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        Room Mock
+      </a>
+      <a class="nav-pill-link" href="./states.html">States</a>
+    </div>
+  </header>
+
+  <div class="motion-header-meta">
+    <div class="spring-pill-strip" aria-label="Shared physics spring tokens">
+      <span class="spring-spec-chip"><strong>spring-snappy</strong> <span class="tabular">0.25s / b:0 · k:632 d:50.3</span></span>
+      <span class="spring-spec-chip"><strong>spring-ui</strong> <span class="tabular">0.35s / b:0 · k:322 d:35.9</span></span>
+      <span class="spring-spec-chip"><strong>spring-sheet</strong> <span class="tabular">0.50s / b:0 · k:158 d:25.1</span></span>
+      <span class="spring-spec-chip"><strong>spring-pop</strong> <span class="tabular">0.40s / b:0.2 · k:247 d:25.1</span></span>
+    </div>
+  </div>
+
+  <main class="motion-grid">
+    <!-- 1. Send-message rise -->
+    <section class="moment-card" aria-label="1. Send message rise">
+      <div class="moment-head">
+        <div>
+          <h2 class="moment-title"><span class="moment-num">1</span>Send-message rise</h2>
+          <p class="moment-sub">Text lifts from composer frame into owner bubble; send glyph swaps to stop.</p>
+        </div>
+        <button class="moment-play-btn" type="button" data-play="1">Play</button>
+      </div>
+      <div class="moment-stage">
+        <div class="demo-send-thread" id="d1-thread">
+          <div class="owner-bubble" id="d1-bubble" style="font-size:var(--text-sm);line-height:var(--leading-sm);padding:8px 12px;">
+            Keep restic under 40 lines with launchd.
+          </div>
+        </div>
+        <div class="demo-mini-composer">
+          <span id="d1-draft" style="color:var(--ink-tertiary);">Message the room…</span>
+          <span class="demo-send-dot" id="d1-btn" aria-hidden="true">
+            <svg class="icon icon-sm icon-bold" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+          </span>
+        </div>
+      </div>
+      <div class="moment-tokens">
+        <span class="token-pill">spring-ui (322 / 35.9)</span>
+        <span class="token-pill">iOS: Reanimated + .replace</span>
+        <span class="token-pill">Mac: Motion layoutId</span>
+      </div>
+    </section>
+
+    <!-- 2. Per-word streaming reveal -->
+    <section class="moment-card" aria-label="2. Per-word streaming reveal">
+      <div class="moment-head">
+        <div>
+          <h2 class="moment-title"><span class="moment-num">2</span>Per-word streaming reveal</h2>
+          <p class="moment-sub">Only newly appended words fade in (120 ms); existing words never re-animate; code skipped.</p>
+        </div>
+        <button class="moment-play-btn" type="button" data-play="2">Replay</button>
+      </div>
+      <div class="moment-stage" style="justify-content:flex-start;">
+        <div class="agent-header">
+          <span class="avatar avatar-duet" aria-hidden="true">D</span>
+          <span class="agent-name name-duet">Duet</span>
+          <span class="agent-time tabular" id="d2-status">ready</span>
+        </div>
+        <p class="agent-text" id="d2-prose" style="font-size:var(--text-sm);line-height:var(--leading-sm);"></p>
+        <div class="code-block" id="d2-code" style="display:none;">
+          <pre class="code-pre" style="padding:8px 10px;font-size:12px;">restic -r sftp:nas:/desk backup ~/Notes</pre>
+        </div>
+      </div>
+      <div class="moment-tokens">
+        <span class="token-pill">120ms ease (opacity only)</span>
+        <span class="token-pill">iOS: enriched-markdown</span>
+        <span class="token-pill">Mac: Streamdown animated</span>
+      </div>
+    </section>
+
+    <!-- 3. Thinking ring -> message morph -->
+    <section class="moment-card" aria-label="3 and 4. Thinking ring to message morph">
+      <div class="moment-head">
+        <div>
+          <h2 class="moment-title"><span class="moment-num">3–4</span>Thinking ring → message morph</h2>
+          <p class="moment-sub">Agent-coloured monogram ring loops cleanly, then morphs in place with a 2 px blur mask.</p>
+        </div>
+        <button class="moment-play-btn" type="button" data-play="3">Play</button>
+      </div>
+      <div class="moment-stage">
+        <div class="morph-box" id="d3-box">
+          <div class="agent-header">
+            <span class="thinking-ring-wrap" id="d3-ring" style="color: var(--agent-instinct);" aria-hidden="true">
+              <svg class="thinking-ring-svg" viewBox="0 0 26 26">
+                <circle class="thinking-ring-track" cx="13" cy="13" r="11"/>
+                <g class="thinking-ring-arc-group"><circle class="thinking-ring-arc" cx="13" cy="13" r="11"/></g>
+              </svg>
+              <span class="avatar avatar-instinct">I</span>
+            </span>
+            <span class="agent-name name-instinct">Instinct</span>
+            <span class="thinking-status-label" id="d3-label">Thinking…</span>
+          </div>
+          <div id="d3-content" style="padding-left:34px;font-size:var(--text-sm);line-height:var(--leading-sm);color:var(--ink-secondary);">
+            Waiting for wake-on-LAN check…
+          </div>
+        </div>
+      </div>
+      <div class="moment-tokens">
+        <span class="token-pill">spring-ui + blur(2px)</span>
+        <span class="token-pill">iOS: Ease loop + LinearTransition</span>
+        <span class="token-pill">Mac: CSS rotate + Motion layout</span>
+      </div>
+    </section>
+
+    <!-- 5. Chips stagger in (30 ms) / exit together -->
+    <section class="moment-card" aria-label="5. Suggestion chips stagger in and exit together">
+      <div class="moment-head">
+        <div>
+          <h2 class="moment-title"><span class="moment-num">5</span>Chips stagger in / exit together</h2>
+          <p class="moment-sub">Max 3 chips enter at 30 ms intervals (live frame 0), exit together in 130 ms.</p>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="moment-play-btn" type="button" data-play="5">In</button>
+          <button class="moment-play-btn" type="button" id="d5-exit-btn">Exit</button>
+        </div>
+      </div>
+      <div class="moment-stage" style="justify-content:center;">
+        <div class="chip-rail" id="d5-rail">
+          <button class="suggestion-chip" type="button"><span class="suggestion-chip-label">Turn into checklist</span></button>
+          <button class="suggestion-chip" type="button"><span class="suggestion-chip-label">Ping @Dots</span></button>
+          <button class="suggestion-chip" type="button"><span class="suggestion-chip-label">Ask @Duet drill</span></button>
+        </div>
+      </div>
+      <div class="moment-tokens">
+        <span class="token-pill">stagger: 30ms · exit: 130ms</span>
+        <span class="token-pill">iOS: FadeInDown.delay(i*30)</span>
+        <span class="token-pill">Mac: @starting-style + sibling-index()</span>
+      </div>
+    </section>
+
+    <!-- 6. Artifact card -> pane/viewer transition -->
+    <section class="moment-card" aria-label="6. Artifact card to viewer transition">
+      <div class="moment-head">
+        <div>
+          <h2 class="moment-title"><span class="moment-num">6</span>Card → pane / viewer transition</h2>
+          <p class="moment-sub">Uses View Transitions API (`document.startViewTransition`) with transform fallback.</p>
+        </div>
+        <button class="moment-play-btn" type="button" data-play="6">Swap View</button>
+      </div>
+      <div class="moment-stage vt-stage" id="d6-stage">
+        <div class="vt-card-view" id="d6-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:var(--text-sm);font-weight:600;view-transition-name:demo-vt-title;">Backup Strategy Memo</span>
+            <span class="version-pill tabular">v2</span>
+          </div>
+          <span class="gallery-sub">In-thread card · Click Swap View to morph into pane</span>
+        </div>
+        <div class="vt-pane-view" id="d6-pane" hidden>
+          <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-hairline);padding-bottom:6px;">
+            <span style="font-size:var(--text-md);font-weight:600;">Backup Strategy Memo</span>
+            <span class="version-pill tabular">Viewer Pane</span>
+          </div>
+          <span class="gallery-sub">Made by Host · Sources #216–#221 · 3 checklist items</span>
+        </div>
+      </div>
+      <div class="moment-tokens">
+        <span class="token-pill">320ms spring-sheet feel</span>
+        <span class="token-pill">iOS: Link.AppleZoom</span>
+        <span class="token-pill">Mac: &lt;ViewTransition&gt;</span>
+      </div>
+    </section>
+
+    <!-- 7. Roll-call rings closing into checks -->
+    <section class="moment-card" aria-label="7. Roll-call rings closing into checks">
+      <div class="moment-head">
+        <div>
+          <h2 class="moment-title"><span class="moment-num">7</span>Roll-call rings → checks</h2>
+          <p class="moment-sub">Rare spring-pop (0.2 bounce) closes each agent's ring into a check as answers land.</p>
+        </div>
+        <button class="moment-play-btn" type="button" data-play="7">Play</button>
+      </div>
+      <div class="moment-stage">
+        <div style="display:flex;justify-content:space-between;font-size:var(--text-xs);color:var(--ink-secondary);">
+          <span>Ask everyone · Roll call</span>
+          <span class="tabular" id="d7-count" style="font-weight:600;color:var(--ink-primary);">0 of 4 answered</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;" id="d7-grid">
+          <div class="rollcall-cell" data-agent="Duet" data-color="var(--agent-duet)">
+            <span class="rollcall-agent name-duet"><span class="rc-ring-slot"></span>Duet</span>
+            <span class="rollcall-status">Thinking</span>
+          </div>
+          <div class="rollcall-cell" data-agent="Muse" data-color="var(--agent-muse)">
+            <span class="rollcall-agent name-muse"><span class="rc-ring-slot"></span>Muse</span>
+            <span class="rollcall-status">Thinking</span>
+          </div>
+          <div class="rollcall-cell" data-agent="Instinct" data-color="var(--agent-instinct)">
+            <span class="rollcall-agent name-instinct"><span class="rc-ring-slot"></span>Instinct</span>
+            <span class="rollcall-status">Thinking</span>
+          </div>
+          <div class="rollcall-cell" data-agent="Dots" data-color="var(--agent-dots)">
+            <span class="rollcall-agent name-dots"><span class="rc-ring-slot"></span>Dots</span>
+            <span class="rollcall-status">Pending</span>
+          </div>
+        </div>
+      </div>
+      <div class="moment-tokens">
+        <span class="token-pill">spring-pop (247 / 25.1 · b:0.2)</span>
+        <span class="token-pill">iOS: selectionAsync</span>
+        <span class="token-pill">Mac: NumberFlow</span>
+      </div>
+    </section>
+
+    <!-- 8. Checklist tick draw -->
+    <section class="moment-card" aria-label="8. Checklist tick draw">
+      <div class="moment-head">
+        <div>
+          <h2 class="moment-title"><span class="moment-num">8</span>Checklist tick draw</h2>
+          <p class="moment-sub">180 ms SVG stroke draw, strike line scales from leading edge, label eases to tertiary.</p>
+        </div>
+        <button class="moment-play-btn" type="button" data-play="8">Toggle</button>
+      </div>
+      <div class="moment-stage" style="justify-content:center;">
+        <ul class="checklist" id="d8-list">
+          <li class="checklist-item">
+            <button class="check-box" type="button" role="checkbox" aria-checked="false" aria-label="Run restic init on NAS">
+              <svg class="icon icon-sm icon-bold" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <span class="strike-wrap"><span>Run restic init on NAS SFTP</span><span class="strike-line" aria-hidden="true"></span></span>
+          </li>
+          <li class="checklist-item">
+            <button class="check-box" type="button" role="checkbox" aria-checked="false" aria-label="Verify restore to /tmp">
+              <svg class="icon icon-sm icon-bold" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <span class="strike-wrap"><span>Verify restore to /tmp/restore-check</span><span class="strike-line" aria-hidden="true"></span></span>
+          </li>
+        </ul>
+      </div>
+      <div class="moment-tokens">
+        <span class="token-pill">180ms stroke + spring-snappy</span>
+        <span class="token-pill">iOS: SF Symbol .replace</span>
+        <span class="token-pill">Mac: stroke-dashoffset + scaleX</span>
+      </div>
+    </section>
+
+    <!-- 9. Pin flying to Now shelf -->
+    <section class="moment-card" aria-label="9. Pin flying to the Now shelf">
+      <div class="moment-head">
+        <div>
+          <h2 class="moment-title"><span class="moment-num">9</span>Pin flying to the Now shelf</h2>
+          <p class="moment-sub">Bookmark icon flies via batched FLIP + spring-pop while shelf pins shift aside smoothly.</p>
+        </div>
+        <button class="moment-play-btn" type="button" data-play="9">Pin / Unpin</button>
+      </div>
+      <div class="moment-stage" id="d9-stage">
+        <div class="now-shelf" id="d9-shelf" style="border-radius:var(--radius-sm);padding:6px 8px;border:1px solid var(--border-hairline);">
+          <span class="now-pin" style="min-height:26px;padding:4px 8px;">Today</span>
+          <span class="now-pin" style="min-height:26px;padding:4px 8px;">Script</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:var(--radius-sm);background:var(--bg-card);border:1px solid var(--border-subtle);">
+          <span style="font-size:var(--text-xs);font-weight:600;">Backup Strategy Memo · v2</span>
+          <span id="d9-src-icon" style="color:var(--ink-tertiary);display:grid;place-items:center;">
+            <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </span>
+        </div>
+      </div>
+      <div class="moment-tokens">
+        <span class="token-pill">spring-pop (247 / 25.1)</span>
+        <span class="token-pill">iOS: shared element + impact(Med)</span>
+        <span class="token-pill">Mac: Motion layoutId</span>
+      </div>
+    </section>
+
+    <!-- 10. Today strip expanding -->
+    <section class="moment-card" aria-label="10. Today strip expanding">
+      <div class="moment-head">
+        <div>
+          <h2 class="moment-title"><span class="moment-num">10</span>Today strip expanding</h2>
+          <p class="moment-sub">Expands cleanly via grid-template-rows: 0fr → 1fr (zero interpolate-size) + chevron rotate.</p>
+        </div>
+        <button class="moment-play-btn" type="button" data-play="10">Expand</button>
+      </div>
+      <div class="moment-stage" style="padding:0;justify-content:flex-start;">
+        <div class="today-strip" style="border-radius:var(--radius-sm) var(--radius-sm) 0 0;">
+          <button class="today-strip-trigger" id="d10-trigger" type="button" aria-expanded="false" aria-controls="d10-drawer">
+            <span class="today-strip-left">
+              <span class="today-dot" aria-hidden="true"></span>
+              <span class="today-title">Today</span>
+              <span class="today-summary">2 Top · 1 Due · 1 Warn</span>
+            </span>
+            <span class="today-strip-right">
+              <svg class="icon icon-sm icon-regular today-chevron icon-directional" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </span>
+          </button>
+        </div>
+        <div class="grid-collapse" id="d10-drawer" data-open="false">
+          <div class="grid-collapse-inner">
+            <div class="today-drawer" style="border-bottom:none;">
+              <div class="today-drawer-col"><strong>Top of mind</strong><span>10:00 Standup · SFTP backup</span></div>
+              <div class="today-drawer-col"><strong>Deadline</strong><span>NAS cutover Fri · Host cap $2.00</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="moment-tokens">
+        <span class="token-pill">grid-template-rows: 0fr → 1fr</span>
+        <span class="token-pill">chevron: spring-snappy</span>
+        <span class="token-pill">no interpolate-size</span>
+      </div>
+    </section>
+
+    <!-- 11. Command palette (0 ms) -->
+    <section class="moment-card" aria-label="11. Command palette 0ms">
+      <div class="moment-head">
+        <div>
+          <h2 class="moment-title"><span class="moment-num">11</span>Command palette (0 ms open)</h2>
+          <p class="moment-sub">100×/day keyboard action opens in 0 ms with instant cursor highlight; closes in 130 ms.</p>
+        </div>
+        <button class="moment-play-btn" type="button" data-play="11">Toggle ⌘K</button>
+      </div>
+      <div class="moment-stage" style="justify-content:center;">
+        <div class="mini-palette" id="d11-palette">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 8px;border-radius:var(--radius-sm);background:var(--bg-well);font-size:var(--text-xs);color:var(--ink-secondary);">
+            <span>Make decision memo…</span>
+            <span class="kbd-hint">⌘K</span>
+          </div>
+          <div class="mention-row" data-selected="true" style="min-height:28px;padding:4px 8px;font-size:var(--text-xs);">
+            <span>Create checklist from #216–#221</span>
+            <span class="kbd-hint">↵</span>
+          </div>
+          <div class="mention-row" style="min-height:28px;padding:4px 8px;font-size:var(--text-xs);">
+            <span>Open Today brief</span>
+            <span class="kbd-hint">⌘T</span>
+          </div>
+        </div>
+      </div>
+      <div class="moment-tokens">
+        <span class="token-pill">open: 0ms · close: 130ms</span>
+        <span class="token-pill">highlight: 0ms</span>
+        <span class="token-pill">Mac: cmdk</span>
+      </div>
+    </section>
+
+    <!-- 12a. Pane resize 1:1 -->
+    <section class="moment-card" aria-label="11b. Pane resize 1 to 1">
+      <div class="moment-head">
+        <div>
+          <h2 class="moment-title"><span class="moment-num">11b</span>Pane resize 1:1 &amp; toggle</h2>
+          <p class="moment-sub">Drag splitter tracks pointer 1:1 with zero transition; toggle button slides by transform (spring-sheet).</p>
+        </div>
+        <button class="moment-play-btn" type="button" data-play="11b">Toggle Pane</button>
+      </div>
+      <div class="moment-stage" style="padding:8px;">
+        <div class="mini-split" id="d12-split">
+          <div class="mini-split-left">Thread column (65ch max) · drag handle →</div>
+          <div class="mini-split-handle" id="d12-handle" role="separator" aria-orientation="vertical" aria-label="Resize mini pane" tabindex="0"></div>
+          <div class="mini-split-right" id="d12-pane">
+            <strong>Artifact Pane</strong>
+            <div class="gallery-sub" style="margin-top:4px;">1:1 pointer drag, zero lag</div>
+          </div>
+        </div>
+      </div>
+      <div class="moment-tokens">
+        <span class="token-pill">drag: 1:1 (no transition)</span>
+        <span class="token-pill">toggle: spring-sheet (158 / 25.1)</span>
+        <span class="token-pill">Mac: react-resizable-panels</span>
+      </div>
+    </section>
+
+    <!-- 12. Sheet presentation with corrected spring -->
+    <section class="moment-card" aria-label="12. Sheet presentation with corrected spring">
+      <div class="moment-head">
+        <div>
+          <h2 class="moment-title"><span class="moment-num">12</span>Sheet presentation (corrected spring)</h2>
+          <p class="moment-sub">Uses spring-sheet (158 / 25.1, bounce 0) replacing 500/30. Drag handle down or flick &gt; 0.11 px/ms.</p>
+        </div>
+        <button class="moment-play-btn" type="button" data-play="12">Open / Dismiss</button>
+      </div>
+      <div class="moment-stage mini-phone-stage" id="d13-stage">
+        <div class="mini-phone-bg">Thread behind sheet · tap Open or drag handle</div>
+        <div class="mini-scrim" id="d13-scrim"></div>
+        <div class="mini-sheet" id="d13-sheet">
+          <div class="mini-sheet-handle" id="d13-handle" title="Drag down to dismiss"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <strong style="font-size:var(--text-sm);">Backup Strategy Memo</strong>
+            <span class="version-pill tabular">v2</span>
+          </div>
+          <span class="gallery-sub">Critically damped spring-sheet (0.50s / bounce 0) · zero overshoot.</span>
+        </div>
+      </div>
+      <div class="moment-tokens">
+        <span class="token-pill">spring-sheet (158 / 25.1)</span>
+        <span class="token-pill">flick &gt; 0.11 px/ms</span>
+        <span class="token-pill">iOS: formSheet detents</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const reduceBtn = document.getElementById('reduce-motion-toggle');
+      const osReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let simReduce = false;
+      const isReduced = () => simReduce || osReduce.matches;
+
+      // Exact Apple-style physics spring sampler -> WAAPI linear() string
+      function sampleSpring(stiffness, damping, mass = 1, step = 12) {
+        let x = 0, v = 0, t = 0;
+        const pts = [0];
+        while (t < 2000 && (Math.abs(1 - x) > 0.001 || Math.abs(v) > 0.001)) {
+          for (let i = 0; i < step; i++) {
+            const a = (stiffness * (1 - x) - damping * v) / mass;
+            v += a / 1000;
+            x += v / 1000;
+          }
+          t += step;
+          pts.push(Number(x.toFixed(4)));
+        }
+        pts[pts.length - 1] = 1;
+        return { duration: t, easing: 'linear(' + pts.join(', ') + ')' };
+      }
+
+      const SPRINGS = {
+        snappy: sampleSpring(632, 50.3),
+        ui: sampleSpring(322, 35.9),
+        sheet: sampleSpring(158, 25.1),
+        pop: sampleSpring(247, 25.1)
+      };
+
+      const checkSvg = '<svg class="icon icon-sm icon-bold" style="color:var(--status-success);width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+      const makeRing = (color) => '<svg style="width:18px;height:18px;color:' + color + ';" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="var(--border-subtle)" stroke-width="2"/><g class="thinking-ring-arc-group"><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="20 44"/></g></svg>';
+
+      // Theme toggle
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          root.dataset.theme = btn.dataset.setTheme;
+          document.querySelectorAll('[data-set-theme]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        });
+      });
+
+      // Reduced motion toggle
+      reduceBtn.addEventListener('click', () => {
+        simReduce = !simReduce;
+        root.dataset.reduceMotion = String(simReduce);
+        reduceBtn.setAttribute('aria-pressed', String(simReduce));
+        reduceBtn.textContent = simReduce ? 'Reduce motion: On' : 'Reduce motion: Off';
+      });
+
+      // 1. Send-message rise
+      function play1() {
+        const bubble = document.getElementById('d1-bubble');
+        const btn = document.getElementById('d1-btn');
+        const draft = document.getElementById('d1-draft');
+        draft.textContent = 'Keep restic under 40 lines with launchd.';
+        draft.style.color = 'var(--ink-primary)';
+        btn.innerHTML = '<svg class="icon icon-sm icon-bold" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>';
+        setTimeout(() => {
+          draft.textContent = 'Message the room…';
+          draft.style.color = 'var(--ink-tertiary)';
+          if (isReduced()) {
+            bubble.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' });
+          } else {
+            bubble.animate(
+              [{ opacity: 0, transform: 'translateY(34px) scale(0.95)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }],
+              { duration: SPRINGS.ui.duration, easing: SPRINGS.ui.easing }
+            );
+          }
+          setTimeout(() => {
+            btn.innerHTML = '<svg class="icon icon-sm icon-bold" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>';
+          }, 260);
+        }, 180);
+      }
+
+      // 2. Per-word streaming reveal (never re-animating existing words, code skipped)
+      let streamTimer = null;
+      function play2() {
+        clearInterval(streamTimer);
+        const prose = document.getElementById('d2-prose');
+        const code = document.getElementById('d2-code');
+        const status = document.getElementById('d2-status');
+        prose.innerHTML = '';
+        code.style.display = 'none';
+        const words = 'Restic over SFTP plus a user LaunchAgent runs cleanly with zero daemon overhead.'.split(' ');
+        let idx = 0;
+        status.textContent = 'streaming…';
+        streamTimer = setInterval(() => {
+          if (idx >= words.length) {
+            clearInterval(streamTimer);
+            code.style.display = 'block';
+            if (!isReduced()) code.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' });
+            status.textContent = 'done (code skipped)';
+            return;
+          }
+          const span = document.createElement('span');
+          span.className = 'stream-word';
+          span.textContent = (idx === 0 ? '' : ' ') + words[idx++];
+          prose.appendChild(span);
+          if (!isReduced()) {
+            span.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: 'ease' });
+          }
+        }, 85);
+      }
+
+      // 3-4. Thinking ring -> message morph
+      let morphTimer = null;
+      function play3() {
+        clearTimeout(morphTimer);
+        const ring = document.getElementById('d3-ring');
+        const label = document.getElementById('d3-label');
+        const content = document.getElementById('d3-content');
+        label.textContent = 'Thinking…';
+        ring.querySelector('.thinking-ring-svg').style.opacity = '1';
+        content.textContent = 'Waiting for wake-on-LAN check…';
+        content.style.color = 'var(--ink-tertiary)';
+        morphTimer = setTimeout(() => {
+          label.textContent = '20:47';
+          ring.querySelector('.thinking-ring-svg').style.opacity = '0';
+          content.textContent = 'Confirmed: launchd StartCalendarInterval runs on wake when scheduled sleep occurred.';
+          content.style.color = 'var(--ink-primary)';
+          if (isReduced()) {
+            content.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' });
+          } else {
+            content.animate(
+              [
+                { opacity: 0, transform: 'translateY(6px)', filter: 'blur(2px)' },
+                { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' }
+              ],
+              { duration: SPRINGS.ui.duration, easing: SPRINGS.ui.easing }
+            );
+          }
+        }, 700);
+      }
+
+      // 5. Chips stagger in (30ms) / exit together (130ms)
+      function play5In() {
+        const rail = document.getElementById('d5-rail');
+        rail.style.visibility = 'visible';
+        const chips = rail.querySelectorAll('.suggestion-chip');
+        chips.forEach((chip, i) => {
+          chip.getAnimations().forEach(a => a.cancel());
+          chip.style.opacity = '';
+          chip.style.transform = '';
+          if (isReduced()) {
+            chip.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out', fill: 'forwards' });
+          } else {
+            chip.animate(
+              [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+              { duration: SPRINGS.snappy.duration, delay: i * 30, easing: SPRINGS.snappy.easing, fill: 'both' }
+            );
+          }
+        });
+      }
+      document.getElementById('d5-exit-btn').addEventListener('click', () => {
+        const rail = document.getElementById('d5-rail');
+        const chips = rail.querySelectorAll('.suggestion-chip');
+        chips.forEach(chip => {
+          chip.animate(
+            isReduced()
+              ? [{ opacity: 1 }, { opacity: 0 }]
+              : [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(4px)' }],
+            { duration: 130, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' }
+          );
+        });
+      });
+
+      // 6. Card -> viewer View Transition
+      let vtOpen = false;
+      function play6() {
+        const card = document.getElementById('d6-card');
+        const pane = document.getElementById('d6-pane');
+        const swap = () => {
+          vtOpen = !vtOpen;
+          card.hidden = vtOpen;
+          pane.hidden = !vtOpen;
+          card.querySelector('span').style.viewTransitionName = vtOpen ? '' : 'demo-vt-title';
+          pane.querySelector('span').style.viewTransitionName = vtOpen ? 'demo-vt-title' : '';
+        };
+        if (document.startViewTransition && !isReduced()) {
+          document.startViewTransition(swap);
+        } else {
+          swap();
+          const target = vtOpen ? pane : card;
+          target.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' });
+        }
+      }
+
+      // 7. Roll-call rings closing into checks (spring-pop)
+      let rcTimers = [];
+      function play7() {
+        rcTimers.forEach(clearTimeout);
+        rcTimers = [];
+        const cells = Array.from(document.querySelectorAll('#d7-grid .rollcall-cell'));
+        const countEl = document.getElementById('d7-count');
+        countEl.textContent = '0 of 4 answered';
+        cells.forEach((cell, i) => {
+          const slot = cell.querySelector('.rc-ring-slot');
+          const st = cell.querySelector('.rollcall-status');
+          slot.innerHTML = makeRing(cell.dataset.color);
+          st.textContent = i === 3 ? 'Pending' : 'Thinking';
+          const tid = setTimeout(() => {
+            slot.innerHTML = checkSvg;
+            st.textContent = 'Answered #' + (220 + i);
+            countEl.textContent = (i + 1) + ' of 4 answered';
+            if (!isReduced()) {
+              slot.animate(
+                [{ transform: 'scale(0.65)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }],
+                { duration: SPRINGS.pop.duration, easing: SPRINGS.pop.easing }
+              );
+            }
+          }, 320 + i * 340);
+          rcTimers.push(tid);
+        });
+      }
+
+      // 8. Checklist tick draw
+      function toggleCheckItem(box) {
+        const next = box.getAttribute('aria-checked') !== 'true';
+        box.setAttribute('aria-checked', String(next));
+        const wrap = box.nextElementSibling;
+        wrap.classList.toggle('is-done', next);
+        wrap.classList.toggle('check-label-done', next);
+        const line = wrap.querySelector('.strike-line');
+        if (!isReduced()) {
+          box.animate([{ transform: 'scale(0.88)' }, { transform: 'scale(1)' }], { duration: SPRINGS.snappy.duration, easing: SPRINGS.snappy.easing });
+          line.animate([{ transform: next ? 'scaleX(0)' : 'scaleX(1)' }, { transform: next ? 'scaleX(1)' : 'scaleX(0)' }], { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' });
+        } else {
+          line.style.transform = next ? 'scaleX(1)' : 'scaleX(0)';
+        }
+      }
+      document.querySelectorAll('#d8-list .check-box').forEach(b => b.addEventListener('click', () => toggleCheckItem(b)));
+      function play8() {
+        const boxes = document.querySelectorAll('#d8-list .check-box');
+        toggleCheckItem(boxes[0]);
+        setTimeout(() => toggleCheckItem(boxes[1]), 140);
+      }
+
+      // 9. Pin flying to Now shelf (batched FLIP + spring-pop)
+      let pinned9 = false;
+      function play9() {
+        const stage = document.getElementById('d9-stage');
+        const shelf = document.getElementById('d9-shelf');
+        const src = document.getElementById('d9-src-icon');
+        if (pinned9) {
+          const added = document.getElementById('d9-memo-pin');
+          if (added) added.remove();
+          src.style.color = 'var(--ink-tertiary)';
+          pinned9 = false;
+          return;
+        }
+        pinned9 = true;
+        const srcRect = src.getBoundingClientRect();
+        const stageRect = stage.getBoundingClientRect();
+        const pill = document.createElement('span');
+        pill.id = 'd9-memo-pin';
+        pill.className = 'now-pin';
+        pill.style.cssText = 'min-height:26px;padding:4px 8px;border-color:var(--accent-room);background:var(--accent-room-soft);';
+        pill.textContent = 'Memo';
+        shelf.appendChild(pill);
+        const dstRect = pill.getBoundingClientRect();
+        src.style.color = 'var(--accent-room)';
+        if (isReduced()) {
+          pill.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' });
+          return;
+        }
+        const dx = srcRect.left - dstRect.left;
+        const dy = srcRect.top - dstRect.top;
+        pill.animate(
+          [{ transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(0.85)', opacity: 0.5 }, { transform: 'translate(0, 0) scale(1)', opacity: 1 }],
+          { duration: SPRINGS.pop.duration, easing: SPRINGS.pop.easing }
+        );
+      }
+
+      // 10. Today strip expanding
+      function play10() {
+        const trg = document.getElementById('d10-trigger');
+        const drw = document.getElementById('d10-drawer');
+        const next = drw.dataset.open !== 'true';
+        drw.dataset.open = String(next);
+        trg.setAttribute('aria-expanded', String(next));
+      }
+      document.getElementById('d10-trigger').addEventListener('click', play10);
+
+      // 11. Command palette (0ms open, 130ms exit)
+      function play11() {
+        const pal = document.getElementById('d11-palette');
+        if (pal.hidden) {
+          pal.hidden = false; // 0ms open — zero animation!
+          pal.style.opacity = '1';
+          pal.style.transform = 'none';
+        } else {
+          if (isReduced()) {
+            const anim = pal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-out' });
+            anim.onfinish = () => { pal.hidden = true; };
+          } else {
+            const anim = pal.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0.97)' }], { duration: 130, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+            anim.onfinish = () => { pal.hidden = true; };
+          }
+        }
+      }
+
+      // 11b. Pane resize 1:1 + toggle
+      const d12Handle = document.getElementById('d12-handle');
+      const d12Pane = document.getElementById('d12-pane');
+      let paneOpen12 = true;
+      let paneW = 148;
+      let dragging12 = false;
+      let startX12 = 0, startW12 = 148;
+      d12Handle.addEventListener('pointerdown', e => {
+        dragging12 = true;
+        startX12 = e.clientX;
+        startW12 = paneW;
+        d12Handle.setPointerCapture(e.pointerId);
+      });
+      d12Handle.addEventListener('pointermove', e => {
+        if (!dragging12) return;
+        paneW = Math.min(240, Math.max(88, startW12 - (e.clientX - startX12)));
+        d12Pane.style.width = paneW + 'px';
+      });
+      d12Handle.addEventListener('pointerup', () => { dragging12 = false; });
+      d12Handle.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') paneW = Math.min(240, paneW + 14);
+        if (e.key === 'ArrowRight') paneW = Math.max(88, paneW - 14);
+        d12Pane.style.width = paneW + 'px';
+      });
+      function play11b() {
+        paneOpen12 = !paneOpen12;
+        if (paneOpen12) {
+          d12Pane.style.display = 'block';
+          d12Pane.animate(
+            isReduced() ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'translateX(100%)' }, { transform: 'translateX(0)' }],
+            isReduced() ? { duration: 150, easing: 'ease-out' } : { duration: SPRINGS.sheet.duration, easing: SPRINGS.sheet.easing }
+          );
+        } else {
+          const anim = d12Pane.animate(
+            isReduced() ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'translateX(0)' }, { transform: 'translateX(100%)' }],
+            isReduced() ? { duration: 150, easing: 'ease-out' } : { duration: SPRINGS.sheet.duration, easing: SPRINGS.sheet.easing }
+          );
+          anim.onfinish = () => { d12Pane.style.display = 'none'; };
+        }
+      }
+
+      // 12. Sheet presentation with corrected spring (158/25.1) + flick > 0.11 px/ms
+      const sheet = document.getElementById('d13-sheet');
+      const scrim = document.getElementById('d13-scrim');
+      const handle = document.getElementById('d13-handle');
+      let sheetOpen = true;
+      let sheetAnim = null;
+      let scrimAnim = null;
+      function cancelAnim(anim) {
+        if (!anim) return;
+        try { anim.commitStyles(); } catch (_) {}
+        anim.cancel();
+      }
+      function setSheet(open) {
+        const prevOpen = sheetOpen;
+        sheetOpen = open;
+        cancelAnim(sheetAnim);
+        cancelAnim(scrimAnim);
+        if (isReduced()) {
+          sheet.style.transform = open ? 'translateY(0px)' : 'translateY(100%)';
+          sheetAnim = sheet.animate([{ opacity: open ? 0 : 1 }, { opacity: open ? 1 : 0 }], { duration: 150, easing: 'ease-out', fill: 'forwards' });
+          scrimAnim = scrim.animate([{ opacity: open ? 0 : 1 }, { opacity: open ? 1 : 0 }], { duration: 150, easing: 'ease-out', fill: 'forwards' });
+          return;
+        }
+        const fromY = sheet.style.transform || (open ? 'translateY(100%)' : 'translateY(0px)');
+        const toY = open ? 'translateY(0px)' : 'translateY(100%)';
+        sheetAnim = sheet.animate([{ transform: fromY }, { transform: toY }], { duration: SPRINGS.sheet.duration, easing: SPRINGS.sheet.easing, fill: 'forwards' });
+        scrimAnim = scrim.animate([{ opacity: prevOpen && !open ? 1 : (open ? 0 : 1) }, { opacity: open ? 1 : 0 }], { duration: 240, easing: 'ease-out', fill: 'forwards' });
+      }
+      sheet.style.transform = 'translateY(100%)';
+      setSheet(true);
+
+      let dragS = false, startY13 = 0, curY = 0;
+      const samples = [];
+      handle.addEventListener('pointerdown', e => {
+        if (sheetAnim) sheetAnim.cancel();
+        dragS = true;
+        startY13 = e.clientY;
+        samples.length = 0;
+        handle.setPointerCapture(e.pointerId);
+      });
+      handle.addEventListener('pointermove', e => {
+        if (!dragS) return;
+        const raw = e.clientY - startY13;
+        curY = raw < 0 ? -(1 - 1 / (Math.abs(raw) * 0.55 / 144 + 1)) * 144 : raw;
+        sheet.style.transform = 'translateY(' + curY + 'px)';
+        scrim.style.opacity = String(Math.max(0, 1 - Math.max(0, curY) / 144));
+        const now = performance.now();
+        samples.push({ y: curY, t: now });
+        while (samples.length > 2 && now - samples[0].t > 100) samples.shift();
+      });
+      handle.addEventListener('pointerup', () => {
+        if (!dragS) return;
+        dragS = false;
+        const first = samples[0], last = samples[samples.length - 1];
+        const vel = (first && last && last.t > first.t) ? (last.y - first.y) / (last.t - first.t) : 0;
+        const dismiss = curY > 64 || vel > 0.11;
+        sheet.style.transform = 'translateY(' + curY + 'px)';
+        setSheet(!dismiss);
+        curY = 0;
+      });
+
+      const runners = {
+        '1': play1,
+        '2': play2,
+        '3': play3,
+        '5': play5In,
+        '6': play6,
+        '7': play7,
+        '8': play8,
+        '9': play9,
+        '10': play10,
+        '11': play11,
+        '11b': play11b,
+        '12': () => setSheet(!sheetOpen)
+      };
+
+      document.querySelectorAll('[data-play]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const fn = runners[btn.dataset.play];
+          if (fn) fn();
+        });
+      });
+
+      document.getElementById('replay-all-btn').addEventListener('click', () => {
+        play1(); play2(); play3(); play5In(); play7();
+        if (document.getElementById('d10-drawer').dataset.open !== 'true') play10();
+        if (!sheetOpen) setSheet(true);
+      });
+
+      // Initial state
+      play2();
+      play7();
+    })();
+  </script>
+</body>
+</html>

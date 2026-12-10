@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parley — Component States &amp; Overlays</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .states-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-5) var(--space-8);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: var(--space-6);
+    }
+
+    .spec-panel {
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      background: var(--bg-shelf);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .spec-panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-2);
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: var(--space-2);
+    }
+
+    .spec-panel-title {
+      margin: 0;
+      font-size: var(--text-md);
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .spec-panel-meta {
+      font-size: var(--text-xs);
+      color: var(--ink-tertiary);
+    }
+
+    .state-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .state-label {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      color: var(--ink-tertiary);
+    }
+
+    /* Simulated states so reviewers inspect every visual state without guessing */
+    .sim-hover {
+      background: var(--bg-hover) !important;
+      color: var(--ink-primary) !important;
+      box-shadow: var(--shadow-card-hover) !important;
+    }
+    .sim-pressed {
+      background: var(--bg-active) !important;
+      transform: scale(0.97);
+    }
+    .sim-focus {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+    .sim-disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Mention Picker & Command Palette */
+    .popover-surface {
+      padding: var(--space-2);
+      border-radius: var(--radius-xl); /* 12 + 8 = 20 */
+      background: var(--bg-popover);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-overlay);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mention-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 8px 10px;
+      border-radius: var(--radius-md); /* 12 concentric */
+      min-height: 40px;
+    }
+
+    .mention-row[data-selected="true"] {
+      background: var(--bg-hover);
+    }
+
+    .mention-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      font-weight: 500;
+    }
+
+    .mode-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: var(--radius-xs);
+      background: var(--bg-well);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .mode-tag.connected { color: var(--status-success); background: var(--status-success-soft); border-color: transparent; }
+    .mode-tag.ping { color: var(--status-info); background: var(--status-info-soft); border-color: transparent; }
+
+    /* Status Banners (Offline, 409/429 Error, Sandbox) */
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      font-weight: 500;
+    }
+
+    .status-banner.warning { background: var(--status-warning-soft); color: var(--status-warning); }
+    .status-banner.error { background: var(--status-error-soft); color: var(--status-error); }
+    .status-banner.info { background: var(--status-info-soft); color: var(--status-info); }
+
+    /* Skeleton Loading */
+    .skel-row {
+      display: flex;
+      gap: var(--space-2);
+      align-items: flex-start;
+    }
+    .skel-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      flex-shrink: 0;
+    }
+    .skel-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .skel-bar {
+      height: 12px;
+      border-radius: var(--radius-xs);
+      background: var(--bg-card);
+    }
+
+    /* Empty State */
+    .empty-room-box {
+      padding: var(--space-6) var(--space-4);
+      border-radius: var(--radius-lg);
+      background: var(--bg-room);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-3);
+    }
+
+    .empty-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--accent-room-soft);
+      color: var(--accent-room);
+      display: grid;
+      place-items: center;
+    }
+
+    /* Settings / Agents List */
+    .agent-setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-card);
+    }
+
+    .switch-btn {
+      width: 38px;
+      height: 22px;
+      padding: 2px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-well);
+      border: 1px solid var(--border-control);
+      display: flex;
+      align-items: center;
+    }
+
+    .switch-btn[aria-checked="true"] {
+      background: var(--accent-room);
+      border-color: var(--accent-room);
+      justify-content: flex-end;
+    }
+
+    .switch-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--radius-pill);
+      background: var(--ink-primary);
+    }
+
+    .switch-btn[aria-checked="true"] .switch-thumb {
+      background: var(--ink-on-accent);
+    }
+
+    .meter-track {
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-well);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 71%;
+      background: var(--agent-host);
+      border-radius: var(--radius-pill);
+    }
+
+    /* Share-in segment */
+    .agent-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .agent-pick-btn {
+      padding: 8px 6px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .agent-pick-btn[aria-pressed="true"] {
+      border-color: var(--accent-room);
+      background: var(--accent-room-soft);
+    }
+  </style>
+</head>
+<body>
+  <header class="gallery-bar">
+    <div class="gallery-brand">
+      <div class="gallery-mark" aria-hidden="true">
+        <svg class="icon icon-md icon-bold" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      </div>
+      <div>
+        <h1 class="gallery-title">Parley Component States &amp; Surfaces</h1>
+        <p class="gallery-sub">Hover · Pressed · Focus · Disabled · Loading · Empty · Error · Offline</p>
+      </div>
+    </div>
+
+    <div class="gallery-controls">
+      <div class="seg-group" role="group" aria-label="Theme">
+        <button class="seg-btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
+        <button class="seg-btn" type="button" data-set-theme="light" aria-pressed="false">Light</button>
+      </div>
+
+      <a class="nav-pill-link" href="./motion.html">
+        <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Motion Lab
+      </a>
+      <a class="nav-pill-link" href="./index.html">
+        <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        Back to Dual Mock
+      </a>
+    </div>
+  </header>
+
+  <main class="states-grid">
+    <!-- 1. Interactive Controls & Suggestion Chip States -->
+    <section class="spec-panel" aria-label="Button and suggestion chip states">
+      <div class="spec-panel-head">
+        <h2 class="spec-panel-title">Buttons &amp; Suggestion Chips</h2>
+        <span class="spec-panel-meta">Default · Hover · Pressed · Focus · Disabled</span>
+      </div>
+
+      <div class="state-row">
+        <span class="state-label">Suggestion Chips (12px squircle, max 3 per rail, never pill)</span>
+        <div class="chip-rail">
+          <button class="suggestion-chip" type="button">Default</button>
+          <button class="suggestion-chip sim-hover" type="button">Hover</button>
+          <button class="suggestion-chip sim-pressed" type="button">Pressed (0.97)</button>
+          <button class="suggestion-chip sim-focus" type="button">Focus-visible</button>
+          <button class="suggestion-chip sim-disabled" type="button" disabled>Disabled</button>
+        </div>
+      </div>
+
+      <div class="state-row">
+        <span class="state-label">Primary Room CTA (--accent-room)</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button class="btn-primary" type="button">Send</button>
+          <button class="btn-primary" type="button" style="background: var(--accent-room-hover);">Hover</button>
+          <button class="btn-primary sim-pressed" type="button">Pressed</button>
+          <button class="btn-primary sim-focus" type="button">Focus</button>
+          <button class="btn-primary sim-disabled" type="button" disabled>Disabled</button>
+        </div>
+      </div>
+
+      <div class="state-row">
+        <span class="state-label">Ping Chip Progression (Pending tap → Opened/Sent)</span>
+        <div class="ping-chip" data-ping-state="pending">
+          <div class="ping-chip-info">
+            <span class="ping-chip-title">Pending Tap · Dots</span>
+            <span class="ping-chip-sub">Fixed line only — owner taps to send</span>
+          </div>
+          <button class="ping-chip-btn" type="button">Open App</button>
+        </div>
+        <div class="ping-chip" data-ping-state="sent">
+          <div class="ping-chip-info">
+            <span class="ping-chip-title">Replied · Dots (#224)</span>
+            <span class="ping-chip-sub">Arrived via paste · relayed by you</span>
+          </div>
+          <button class="ping-chip-btn" type="button">Jump</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Mention Picker & Command Palette -->
+    <section class="spec-panel" aria-label="Mention picker and command palette">
+      <div class="spec-panel-head">
+        <h2 class="spec-panel-title">Mention Picker &amp; ⌘K Palette</h2>
+        <span class="spec-panel-meta">0ms cursor move · Honest mode badges</span>
+      </div>
+
+      <div class="popover-surface" role="listbox" aria-label="Mention participant">
+        <div class="mention-row" data-selected="true" role="option" aria-selected="true">
+          <div class="mention-left">
+            <span class="avatar avatar-duet" aria-hidden="true">D</span>
+            <span>@Duet</span>
+            <span class="gallery-sub">Claude connector</span>
+          </div>
+          <span class="mode-tag connected">connected</span>
+        </div>
+        <div class="mention-row" role="option" aria-selected="false">
+          <div class="mention-left">
+            <span class="avatar avatar-muse" aria-hidden="true">M</span>
+            <span>@Muse</span>
+            <span class="gallery-sub">Connector</span>
+          </div>
+          <span class="mode-tag connected">connected</span>
+        </div>
+        <div class="mention-row" role="option" aria-selected="false">
+          <div class="mention-left">
+            <span class="avatar avatar-instinct" aria-hidden="true">I</span>
+            <span>@Instinct</span>
+            <span class="gallery-sub">REST</span>
+          </div>
+          <span class="mode-tag connected">connected</span>
+        </div>
+        <div class="mention-row" role="option" aria-selected="false">
+          <div class="mention-left">
+            <span class="avatar avatar-dots" aria-hidden="true">•</span>
+            <span>@Dots</span>
+            <span class="gallery-sub">ChatGPT</span>
+          </div>
+          <span class="mode-tag ping">ping</span>
+        </div>
+        <div class="mention-row" role="option" aria-selected="false">
+          <div class="mention-left">
+            <span class="avatar avatar-host" aria-hidden="true">H</span>
+            <span>@Host</span>
+            <span class="gallery-sub">Built-in Maker</span>
+          </div>
+          <span class="mode-tag">maker</span>
+        </div>
+      </div>
+
+      <div class="popover-surface" role="dialog" aria-label="Command palette preview">
+        <div class="composer-well" style="border-radius: 10px;">
+          <svg class="icon icon-sm icon-regular" style="color: var(--ink-tertiary);" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="composer-input" value="Make decision" aria-label="Command palette search" readonly>
+          <span class="kbd-hint">ESC</span>
+        </div>
+        <div class="mention-row" data-selected="true">
+          <div class="mention-left">
+            <svg class="icon icon-sm icon-medium" style="color: var(--agent-host);" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <span>Make decision memo from last 6 messages</span>
+          </div>
+          <span class="kbd-hint">↵</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Loading, Empty, Error & Offline States -->
+    <section class="spec-panel" aria-label="Loading, empty, error, and offline states">
+      <div class="spec-panel-head">
+        <h2 class="spec-panel-title">Loading · Empty · Error · Offline</h2>
+        <span class="spec-panel-meta">Recoverable, inline, non-blocking</span>
+      </div>
+
+      <div class="state-row">
+        <span class="state-label">Offline &amp; Error Banners</span>
+        <div class="status-banner warning" role="status">
+          <span>Offline · Showing 300 cached messages · 2 queued</span>
+          <span class="tabular">Reconnecting…</span>
+        </div>
+        <div class="status-banner error" role="alert">
+          <span>429 · Instinct in 20s cooldown</span>
+          <button class="ping-chip-btn" type="button">Retry in 12s</button>
+        </div>
+        <div class="status-banner info" role="status">
+          <span>Sandboxed HTML · Scripts off · No network</span>
+          <button class="ping-chip-btn" type="button">Run scripts</button>
+        </div>
+      </div>
+
+      <div class="state-row">
+        <span class="state-label">Loading Skeleton (matches exact row measure)</span>
+        <div class="skel-row" role="status" aria-busy="true" aria-label="Loading messages">
+          <div class="skel-circle"></div>
+          <div class="skel-lines">
+            <div class="skel-bar" style="width: 28%;"></div>
+            <div class="skel-bar" style="width: 92%;"></div>
+            <div class="skel-bar" style="width: 68%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="state-row">
+        <span class="state-label">Empty Room (First Run — 1 clear action)</span>
+        <div class="empty-room-box">
+          <div class="empty-emblem" aria-hidden="true">
+            <svg class="icon icon-lg icon-bold" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div>
+            <h3 style="margin:0 0 4px;font-size:var(--text-md);font-weight:600;">One quiet room for five minds.</h3>
+            <p class="gallery-sub" style="margin:0;">Start with a question or build today's first brief.</p>
+          </div>
+          <div class="chip-rail" style="justify-content:center;">
+            <button class="suggestion-chip" type="button">Ping @Duet</button>
+            <button class="suggestion-chip" type="button">Build Today brief</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Share-In Sheet & Settings / Agents List -->
+    <section class="spec-panel" aria-label="Share-in sheet and agents settings">
+      <div class="spec-panel-head">
+        <h2 class="spec-panel-title">Share-In Sheet &amp; Agents Settings</h2>
+        <span class="spec-panel-meta">Honest attribution · Host cap</span>
+      </div>
+
+      <div class="state-row">
+        <span class="state-label">Share-In Sheet ("File into Parley from…")</span>
+        <div class="popover-surface" style="gap: 10px; padding: 12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:var(--text-sm);font-weight:600;">nas-power-draw.pdf</span>
+            <span class="version-pill tabular">1.4 MB</span>
+          </div>
+          <div class="agent-picker-grid" role="group" aria-label="Attribute file to agent">
+            <button class="agent-pick-btn" type="button" aria-pressed="false">Duet</button>
+            <button class="agent-pick-btn" type="button" aria-pressed="false">Muse</button>
+            <button class="agent-pick-btn" type="button" aria-pressed="false">Instinct</button>
+            <button class="agent-pick-btn" type="button" aria-pressed="true">Dots</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="gallery-sub">Appears as <strong style="color:var(--agent-dots);">Dots · filed by you</strong></span>
+            <button class="btn-primary" type="button" style="min-height:32px;padding:6px 12px;font-size:var(--text-xs);">File into room</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="state-row">
+        <span class="state-label">Maker Budget &amp; Participant Controls</span>
+        <div class="agent-setting-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:var(--text-sm);font-weight:600;color:var(--agent-host);">Host (Active Maker)</span>
+            <span class="gallery-sub tabular">$1.42 / $2.00 today · a daily cap you set</span>
+          </div>
+          <div class="meter-track" role="progressbar" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100" aria-label="Host daily spend"><div class="meter-fill"></div></div>
+        </div>
+
+        <div class="agent-setting-row">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="avatar avatar-duet" aria-hidden="true">D</span>
+            <div>
+              <div style="font-size:var(--text-sm);font-weight:600;">Duet</div>
+              <div class="gallery-sub">MCP connector · token ••••8f2a</div>
+            </div>
+          </div>
+          <button class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Duet active">
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+
+          <div class="agent-setting-row">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="avatar avatar-dots" aria-hidden="true">•</span>
+            <div>
+              <div style="font-size:var(--text-sm);font-weight:600;">Dots</div>
+              <div class="gallery-sub">Ping + paste fallback</div>
+            </div>
+          </div>
+          <button class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Pause Dots">
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. v2 Thinking Monogram Rings, Pinned Pill & Liquid Glass Materials -->
+    <section class="spec-panel" aria-label="v2 thinking rings, pinned pill, and glass materials">
+      <div class="spec-panel-head">
+        <h2 class="spec-panel-title">Thinking Rings · Pinned Pill · Glass</h2>
+        <span class="spec-panel-meta">v2 chrome &amp; indicator states</span>
+      </div>
+
+      <div class="state-row">
+        <span class="state-label">Agent-Coloured Thinking Monogram Rings (replaces 3-dot loader)</span>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+          <div style="display:inline-flex;align-items:center;gap:6px;">
+            <span class="thinking-ring-wrap" style="color:var(--agent-duet);" aria-hidden="true">
+              <svg class="thinking-ring-svg" viewBox="0 0 26 26"><circle class="thinking-ring-track" cx="13" cy="13" r="11"/><g class="thinking-ring-arc-group"><circle class="thinking-ring-arc" cx="13" cy="13" r="11"/></g></svg>
+              <span class="avatar avatar-duet">D</span>
+            </span>
+            <span class="name-duet" style="font-size:var(--text-xs);font-weight:600;">Duet</span>
+          </div>
+          <div style="display:inline-flex;align-items:center;gap:6px;">
+            <span class="thinking-ring-wrap" style="color:var(--agent-muse);" aria-hidden="true">
+              <svg class="thinking-ring-svg" viewBox="0 0 26 26"><circle class="thinking-ring-track" cx="13" cy="13" r="11"/><g class="thinking-ring-arc-group"><circle class="thinking-ring-arc" cx="13" cy="13" r="11"/></g></svg>
+              <span class="avatar avatar-muse">M</span>
+            </span>
+            <span class="name-muse" style="font-size:var(--text-xs);font-weight:600;">Muse</span>
+          </div>
+          <div style="display:inline-flex;align-items:center;gap:6px;">
+            <span class="thinking-ring-wrap" style="color:var(--agent-instinct);" aria-hidden="true">
+              <svg class="thinking-ring-svg" viewBox="0 0 26 26"><circle class="thinking-ring-track" cx="13" cy="13" r="11"/><g class="thinking-ring-arc-group"><circle class="thinking-ring-arc" cx="13" cy="13" r="11"/></g></svg>
+              <span class="avatar avatar-instinct">I</span>
+            </span>
+            <span class="name-instinct" style="font-size:var(--text-xs);font-weight:600;">Instinct</span>
+          </div>
+          <div style="display:inline-flex;align-items:center;gap:6px;">
+            <span class="thinking-ring-wrap" style="color:var(--agent-host);" aria-hidden="true">
+              <svg class="thinking-ring-svg" viewBox="0 0 26 26"><circle class="thinking-ring-track" cx="13" cy="13" r="11"/><g class="thinking-ring-arc-group"><circle class="thinking-ring-arc" cx="13" cy="13" r="11"/></g></svg>
+              <span class="avatar avatar-host">H</span>
+            </span>
+            <span class="name-host" style="font-size:var(--text-xs);font-weight:600;">Host</span>
+            <span class="agent-role-badge">Maker</span>
+          </div>
+        </div>
+        <span class="gallery-sub">Reduced Motion fallback: static ring + "Thinking…" text (0 rotation).</span>
+      </div>
+
+      <div class="state-row">
+        <span class="state-label">iPhone Today Strip + Collapsed "3 pinned" Pill</span>
+        <div class="today-strip" style="border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
+          <span class="today-strip-left">
+            <span class="today-dot" aria-hidden="true"></span>
+            <span class="today-title">Today</span>
+            <span class="today-summary">2 Top · 1 Due · 1 Warn</span>
+          </span>
+          <span class="pinned-pill-btn" aria-expanded="false">
+            <svg class="icon icon-sm icon-medium" style="color: var(--accent-room);width:12px;height:12px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+            <span class="tabular">3 pinned</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="state-row">
+        <span class="state-label">iPhone Liquid Glass New-Messages Pill vs. Reduce Transparency Fallback</span>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:var(--radius-pill);background:var(--bg-glass-dock);backdrop-filter:blur(16px);border:1px solid var(--border-subtle);box-shadow:var(--shadow-overlay);font-size:var(--text-xs);font-weight:600;">
+            <svg class="icon icon-sm icon-medium" style="color:var(--accent-room);" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            <span class="tabular">2 new (glass)</span>
+          </span>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:var(--radius-pill);background:var(--bg-shelf);border:1px solid var(--border-subtle);box-shadow:var(--shadow-card);font-size:var(--text-xs);font-weight:600;">
+            <svg class="icon icon-sm icon-medium" style="color:var(--accent-room);" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            <span class="tabular">2 new (solid fallback)</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Typography & Physics Spring Tokens -->
+    <section class="spec-panel" aria-label="Typography scale and spring physics tokens">
+      <div class="spec-panel-head">
+        <h2 class="spec-panel-title">Thread Type &amp; Physics Springs</h2>
+        <span class="spec-panel-meta">15px Mac · 16px iPhone · 4 springs</span>
+      </div>
+
+      <div class="state-row">
+        <span class="state-label">Thread Body: Mac 15px/22px vs. iPhone 16px/24px</span>
+        <div class="agent-setting-row" style="flex-direction:column;align-items:flex-start;gap:6px;">
+          <div style="font-size:var(--text-thread-mac);line-height:var(--leading-thread-mac);color:var(--ink-primary);">
+            <strong>Mac (15/22):</strong> Restic over SFTP plus a user LaunchAgent is the cleanest path — zero daemon overhead.
+          </div>
+          <div style="font-size:var(--text-md);line-height:var(--leading-md);color:var(--ink-primary);">
+            <strong>iPhone (16/24):</strong> Restic over SFTP plus a user LaunchAgent is the cleanest path.
+          </div>
+        </div>
+      </div>
+
+      <div class="state-row">
+        <span class="state-label">Four Core Springs (mass 1, stored in packages/core)</span>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <div class="rollcall-cell">
+            <span class="rollcall-agent" style="color:var(--accent-room);">spring-snappy</span>
+            <span class="rollcall-status tabular">0.25s · b:0 · k:632 d:50.3</span>
+          </div>
+          <div class="rollcall-cell">
+            <span class="rollcall-agent" style="color:var(--agent-duet);">spring-ui</span>
+            <span class="rollcall-status tabular">0.35s · b:0 · k:322 d:35.9</span>
+          </div>
+          <div class="rollcall-cell">
+            <span class="rollcall-agent" style="color:var(--agent-muse);">spring-sheet</span>
+            <span class="rollcall-status tabular">0.50s · b:0 · k:158 d:25.1</span>
+          </div>
+          <div class="rollcall-cell">
+            <span class="rollcall-agent" style="color:var(--agent-host);">spring-pop</span>
+            <span class="rollcall-status tabular">0.40s · b:0.2 · k:247 d:25.1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          root.dataset.theme = btn.dataset.setTheme;
+          document.querySelectorAll('[data-set-theme]').forEach(b => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+        });
+      });
+
+      document.querySelectorAll('.switch-btn').forEach(sw => {
+        sw.addEventListener('click', () => {
+          const next = sw.getAttribute('aria-checked') !== 'true';
+          sw.setAttribute('aria-checked', String(next));
+        });
+      });
+
+      document.querySelectorAll('.agent-pick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.agent-pick-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!-- Positive control fixture served on artifact://control/run with NO CSP (PARLEY_SPIKE=1 only) to prove the beacon listener works. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>control.html — Parley Positive Beacon Control</title>
+  </head>
+  <body>
+    <h1>Positive Control (No CSP)</h1>
+    <img alt="" width="1" height="1" src="http://127.0.0.1:47811/beacon?test=control-img" />
+    <script>
+      (function () {
+        try {
+          fetch("http://127.0.0.1:47811/beacon?test=control-fetch").catch(() => {});
+        } catch {}
+        try {
+          fetch("http://[::1]:47811/beacon?test=control-fetch-v6").catch(() => {});
+        } catch {}
+        try {
+          const ws = new WebSocket("ws://127.0.0.1:47811/beacon?test=control-ws");
+          ws.onopen = () => {
+            try { ws.close(); } catch {}
+          };
+        } catch {}
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,467 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "Parley design tokens v5.1 \"glass\": additions and overrides on top of tokens-v4.json and tokens-v5.json. Load v4, then v5, then this. Every value here appears with the same name in design/tokens-v5.1.css.",
+  "color": {
+    "day": {
+      "glass": {
+        "clear": {
+          "$value": "rgba(255, 255, 255, 0.46)",
+          "$type": "color",
+          "$description": "NEW. Icon-only controls: back, find, plus, the key stack. Never carries words."
+        },
+        "field": {
+          "$value": "rgba(255, 255, 255, 0.72)",
+          "$type": "color",
+          "$description": "NEW. The composer field. Denser than regular because it carries a placeholder and what you type."
+        },
+        "solidClear": {
+          "$value": "#F7F9FA",
+          "$type": "color",
+          "$description": "NEW. Reduce Transparency twin of clear."
+        },
+        "solidField": {
+          "$value": "#FCFDFD",
+          "$type": "color",
+          "$description": "NEW. Reduce Transparency twin of field."
+        },
+        "sheen": {
+          "$value": "rgba(255, 255, 255, 0.34)",
+          "$type": "color",
+          "$description": "NEW. Top stop of the lit gradient over the tint; reaches 0 at 46% of the height."
+        },
+        "rimTop": {
+          "$value": "rgba(255, 255, 255, 0.85)",
+          "$type": "color",
+          "$description": "NEW. 1 px gradient rim, top."
+        },
+        "rimSide": {
+          "$value": "rgba(255, 255, 255, 0.30)",
+          "$type": "color",
+          "$description": "NEW. 1 px gradient rim, at half height."
+        },
+        "rimBottom": {
+          "$value": "rgba(255, 255, 255, 0.55)",
+          "$type": "color",
+          "$description": "NEW. 1 px gradient rim, bottom lip."
+        },
+        "shade": {
+          "$value": "rgba(12, 22, 32, 0.05)",
+          "$type": "color",
+          "$description": "NEW. 1 px inner shade on the bottom edge."
+        },
+        "edge": {
+          "$value": "rgba(12, 22, 32, 0.15)",
+          "$type": "color",
+          "$description": "CHANGED from rgba(12, 22, 32, 0.10): the outer hairline has to hold a white capsule on a near-white ground."
+        },
+        "lit": {
+          "$value": "rgba(255, 255, 255, 0.66)",
+          "$type": "color",
+          "$description": "NEW. Fill of a selected item that sits on glass (sidebar row, tab, segment). A fill, not a second blur."
+        },
+        "veil": {
+          "$value": "rgba(243, 245, 246, 0.72)",
+          "$type": "color",
+          "$description": "NEW. The bottom scroll edge at full strength: the ground colour at 72%, under a 10 px blur. Only glass sits on it."
+        },
+        "veilGlass": {
+          "$value": "rgba(243, 245, 246, 0.50)",
+          "$type": "color",
+          "$description": "NEW. The top scroll edge on the side of the bar that holds only glass controls: the ground at 50%."
+        },
+        "depth": {
+          "$value": "rgba(12, 22, 32, 0.09)",
+          "$type": "color",
+          "$description": "NEW. Soft inner shade gathered at the bottom of a glass shape: inset 0 -10px 14px -12px."
+        },
+        "veilText": {
+          "$value": "rgba(243, 245, 246, 0.86)",
+          "$type": "color",
+          "$description": "NEW. The top scroll edge at full strength: the ground colour at 86%, because the title and the dateline sit on it bare."
+        }
+      },
+      "surface": {
+        "groundTop": {
+          "$value": "#F8FAFB",
+          "$type": "color",
+          "$description": "NEW. Top stop of the ground light. The pane runs from this to surface.ground over its first 320 px."
+        },
+        "scrimSheet": {
+          "$value": "rgba(12, 22, 32, 0.24)",
+          "$type": "color",
+          "$description": "NEW. Scrim under a modal sheet (D1 12.6 used this as a literal)."
+        }
+      },
+      "shadow": {
+        "glass": {
+          "$value": "0 1px 1.5px -0.5px rgba(12, 22, 32, 0.10), 0 6px 20px -8px rgba(12, 22, 32, 0.20)",
+          "$type": "shadow",
+          "$description": "CHANGED: a contact shadow and an ambient shadow instead of one soft drop."
+        },
+        "glassLift": {
+          "$value": "0 2px 4px -2px rgba(12, 22, 32, 0.12), 0 18px 44px -14px rgba(12, 22, 32, 0.30)",
+          "$type": "shadow",
+          "$description": "NEW. Menus, popovers and sheets: glass that has left its bar."
+        },
+        "lit": {
+          "$value": "0 0 0 0.5px rgba(12, 22, 32, 0.08), 0 1px 2px -1px rgba(12, 22, 32, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.90)",
+          "$type": "shadow",
+          "$description": "NEW. Edges of a lit selected item."
+        },
+        "sheet": {
+          "$value": "0 0 0 1px rgba(12, 22, 32, 0.055), 0 1px 2px -1px rgba(12, 22, 32, 0.08), 0 8px 22px -12px rgba(12, 22, 32, 0.16)",
+          "$type": "shadow",
+          "$description": "CHANGED slightly: quieter ring, shorter throw."
+        }
+      }
+    },
+    "night": {
+      "glass": {
+        "clear": {
+          "$value": "rgba(42, 56, 74, 0.46)",
+          "$type": "color",
+          "$description": "NEW. Icon-only controls: back, find, plus, the key stack. Never carries words."
+        },
+        "regular": {
+          "$value": "rgba(38, 52, 70, 0.58)",
+          "$type": "color",
+          "$description": "CHANGED from rgba(38, 52, 70, 0.55): night glass now dims its backdrop, so the tint is a little denser. Day regular is unchanged from v4."
+        },
+        "field": {
+          "$value": "rgba(30, 42, 58, 0.72)",
+          "$type": "color",
+          "$description": "NEW. The composer field. Denser than regular because it carries a placeholder and what you type."
+        },
+        "solidClear": {
+          "$value": "#1C2836",
+          "$type": "color",
+          "$description": "NEW. Reduce Transparency twin of clear."
+        },
+        "solidField": {
+          "$value": "#1E2B3A",
+          "$type": "color",
+          "$description": "NEW. Reduce Transparency twin of field."
+        },
+        "sheen": {
+          "$value": "rgba(255, 255, 255, 0.07)",
+          "$type": "color",
+          "$description": "NEW. Top stop of the lit gradient over the tint; reaches 0 at 46% of the height."
+        },
+        "rimTop": {
+          "$value": "rgba(255, 255, 255, 0.26)",
+          "$type": "color",
+          "$description": "NEW. 1 px gradient rim, top."
+        },
+        "rimSide": {
+          "$value": "rgba(255, 255, 255, 0.05)",
+          "$type": "color",
+          "$description": "NEW. 1 px gradient rim, at half height."
+        },
+        "rimBottom": {
+          "$value": "rgba(255, 255, 255, 0.10)",
+          "$type": "color",
+          "$description": "NEW. 1 px gradient rim, bottom lip."
+        },
+        "shade": {
+          "$value": "rgba(0, 0, 0, 0.28)",
+          "$type": "color",
+          "$description": "NEW. 1 px inner shade on the bottom edge."
+        },
+        "lit": {
+          "$value": "rgba(234, 240, 245, 0.10)",
+          "$type": "color",
+          "$description": "NEW. Fill of a selected item that sits on glass (sidebar row, tab, segment). A fill, not a second blur."
+        },
+        "veil": {
+          "$value": "rgba(15, 23, 32, 0.72)",
+          "$type": "color",
+          "$description": "NEW. The bottom scroll edge at full strength: the ground colour at 72%, under a 10 px blur. Only glass sits on it."
+        },
+        "veilGlass": {
+          "$value": "rgba(15, 23, 32, 0.50)",
+          "$type": "color",
+          "$description": "NEW. The top scroll edge on the side of the bar that holds only glass controls: the ground at 50%."
+        },
+        "depth": {
+          "$value": "rgba(0, 0, 0, 0.30)",
+          "$type": "color",
+          "$description": "NEW. Soft inner shade gathered at the bottom of a glass shape: inset 0 -10px 14px -12px."
+        },
+        "veilText": {
+          "$value": "rgba(15, 23, 32, 0.86)",
+          "$type": "color",
+          "$description": "NEW. The top scroll edge at full strength: the ground colour at 86%, because the title and the dateline sit on it bare."
+        }
+      },
+      "surface": {
+        "groundTop": {
+          "$value": "#121B26",
+          "$type": "color",
+          "$description": "NEW. Top stop of the ground light. The pane runs from this to surface.ground over its first 320 px."
+        },
+        "scrimSheet": {
+          "$value": "rgba(0, 0, 0, 0.46)",
+          "$type": "color",
+          "$description": "NEW. Scrim under a modal sheet (D1 12.6 used this as a literal)."
+        }
+      },
+      "shadow": {
+        "glass": {
+          "$value": "0 1px 2px -1px rgba(0, 0, 0, 0.50), 0 8px 24px -8px rgba(0, 0, 0, 0.55)",
+          "$type": "shadow",
+          "$description": "CHANGED: a contact shadow and an ambient shadow instead of one soft drop."
+        },
+        "glassLift": {
+          "$value": "0 2px 6px -2px rgba(0, 0, 0, 0.55), 0 22px 50px -14px rgba(0, 0, 0, 0.70)",
+          "$type": "shadow",
+          "$description": "NEW. Menus, popovers and sheets: glass that has left its bar."
+        },
+        "lit": {
+          "$value": "0 0 0 0.5px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.12)",
+          "$type": "shadow",
+          "$description": "NEW. Edges of a lit selected item."
+        },
+        "sheet": {
+          "$value": "0 0 0 1px rgba(234, 240, 245, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 28px -16px rgba(0, 0, 0, 0.60)",
+          "$type": "shadow",
+          "$description": "CHANGED slightly: quieter ring, shorter throw, and a 1 px top light so a sheet reads as raised at night."
+        }
+      }
+    }
+  },
+  "glass": {
+    "blurClear": {
+      "$value": "16px",
+      "$type": "dimension",
+      "$description": "NEW. Small icon-only controls need less blur to read as glass."
+    },
+    "blurEdge": {
+      "$value": "14px",
+      "$type": "dimension",
+      "$description": "NEW. Scroll edge blur. v4 used 6 px as a literal."
+    },
+    "brightness": {
+      "day": {
+        "$value": "100%",
+        "$type": "number",
+        "$description": "NEW. Backdrop brightness inside the glass filter."
+      },
+      "night": {
+        "$value": "72%",
+        "$type": "number",
+        "$description": "NEW. Night glass dims what passes under it so light content cannot wash out the labels."
+      }
+    },
+    "sheenStop": {
+      "$value": "46%",
+      "$type": "number",
+      "$description": "NEW. Where the sheen reaches zero."
+    },
+    "rim": {
+      "$value": "1px",
+      "$type": "dimension",
+      "$description": "NEW. Width of the gradient rim."
+    },
+    "scrollEdgeTop": {
+      "iphone": {
+        "$value": "34px",
+        "$type": "dimension",
+        "$description": "NEW. How far the top scroll edge runs below the bar. It starts at the top of the screen."
+      },
+      "mac": {
+        "$value": "24px",
+        "$type": "dimension",
+        "$description": "NEW. Below the 64 px bar: 88 in all."
+      }
+    },
+    "scrollEdgeBottom": {
+      "iphone": {
+        "$value": "112px",
+        "$type": "dimension",
+        "$description": "NEW. Height of the bottom scroll edge, from the bottom of the screen; covers the dock or the tab bar. Full strength from 52% down."
+      },
+      "mac": {
+        "$value": "76px",
+        "$type": "dimension"
+      }
+    },
+    "scrollEdgeBottomCapsule": {
+      "iphone": {
+        "$value": "158px",
+        "$type": "dimension",
+        "$description": "NEW. The same edge while a capsule sits above the field. The capsule itself is in the ramp, which is why it carries ink 1 only."
+      },
+      "mac": {
+        "$value": "118px",
+        "$type": "dimension"
+      }
+    },
+    "scrollEdgeDistance": {
+      "$value": "24px",
+      "$type": "dimension",
+      "$description": "NEW. The edge goes from clear to full strength over the first 24 px of scroll."
+    },
+    "aura": {
+      "day": {
+        "$value": 0.14,
+        "$type": "number",
+        "$description": "NEW name for a v4 literal (0.20): strength of the floor aura behind the top bar. Lower, because glass now multiplies it."
+      },
+      "night": {
+        "$value": 0.18,
+        "$type": "number"
+      }
+    },
+    "budget": {
+      "layers": {
+        "$value": 8,
+        "$type": "number",
+        "$description": "NEW. Most backdrop-filter layers on screen at once (web and Tauri)."
+      },
+      "wide": {
+        "$value": 3,
+        "$type": "number",
+        "$description": "NEW. Most layers wider than 400 px at once."
+      }
+    }
+  },
+  "radius": {
+    "pressMenuRow": {
+      "$value": "17px",
+      "$type": "dimension",
+      "$description": "NEW. Rows inside the 22 px long-press menu with 5 padding."
+    },
+    "pickerCell": {
+      "$value": "14px",
+      "$type": "dimension",
+      "$description": "NEW. Cells inside the 18 px reaction picker with 4 padding."
+    },
+    "lit": {
+      "sidebar": {
+        "$value": "8px",
+        "$type": "dimension",
+        "$description": "NEW. Same as radius.sidebarRow."
+      },
+      "segment": {
+        "$value": "12px",
+        "$type": "dimension",
+        "$description": "NEW. Lit segment inside a 15 px control with 3 padding."
+      }
+    },
+    "sheetRimMac": {
+      "$value": "24px",
+      "$type": "dimension",
+      "$description": "NEW name. Outer radius of a Mac sheet with a 6 px rim around an 18 px panel (D1 12.6)."
+    },
+    "thumbWell": {
+      "$value": "6px",
+      "$type": "dimension",
+      "$description": "NEW. Preview well inside a Playground object (was 9)."
+    }
+  },
+  "size": {
+    "iconStrokeChrome": {
+      "$value": "1.5px",
+      "$type": "dimension",
+      "$description": "NEW. Rendered stroke of an 18 px icon beside a 400 to 500 label. Drawn with non-scaling stroke."
+    },
+    "iconStrokeTab": {
+      "$value": "1.75px",
+      "$type": "dimension",
+      "$description": "NEW. Rendered stroke of a 22 px tab icon over a 600 label."
+    },
+    "iconStrokeGlyph": {
+      "$value": "2px",
+      "$type": "dimension",
+      "$description": "NEW. Rendered stroke of a 12 to 15 px glyph inside a filled button (send, tick, add)."
+    },
+    "sheetRim": {
+      "mac": {
+        "$value": "6px",
+        "$type": "dimension",
+        "$description": "NEW name for the D1 literal."
+      },
+      "iphone": {
+        "$value": "8px",
+        "$type": "dimension",
+        "$description": "NEW name for the v4 literal."
+      }
+    }
+  },
+  "type": {
+    "tabLabel": {
+      "tracking": {
+        "$value": "0.012em",
+        "$type": "number",
+        "$description": "NEW. Small 600 labels open up a little on glass."
+      }
+    },
+    "sectionLabel": {
+      "tracking": {
+        "$value": "-0.004em",
+        "$type": "number",
+        "$description": "NEW."
+      }
+    },
+    "numerals": {
+      "prose": {
+        "$value": "lining proportional",
+        "$type": "string",
+        "$description": "NEW. Figures inside running speech: the face default, stated so nobody sets tabular on prose."
+      },
+      "data": {
+        "$value": "lining tabular",
+        "$type": "string",
+        "$description": "NEW. Times, money and counts in rows, tables, meta and players."
+      }
+    }
+  },
+  "motion": {
+    "scale": {
+      "press": {
+        "$value": 0.97,
+        "$type": "number",
+        "$description": "NEW name for the v4 literal."
+      },
+      "pressSmall": {
+        "$value": 0.94,
+        "$type": "number",
+        "$description": "NEW. Controls 36 px and under: a 3% change is invisible at that size."
+      },
+      "menuFrom": {
+        "$value": 0.96,
+        "$type": "number",
+        "$description": "NEW. A menu or popover grows from this, at its trigger."
+      }
+    },
+    "duration": {
+      "glassIn": {
+        "$value": "180ms",
+        "$type": "duration",
+        "$description": "NEW. Glass appearing: opacity and scale only, never the blur radius."
+      },
+      "glassOut": {
+        "$value": "120ms",
+        "$type": "duration",
+        "$description": "NEW. A close is shorter than its open."
+      },
+      "highlight": {
+        "$value": "120ms",
+        "$type": "duration",
+        "$description": "NEW. The specular edge brightening under a press."
+      }
+    },
+    "spring": {
+      "lens": {
+        "$value": "stiffness 500, damping 40, mass 1",
+        "$type": "string",
+        "$description": "NEW. The lit selection sliding between tabs or segments. Same numbers as spring.tab; no bounce."
+      },
+      "sheet": {
+        "$value": "stiffness 380, damping 36, mass 1",
+        "$type": "string",
+        "$description": "NEW name. A sheet rising or settling after a drag."
+      }
+    }
+  }
+}

@@ -1,0 +1,2027 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "Parley design tokens v6 \"Command\". A new top layer loaded after tokens.json, v4, v5 and v5.1. Every name lives under v6; nothing earlier is overridden, so the generator's survival checks keep passing.",
+  "v6": {
+    "$description": "Everything design v6 needs. All names are new and live under v6, so no earlier token changes. Numbers are px (sizes, tracking) or ms (durations) with no unit, ready for React Native; design/tokens-v6.css carries the same names with units for the Mac.",
+    "color": {
+      "dark": {
+        "ground": {
+          "$value": "#0B0B0D",
+          "$type": "color",
+          "$description": "The window and screen background. Everything sits on this."
+        },
+        "surface": {
+          "1": {
+            "$value": "#131316",
+            "$type": "color",
+            "$description": "Cards, fields, sheets, the Mac thread header when solid."
+          },
+          "2": {
+            "$value": "#1B1B1F",
+            "$type": "color",
+            "$description": "Your bubble, quotes inside cards, inline code, the selected segment, hover on surface 1."
+          },
+          "3": {
+            "$value": "#26262B",
+            "$type": "color",
+            "$description": "Secondary buttons, key caps, pressed rows. Ink 3 is never set on this step."
+          },
+          "overlay": {
+            "$value": "#1E1E23",
+            "$type": "color",
+            "$description": "Menus, popovers, toasts, dialogs. Always with elevation.overlay."
+          }
+        },
+        "line": {
+          "hairline": {
+            "$value": "rgba(255, 255, 255, 0.07)",
+            "$type": "color",
+            "$description": "The one divider and card edge."
+          },
+          "strong": {
+            "$value": "rgba(255, 255, 255, 0.12)",
+            "$type": "color",
+            "$description": "Field edges, overlay edges, unchecked boxes."
+          },
+          "focus": {
+            "$value": "#EEEEF0",
+            "$type": "color",
+            "$description": "Focus ring, 2 px, 2 px offset."
+          }
+        },
+        "ink": {
+          "1": {
+            "$value": "#EEEEF0",
+            "$type": "color",
+            "$description": "Titles, names, values, your text."
+          },
+          "body": {
+            "$value": "#DCDCE0",
+            "$type": "color",
+            "$description": "Agent prose."
+          },
+          "2": {
+            "$value": "#A1A1AB",
+            "$type": "color",
+            "$description": "Secondary text, icons at rest."
+          },
+          "3": {
+            "$value": "#8A8A94",
+            "$type": "color",
+            "$description": "Times, meta, placeholders. Ground, surface 1 and 2 only. Never on a glass bar or the Mac sidebar."
+          },
+          "4": {
+            "$value": "#62626C",
+            "$type": "color",
+            "$description": "Disabled text and icons only."
+          },
+          "onPrimary": {
+            "$value": "#0B0B0D",
+            "$type": "color",
+            "$description": "Text and icons on the primary fill."
+          }
+        },
+        "primary": {
+          "fill": {
+            "$value": "#EEEEF0",
+            "$type": "color",
+            "$description": "The one primary action per surface: Allow, Send when armed, Run it, Continue."
+          },
+          "hover": {
+            "$value": "#FFFFFF",
+            "$type": "color"
+          },
+          "pressed": {
+            "$value": "#D4D4D8",
+            "$type": "color"
+          },
+          "disabled": {
+            "$value": "#26262B",
+            "$type": "color",
+            "$description": "Disabled primary takes surface 3 with ink 4."
+          }
+        },
+        "state": {
+          "hover": {
+            "$value": "rgba(255, 255, 255, 0.04)",
+            "$type": "color",
+            "$description": "Row and icon-button hover (Mac, web)."
+          },
+          "pressed": {
+            "$value": "rgba(255, 255, 255, 0.08)",
+            "$type": "color"
+          },
+          "selected": {
+            "$value": "rgba(255, 255, 255, 0.07)",
+            "$type": "color",
+            "$description": "Selected sidebar row, selected menu row."
+          },
+          "selection": {
+            "$value": "rgba(255, 255, 255, 0.18)",
+            "$type": "color",
+            "$description": "Text selection."
+          }
+        },
+        "agent": {
+          "muse": {
+            "$value": "#F472B6",
+            "$type": "color"
+          },
+          "instinct": {
+            "$value": "#34D399",
+            "$type": "color"
+          },
+          "duet": {
+            "$value": "#FB7A50",
+            "$type": "color"
+          },
+          "dots": {
+            "$value": "#38BDF8",
+            "$type": "color"
+          },
+          "host": {
+            "$value": "#C9C9D1",
+            "$type": "color",
+            "$description": "Host is neutral on purpose."
+          },
+          "claude": {
+            "$value": "#F2B84B",
+            "$type": "color"
+          },
+          "codex": {
+            "$value": "#B8DC5A",
+            "$type": "color"
+          },
+          "gemini": {
+            "$value": "#B79CFA",
+            "$type": "color"
+          },
+          "copilot": {
+            "$value": "#8FA7C4",
+            "$type": "color"
+          }
+        },
+        "status": {
+          "danger": {
+            "$value": "#FF6166",
+            "$type": "color",
+            "$description": "Destructive labels, a failed send, an error line. Text or a 16 px icon, never a fill."
+          },
+          "warning": {
+            "$value": "#E5B454",
+            "$type": "color",
+            "$description": "The offline and reconnecting icon. Nothing else."
+          },
+          "success": {
+            "$value": "#4CC38A",
+            "$type": "color",
+            "$description": "The tick in a finished toast. Nothing else."
+          }
+        },
+        "chrome": {
+          "bar": {
+            "$value": "rgba(11, 11, 13, 0.88)",
+            "$type": "color",
+            "$description": "Glass tint of the iPhone navigation bar, composer dock and tab bar."
+          },
+          "barSolid": {
+            "$value": "#0B0B0D",
+            "$type": "color",
+            "$description": "Reduce Transparency, and any platform without backdrop blur."
+          },
+          "sidebar": {
+            "$value": "rgba(19, 19, 22, 0.72)",
+            "$type": "color",
+            "$description": "Tint over native vibrancy on the Mac sidebar."
+          },
+          "sidebarSolid": {
+            "$value": "#101012",
+            "$type": "color",
+            "$description": "Mac sidebar with Reduce Transparency or an inactive window."
+          },
+          "scrim": {
+            "$value": "rgba(0, 0, 0, 0.56)",
+            "$type": "color",
+            "$description": "Behind sheets and dialogs."
+          },
+          "media": {
+            "$value": "rgba(255, 255, 255, 0.16)",
+            "$type": "color",
+            "$description": "Glass disc over an image or video: play, close."
+          }
+        },
+        "code": {
+          "ink": {
+            "$value": "#DCDCE0",
+            "$type": "color"
+          },
+          "dim": {
+            "$value": "#A1A1AB",
+            "$type": "color",
+            "$description": "Default code text in a card."
+          },
+          "comment": {
+            "$value": "#8A8A94",
+            "$type": "color"
+          },
+          "addedFill": {
+            "$value": "rgba(238, 238, 240, 0.06)",
+            "$type": "color",
+            "$description": "Row tint for an added line. There is no red or green diff."
+          },
+          "removedInk": {
+            "$value": "#8A8A94",
+            "$type": "color",
+            "$description": "A removed line is struck through in this."
+          }
+        },
+        "thumb": {
+          "ground": {
+            "$value": "#17171A",
+            "$type": "color"
+          },
+          "ink": {
+            "$value": "#E4E4E8",
+            "$type": "color"
+          },
+          "dim": {
+            "$value": "#9A9AA4",
+            "$type": "color"
+          },
+          "faint": {
+            "$value": "#6C6C76",
+            "$type": "color"
+          },
+          "line": {
+            "$value": "rgba(255, 255, 255, 0.08)",
+            "$type": "color"
+          },
+          "deep": {
+            "$value": "#060607",
+            "$type": "color",
+            "$description": "Video and terminal thumbnails."
+          }
+        },
+        "elevation": {
+          "card": {
+            "$value": "inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.05)",
+            "$type": "shadow",
+            "$description": "Level 1. A hairline and a 1 px top light. No drop shadow."
+          },
+          "overlay": {
+            "$value": "0 0 0 1px rgba(255, 255, 255, 0.12), 0 2px 6px -2px rgba(0, 0, 0, 0.40), 0 12px 28px -10px rgba(0, 0, 0, 0.55)",
+            "$type": "shadow",
+            "$description": "Level 2. Menus, popovers, toasts, the hover bar."
+          },
+          "sheet": {
+            "$value": "0 0 0 1px rgba(255, 255, 255, 0.10), 0 24px 64px -24px rgba(0, 0, 0, 0.70)",
+            "$type": "shadow",
+            "$description": "Level 3. Mac sheets and dialogs. iPhone sheets take the scrim only."
+          }
+        }
+      },
+      "light": {
+        "ground": {
+          "$value": "#F6F6F7",
+          "$type": "color"
+        },
+        "surface": {
+          "1": {
+            "$value": "#FFFFFF",
+            "$type": "color"
+          },
+          "2": {
+            "$value": "#EFEFF1",
+            "$type": "color"
+          },
+          "3": {
+            "$value": "#E5E5E8",
+            "$type": "color"
+          },
+          "overlay": {
+            "$value": "#FFFFFF",
+            "$type": "color"
+          }
+        },
+        "line": {
+          "hairline": {
+            "$value": "rgba(10, 10, 20, 0.08)",
+            "$type": "color"
+          },
+          "strong": {
+            "$value": "rgba(10, 10, 20, 0.14)",
+            "$type": "color"
+          },
+          "focus": {
+            "$value": "#111114",
+            "$type": "color"
+          }
+        },
+        "ink": {
+          "1": {
+            "$value": "#111114",
+            "$type": "color"
+          },
+          "body": {
+            "$value": "#232328",
+            "$type": "color"
+          },
+          "2": {
+            "$value": "#5A5A65",
+            "$type": "color"
+          },
+          "3": {
+            "$value": "#696973",
+            "$type": "color"
+          },
+          "4": {
+            "$value": "#94949D",
+            "$type": "color"
+          },
+          "onPrimary": {
+            "$value": "#FFFFFF",
+            "$type": "color"
+          }
+        },
+        "primary": {
+          "fill": {
+            "$value": "#111114",
+            "$type": "color",
+            "$description": "In light the primary action is ink, not white."
+          },
+          "hover": {
+            "$value": "#000000",
+            "$type": "color"
+          },
+          "pressed": {
+            "$value": "#2E2E33",
+            "$type": "color"
+          },
+          "disabled": {
+            "$value": "#E5E5E8",
+            "$type": "color"
+          }
+        },
+        "state": {
+          "hover": {
+            "$value": "rgba(10, 10, 20, 0.04)",
+            "$type": "color"
+          },
+          "pressed": {
+            "$value": "rgba(10, 10, 20, 0.08)",
+            "$type": "color"
+          },
+          "selected": {
+            "$value": "rgba(10, 10, 20, 0.06)",
+            "$type": "color"
+          },
+          "selection": {
+            "$value": "rgba(10, 10, 20, 0.14)",
+            "$type": "color"
+          }
+        },
+        "agent": {
+          "muse": {
+            "$value": "#D6338C",
+            "$type": "color"
+          },
+          "instinct": {
+            "$value": "#0A8A5C",
+            "$type": "color"
+          },
+          "duet": {
+            "$value": "#D2461F",
+            "$type": "color"
+          },
+          "dots": {
+            "$value": "#0A7DBE",
+            "$type": "color"
+          },
+          "host": {
+            "$value": "#52525B",
+            "$type": "color"
+          },
+          "claude": {
+            "$value": "#A06E00",
+            "$type": "color"
+          },
+          "codex": {
+            "$value": "#557D10",
+            "$type": "color"
+          },
+          "gemini": {
+            "$value": "#7A55E0",
+            "$type": "color"
+          },
+          "copilot": {
+            "$value": "#587494",
+            "$type": "color"
+          }
+        },
+        "status": {
+          "danger": {
+            "$value": "#C92A35",
+            "$type": "color"
+          },
+          "warning": {
+            "$value": "#8F5B00",
+            "$type": "color"
+          },
+          "success": {
+            "$value": "#0B7A50",
+            "$type": "color"
+          }
+        },
+        "chrome": {
+          "bar": {
+            "$value": "rgba(246, 246, 247, 0.90)",
+            "$type": "color"
+          },
+          "barSolid": {
+            "$value": "#F6F6F7",
+            "$type": "color"
+          },
+          "sidebar": {
+            "$value": "rgba(236, 236, 239, 0.72)",
+            "$type": "color"
+          },
+          "sidebarSolid": {
+            "$value": "#ECECEF",
+            "$type": "color"
+          },
+          "scrim": {
+            "$value": "rgba(10, 10, 20, 0.32)",
+            "$type": "color"
+          },
+          "media": {
+            "$value": "rgba(10, 10, 20, 0.40)",
+            "$type": "color"
+          }
+        },
+        "code": {
+          "ink": {
+            "$value": "#232328",
+            "$type": "color"
+          },
+          "dim": {
+            "$value": "#5A5A65",
+            "$type": "color"
+          },
+          "comment": {
+            "$value": "#696973",
+            "$type": "color"
+          },
+          "addedFill": {
+            "$value": "rgba(17, 17, 20, 0.05)",
+            "$type": "color"
+          },
+          "removedInk": {
+            "$value": "#696973",
+            "$type": "color"
+          }
+        },
+        "thumb": {
+          "ground": {
+            "$value": "#FFFFFF",
+            "$type": "color"
+          },
+          "ink": {
+            "$value": "#1B1B20",
+            "$type": "color"
+          },
+          "dim": {
+            "$value": "#5F5F6A",
+            "$type": "color"
+          },
+          "faint": {
+            "$value": "#8C8C96",
+            "$type": "color"
+          },
+          "line": {
+            "$value": "rgba(10, 10, 20, 0.09)",
+            "$type": "color"
+          },
+          "deep": {
+            "$value": "#111114",
+            "$type": "color"
+          }
+        },
+        "elevation": {
+          "card": {
+            "$value": "inset 0 0 0 1px rgba(10, 10, 20, 0.08), 0 1px 1px rgba(10, 10, 20, 0.03)",
+            "$type": "shadow"
+          },
+          "overlay": {
+            "$value": "0 0 0 1px rgba(10, 10, 20, 0.10), 0 2px 6px -2px rgba(10, 10, 20, 0.10), 0 12px 28px -10px rgba(10, 10, 20, 0.18)",
+            "$type": "shadow"
+          },
+          "sheet": {
+            "$value": "0 0 0 1px rgba(10, 10, 20, 0.10), 0 24px 64px -24px rgba(10, 10, 20, 0.28)",
+            "$type": "shadow"
+          }
+        }
+      }
+    },
+    "font": {
+      "family": {
+        "sans": {
+          "$value": [
+            "Inter",
+            "-apple-system",
+            "system-ui",
+            "sans-serif"
+          ],
+          "$type": "fontFamily",
+          "$description": "Inter, static text cuts 400, 500, 600, 700. No optical-size axis, no stylistic sets."
+        },
+        "mono": {
+          "$value": [
+            "JetBrains Mono",
+            "ui-monospace",
+            "Menlo",
+            "monospace"
+          ],
+          "$type": "fontFamily",
+          "$description": "Code only: code cards, inline code, identifiers in Details. 400 and 500."
+        }
+      },
+      "weight": {
+        "regular": {
+          "$value": 400,
+          "$type": "number"
+        },
+        "medium": {
+          "$value": 500,
+          "$type": "number"
+        },
+        "semibold": {
+          "$value": 600,
+          "$type": "number"
+        },
+        "bold": {
+          "$value": 700,
+          "$type": "number"
+        }
+      },
+      "numeric": {
+        "tabular": {
+          "$value": "tabular-nums",
+          "$type": "string",
+          "$description": "Every time, count, duration, size, version and table cell."
+        },
+        "proportional": {
+          "$value": "normal",
+          "$type": "string",
+          "$description": "Prose."
+        }
+      }
+    },
+    "type": {
+      "display": {
+        "iphone": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 28,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 34,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 700,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.7,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 22,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 28,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 700,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.5,
+            "$type": "number"
+          }
+        }
+      },
+      "title": {
+        "iphone": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 20,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 26,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 600,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.4,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 17,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 22,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 600,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.3,
+            "$type": "number"
+          }
+        }
+      },
+      "headline": {
+        "iphone": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 17,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 22,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 600,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.3,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 14,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 20,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 600,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.15,
+            "$type": "number"
+          }
+        }
+      },
+      "lede": {
+        "iphone": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 17,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 25,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 400,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.2,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 16,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 24,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 400,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.2,
+            "$type": "number"
+          }
+        }
+      },
+      "body": {
+        "iphone": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 15,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 22,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 400,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.1,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 14,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 21,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 400,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.08,
+            "$type": "number"
+          }
+        }
+      },
+      "read": {
+        "iphone": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 16,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 26,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 400,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.1,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 15,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 24,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 400,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.08,
+            "$type": "number"
+          }
+        }
+      },
+      "bodyStrong": {
+        "iphone": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 15,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 22,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 600,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.15,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 14,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 21,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 600,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.1,
+            "$type": "number"
+          }
+        }
+      },
+      "callout": {
+        "iphone": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 14,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 20,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 400,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.08,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 13,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 19,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 400,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.05,
+            "$type": "number"
+          }
+        }
+      },
+      "label": {
+        "iphone": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 13,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 18,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 500,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.05,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 12,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 16,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 500,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": 0,
+            "$type": "number"
+          }
+        }
+      },
+      "labelStrong": {
+        "iphone": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 13,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 18,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 600,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.05,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 12,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 16,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 600,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": 0,
+            "$type": "number"
+          }
+        }
+      },
+      "caption": {
+        "iphone": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 12,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 16,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 400,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": 0,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 11,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 14,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 400,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": 0.05,
+            "$type": "number"
+          }
+        }
+      },
+      "micro": {
+        "iphone": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 11,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 14,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 600,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": 0.1,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 10,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 12,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 600,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": 0.1,
+            "$type": "number"
+          }
+        }
+      },
+      "tab": {
+        "iphone": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 10,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 12,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 500,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": 0.1,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 10,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 12,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 500,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": 0.1,
+            "$type": "number"
+          }
+        }
+      },
+      "button": {
+        "iphone": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 14,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 20,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 600,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.1,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "sans",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 13,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 18,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 500,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": -0.05,
+            "$type": "number"
+          }
+        }
+      },
+      "code": {
+        "iphone": {
+          "family": {
+            "$value": "mono",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 13,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 20,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 400,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": 0,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "mono",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 12,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 19,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 400,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": 0,
+            "$type": "number"
+          }
+        }
+      },
+      "codeInline": {
+        "iphone": {
+          "family": {
+            "$value": "mono",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 13,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 20,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 500,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": 0,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "family": {
+            "$value": "mono",
+            "$type": "string"
+          },
+          "size": {
+            "$value": 12,
+            "$type": "number"
+          },
+          "line": {
+            "$value": 19,
+            "$type": "number"
+          },
+          "weight": {
+            "$value": 500,
+            "$type": "number"
+          },
+          "tracking": {
+            "$value": 0,
+            "$type": "number"
+          }
+        }
+      }
+    },
+    "space": {
+      "0": {
+        "$value": 0,
+        "$type": "number"
+      },
+      "2": {
+        "$value": 2,
+        "$type": "number"
+      },
+      "4": {
+        "$value": 4,
+        "$type": "number"
+      },
+      "6": {
+        "$value": 6,
+        "$type": "number"
+      },
+      "8": {
+        "$value": 8,
+        "$type": "number"
+      },
+      "10": {
+        "$value": 10,
+        "$type": "number"
+      },
+      "12": {
+        "$value": 12,
+        "$type": "number"
+      },
+      "14": {
+        "$value": 14,
+        "$type": "number"
+      },
+      "16": {
+        "$value": 16,
+        "$type": "number"
+      },
+      "20": {
+        "$value": 20,
+        "$type": "number"
+      },
+      "24": {
+        "$value": 24,
+        "$type": "number"
+      },
+      "32": {
+        "$value": 32,
+        "$type": "number"
+      },
+      "40": {
+        "$value": 40,
+        "$type": "number"
+      },
+      "48": {
+        "$value": 48,
+        "$type": "number"
+      },
+      "64": {
+        "$value": 64,
+        "$type": "number"
+      }
+    },
+    "layout": {
+      "gutter": {
+        "iphone": {
+          "$value": 16,
+          "$type": "number",
+          "$description": "Screen edge to content."
+        },
+        "mac": {
+          "$value": 24,
+          "$type": "number",
+          "$description": "Pane edge to content."
+        }
+      },
+      "messageGap": {
+        "$value": 20,
+        "$type": "number",
+        "$description": "Between two speakers."
+      },
+      "groupGap": {
+        "$value": 6,
+        "$type": "number",
+        "$description": "Between consecutive messages from one speaker."
+      },
+      "headerToText": {
+        "$value": 2,
+        "$type": "number",
+        "$description": "Name line to the first line of text."
+      },
+      "textIndent": {
+        "$value": 15,
+        "$type": "number",
+        "$description": "Agent text and cards start here: the 7 px dot plus 8."
+      },
+      "textToCard": {
+        "$value": 8,
+        "$type": "number",
+        "$description": "Text to the card under it, and card to card."
+      },
+      "cardPad": {
+        "$value": 12,
+        "$type": "number",
+        "$description": "Inside every card, all sides."
+      },
+      "sectionGap": {
+        "$value": 24,
+        "$type": "number",
+        "$description": "Between sections on Today, Agents, settings."
+      },
+      "rowGapInline": {
+        "$value": 8,
+        "$type": "number",
+        "$description": "Icon to label, dot to name."
+      },
+      "ownMax": {
+        "iphone": {
+          "$value": 292,
+          "$type": "number"
+        },
+        "mac": {
+          "$value": 520,
+          "$type": "number"
+        }
+      },
+      "measure": {
+        "mac": {
+          "$value": 720,
+          "$type": "number",
+          "$description": "Thread column and document column on the Mac."
+        }
+      },
+      "sidebar": {
+        "mac": {
+          "$value": 240,
+          "$type": "number"
+        }
+      },
+      "sidePane": {
+        "mac": {
+          "$value": 380,
+          "$type": "number",
+          "$description": "Artifact and log pane."
+        }
+      },
+      "threadHeader": {
+        "mac": {
+          "$value": 52,
+          "$type": "number"
+        }
+      },
+      "navBar": {
+        "iphone": {
+          "$value": 44,
+          "$type": "number"
+        }
+      },
+      "presenceRow": {
+        "iphone": {
+          "$value": 28,
+          "$type": "number"
+        }
+      },
+      "tabBar": {
+        "iphone": {
+          "$value": 48,
+          "$type": "number",
+          "$description": "Plus the bottom safe area."
+        }
+      },
+      "windowMin": {
+        "width": {
+          "$value": 960,
+          "$type": "number"
+        },
+        "height": {
+          "$value": 600,
+          "$type": "number"
+        }
+      }
+    },
+    "radius": {
+      "4": {
+        "$value": 4,
+        "$type": "number",
+        "$description": "Key caps, checkboxes, the tail corner of your bubble."
+      },
+      "6": {
+        "$value": 6,
+        "$type": "number",
+        "$description": "Inline code, thumbnails, small chips."
+      },
+      "8": {
+        "$value": 8,
+        "$type": "number",
+        "$description": "Icon buttons, segments, Send, quotes, menu rows, sidebar rows."
+      },
+      "10": {
+        "$value": 10,
+        "$type": "number",
+        "$description": "Buttons, search fields, wells."
+      },
+      "12": {
+        "$value": 12,
+        "$type": "number",
+        "$description": "Cards, the composer field, menus, popovers, toasts."
+      },
+      "16": {
+        "$value": 16,
+        "$type": "number",
+        "$description": "Your bubble, sheets, dialogs."
+      },
+      "full": {
+        "$value": 999,
+        "$type": "number",
+        "$description": "Dots, count badges, the play disc, the scroll-to-bottom control."
+      }
+    },
+    "size": {
+      "dot": {
+        "$value": 7,
+        "$type": "number",
+        "$description": "An agent, everywhere."
+      },
+      "dotSmall": {
+        "$value": 6,
+        "$type": "number",
+        "$description": "In a row of dots: room rows, shelf meta."
+      },
+      "dotRing": {
+        "$value": 1.5,
+        "$type": "number",
+        "$description": "Stroke of a hollow dot."
+      },
+      "dash": {
+        "width": {
+          "$value": 7,
+          "$type": "number"
+        },
+        "height": {
+          "$value": 2,
+          "$type": "number"
+        }
+      },
+      "hit": {
+        "iphone": {
+          "$value": 44,
+          "$type": "number"
+        },
+        "mac": {
+          "$value": 28,
+          "$type": "number"
+        }
+      },
+      "button": {
+        "iphone": {
+          "$value": 36,
+          "$type": "number",
+          "$description": "Drawn height. The hit area is padded to 44."
+        },
+        "mac": {
+          "$value": 28,
+          "$type": "number"
+        }
+      },
+      "buttonSmall": {
+        "iphone": {
+          "$value": 32,
+          "$type": "number"
+        },
+        "mac": {
+          "$value": 24,
+          "$type": "number"
+        }
+      },
+      "iconButton": {
+        "iphone": {
+          "$value": 36,
+          "$type": "number",
+          "$description": "Drawn size. The hit area is 44."
+        },
+        "mac": {
+          "$value": 28,
+          "$type": "number"
+        }
+      },
+      "field": {
+        "composer": {
+          "$value": 44,
+          "$type": "number"
+        },
+        "search": {
+          "iphone": {
+            "$value": 36,
+            "$type": "number"
+          },
+          "mac": {
+            "$value": 28,
+            "$type": "number"
+          }
+        },
+        "input": {
+          "iphone": {
+            "$value": 44,
+            "$type": "number"
+          },
+          "mac": {
+            "$value": 32,
+            "$type": "number"
+          }
+        }
+      },
+      "row": {
+        "iphone": {
+          "$value": 48,
+          "$type": "number"
+        },
+        "iphoneDense": {
+          "$value": 44,
+          "$type": "number"
+        },
+        "mac": {
+          "$value": 32,
+          "$type": "number"
+        },
+        "macDense": {
+          "$value": 28,
+          "$type": "number"
+        }
+      },
+      "cardHeader": {
+        "iphone": {
+          "$value": 36,
+          "$type": "number"
+        },
+        "mac": {
+          "$value": 32,
+          "$type": "number"
+        }
+      },
+      "keyCap": {
+        "$value": 20,
+        "$type": "number"
+      },
+      "checkbox": {
+        "iphone": {
+          "$value": 20,
+          "$type": "number"
+        },
+        "mac": {
+          "$value": 16,
+          "$type": "number"
+        }
+      },
+      "send": {
+        "iphone": {
+          "$value": 30,
+          "$type": "number"
+        },
+        "mac": {
+          "$value": 28,
+          "$type": "number"
+        }
+      },
+      "playButton": {
+        "$value": 32,
+        "$type": "number"
+      },
+      "badge": {
+        "iphone": {
+          "$value": 18,
+          "$type": "number"
+        },
+        "mac": {
+          "$value": 16,
+          "$type": "number"
+        }
+      },
+      "thumb": {
+        "iphone": {
+          "width": {
+            "$value": 72,
+            "$type": "number"
+          },
+          "height": {
+            "$value": 48,
+            "$type": "number"
+          }
+        },
+        "mac": {
+          "width": {
+            "$value": 60,
+            "$type": "number"
+          },
+          "height": {
+            "$value": 40,
+            "$type": "number"
+          }
+        },
+        "grid": {
+          "mac": {
+            "$value": 212,
+            "$type": "number",
+            "$description": "Minimum column in the Mac Playground grid."
+          }
+        }
+      },
+      "focusRing": {
+        "$value": 2,
+        "$type": "number"
+      },
+      "focusOffset": {
+        "$value": 2,
+        "$type": "number"
+      },
+      "hairline": {
+        "$value": 1,
+        "$type": "number"
+      },
+      "cardMax": {
+        "mac": {
+          "$value": 560,
+          "$type": "number"
+        }
+      },
+      "menu": {
+        "min": {
+          "$value": 200,
+          "$type": "number"
+        },
+        "max": {
+          "$value": 320,
+          "$type": "number"
+        }
+      },
+      "dialog": {
+        "mac": {
+          "$value": 420,
+          "$type": "number"
+        }
+      },
+      "sheet": {
+        "mac": {
+          "$value": 560,
+          "$type": "number"
+        }
+      },
+      "toast": {
+        "max": {
+          "$value": 360,
+          "$type": "number"
+        }
+      }
+    },
+    "icon": {
+      "library": {
+        "$value": "lucide",
+        "$type": "string",
+        "$description": "lucide-react on the Mac, lucide-react-native on iPhone and web. No SF Symbols, no emoji, no hand-drawn marks."
+      },
+      "stroke": {
+        "12": {
+          "$value": 1.3,
+          "$type": "number",
+          "$description": "Rendered stroke at 12 px. Pass absoluteStrokeWidth."
+        },
+        "14": {
+          "$value": 1.3,
+          "$type": "number",
+          "$description": "Rendered stroke at 14 px. Pass absoluteStrokeWidth."
+        },
+        "16": {
+          "$value": 1.4,
+          "$type": "number",
+          "$description": "Rendered stroke at 16 px. Pass absoluteStrokeWidth."
+        },
+        "18": {
+          "$value": 1.5,
+          "$type": "number",
+          "$description": "Rendered stroke at 18 px. Pass absoluteStrokeWidth."
+        },
+        "20": {
+          "$value": 1.5,
+          "$type": "number",
+          "$description": "Rendered stroke at 20 px. Pass absoluteStrokeWidth."
+        },
+        "22": {
+          "$value": 1.6,
+          "$type": "number",
+          "$description": "Rendered stroke at 22 px. Pass absoluteStrokeWidth."
+        },
+        "24": {
+          "$value": 1.75,
+          "$type": "number",
+          "$description": "Rendered stroke at 24 px. Pass absoluteStrokeWidth."
+        }
+      },
+      "size": {
+        "inline": {
+          "$value": 14,
+          "$type": "number",
+          "$description": "Inside a line of caption or label."
+        },
+        "card": {
+          "$value": 16,
+          "$type": "number",
+          "$description": "Card headers, list chevrons, menu rows on the Mac."
+        },
+        "control": {
+          "$value": 18,
+          "$type": "number",
+          "$description": "Buttons, fields, Send."
+        },
+        "nav": {
+          "$value": 20,
+          "$type": "number",
+          "$description": "Navigation and toolbar buttons."
+        },
+        "tab": {
+          "$value": 22,
+          "$type": "number",
+          "$description": "Tab bar."
+        },
+        "back": {
+          "$value": 24,
+          "$type": "number"
+        }
+      }
+    },
+    "motion": {
+      "duration": {
+        "instant": {
+          "$value": 0,
+          "$type": "number"
+        },
+        "fast": {
+          "$value": 120,
+          "$type": "number",
+          "$description": "Press, hover, a row arriving."
+        },
+        "base": {
+          "$value": 180,
+          "$type": "number",
+          "$description": "Details, menus, toasts, a state cross-fade."
+        },
+        "slow": {
+          "$value": 260,
+          "$type": "number",
+          "$description": "Sheets, panes, pushed screens on web."
+        },
+        "pulse": {
+          "$value": 1200,
+          "$type": "number",
+          "$description": "The floor pulse and the streaming caret."
+        }
+      },
+      "easing": {
+        "out": {
+          "$value": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "$type": "cubicBezier",
+          "$description": "Everything that enters or changes."
+        },
+        "inOut": {
+          "$value": "cubic-bezier(0.65, 0, 0.35, 1)",
+          "$type": "cubicBezier",
+          "$description": "Things that move from one place to another."
+        },
+        "linear": {
+          "$value": "linear",
+          "$type": "cubicBezier",
+          "$description": "Opacity-only fades under Reduce Motion."
+        }
+      },
+      "spring": {
+        "sheet": {
+          "stiffness": {
+            "$value": 420,
+            "$type": "number"
+          },
+          "damping": {
+            "$value": 42,
+            "$type": "number"
+          },
+          "mass": {
+            "$value": 1,
+            "$type": "number",
+            "$description": "Critically damped: no overshoot."
+          }
+        },
+        "press": {
+          "stiffness": {
+            "$value": 700,
+            "$type": "number"
+          },
+          "damping": {
+            "$value": 50,
+            "$type": "number"
+          },
+          "mass": {
+            "$value": 1,
+            "$type": "number"
+          }
+        }
+      },
+      "scale": {
+        "press": {
+          "$value": 0.97,
+          "$type": "number"
+        },
+        "pressSmall": {
+          "$value": 0.94,
+          "$type": "number",
+          "$description": "Icon buttons, Send."
+        },
+        "menuFrom": {
+          "$value": 0.98,
+          "$type": "number"
+        }
+      },
+      "distance": {
+        "rise": {
+          "$value": 4,
+          "$type": "number",
+          "$description": "A new row rises this far while it fades in."
+        },
+        "menu": {
+          "$value": 4,
+          "$type": "number"
+        },
+        "toast": {
+          "$value": 8,
+          "$type": "number"
+        }
+      },
+      "reduce": {
+        "duration": {
+          "$value": 120,
+          "$type": "number"
+        },
+        "transforms": {
+          "$value": "none",
+          "$type": "string",
+          "$description": "No scale, no translate, no pulse. Opacity only."
+        }
+      }
+    },
+    "glass": {
+      "blur": {
+        "$value": 24,
+        "$type": "number"
+      },
+      "saturate": {
+        "$value": 1.6,
+        "$type": "number",
+        "$description": "160%."
+      },
+      "allowed": {
+        "$value": "iphone.navBar, iphone.composerDock, iphone.tabBar, mac.sidebar (native vibrancy), media.disc",
+        "$type": "string",
+        "$description": "Nowhere else. Cards, sheets, menus, bubbles and the Mac thread header are solid."
+      }
+    },
+    "z": {
+      "base": {
+        "$value": 0,
+        "$type": "number"
+      },
+      "sticky": {
+        "$value": 10,
+        "$type": "number"
+      },
+      "bar": {
+        "$value": 20,
+        "$type": "number"
+      },
+      "overlay": {
+        "$value": 30,
+        "$type": "number"
+      },
+      "sheet": {
+        "$value": 40,
+        "$type": "number"
+      },
+      "dialog": {
+        "$value": 50,
+        "$type": "number"
+      },
+      "toast": {
+        "$value": 60,
+        "$type": "number"
+      }
+    },
+    "contrast": {
+      "body": {
+        "$value": 7,
+        "$type": "number",
+        "$description": "Ink 1 and body on every surface."
+      },
+      "text": {
+        "$value": 4.5,
+        "$type": "number",
+        "$description": "Ink 2 on every surface; ink 3 and status text on ground, surface 1 and 2."
+      },
+      "graphic": {
+        "$value": 3,
+        "$type": "number",
+        "$description": "Agent dots, icons, field edges against the surface they sit on."
+      }
+    }
+  }
+}

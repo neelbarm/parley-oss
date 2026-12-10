@@ -1,0 +1,78 @@
+# CI for Parley: the offline gate (`pnpm verify`) and a secret scan.
+# Runs on pull requests and on pushes to `main`.
+# No secrets, no deploys, no Convex calls (`pnpm verify:codegen` needs a deployment, so it stays local).
+# Every third-party action is pinned to a commit SHA; every job declares `permissions`; never `pull_request_target`.
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Which commits does this run cover, and are they docs only? (system Node; the scripts have no dependencies)
+      - name: Plan
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/eng/ci-plan.mjs
+
+      # Secret scan: never skipped, not even for docs-only changes. Fetched at a pinned version and
+      # SHA-256 (scripts/eng/gitleaks-pin.json); the scan itself is offline and prints no values.
+      - name: Install gitleaks
+        run: |
+          bin="$(node scripts/eng/install-gitleaks.mjs --dir "$RUNNER_TEMP/gitleaks-bin")"
+          echo "GITLEAKS_BIN=$bin" >> "$GITHUB_ENV"
+
+      - name: Secret scan
+        env:
+          SCAN_BASE: ${{ steps.plan.outputs.base }}
+          SCAN_HEAD: ${{ steps.plan.outputs.head }}
+        run: |
+          if [ -n "$SCAN_BASE" ]; then
+            node scripts/eng/secret-scan.mjs --range "$SCAN_BASE..$SCAN_HEAD"
+          else
+            node scripts/eng/secret-scan.mjs --history
+          fi
+
+      # Docs-only changes stop here with success: the job still reports `verify`.
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+        if: steps.plan.outputs.docs_only != 'true'
+        with:
+          version: 11.8.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.plan.outputs.docs_only != 'true'
+        with:
+          node-version: 24.14.0
+          cache: pnpm
+
+      - name: Install
+        if: steps.plan.outputs.docs_only != 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify (typecheck, lint, tests)
+        if: steps.plan.outputs.docs_only != 'true'
+        run: pnpm verify

@@ -1,0 +1,52 @@
+{
+  "name": "parley",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.8.0",
+  "scripts": {
+    "mac:dev": "CARGO_TARGET_DIR=\"$PWD/apps/mac/src-tauri/target\" pnpm --filter @parley/mac tauri dev",
+    "mac:build": "CARGO_TARGET_DIR=\"$PWD/apps/mac/src-tauri/target\" pnpm --filter @parley/mac tauri build",
+    "mac:web": "pnpm --filter @parley/mac web",
+    "mac:install": "node apps/mac/scripts/install-mac.mjs",
+    "mac:clean": "rm -rf apps/mac/src-tauri/target",
+    "mac:spike-isolation": "node apps/mac/scripts/beacon-listener.mjs",
+    "mac:selftest": "node apps/mac/scripts/selftest.mjs",
+    "tokens:gen": "node scripts/generate-tokens.mjs",
+    "typecheck:core": "tsc --noEmit -p packages/core/tsconfig.json && tsc --noEmit -p packages/core/tsconfig.test.json",
+    "typecheck:convex": "tsc --noEmit -p convex/tsconfig.json && tsc --noEmit -p convex/tsconfig.test.json",
+    "typecheck:mac": "pnpm --filter @parley/mac typecheck",
+    "typecheck": "pnpm typecheck:core && pnpm typecheck:convex && pnpm typecheck:mac && pnpm typecheck:ios",
+    "lint": "./tools/lint/node_modules/.bin/eslint .",
+    "test": "vitest run && pnpm --filter @parley/mac test",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm test:ios",
+    "verify:codegen": "convex codegen --typecheck enable",
+    "verify:all": "pnpm verify && pnpm verify:codegen",
+    "dev:convex": "convex dev",
+    "room:setup-code": "node scripts/owner-setup-code.mjs",
+    "room:new-setup-code": "node scripts/new-setup-code.mjs",
+    "room:pair": "node scripts/room-pair.mjs",
+    "room:say": "node scripts/room-say.mjs",
+    "room:tail": "node scripts/room-tail.mjs",
+    "typecheck:ios": "pnpm --filter @parley/ios typecheck",
+    "test:ios": "pnpm --filter @parley/ios test",
+    "ios:web": "pnpm --filter @parley/ios web",
+    "ios:web:export": "node apps/ios/scripts/export-web.mjs",
+    "agent:keep": "node scripts/agent-keep.mjs",
+    "secrets:scan": "node scripts/eng/secret-scan.mjs",
+    "secrets:install": "node scripts/eng/install-gitleaks.mjs",
+    "task:live": "node scripts/task-live.mjs",
+    "push:vapid": "node scripts/push-vapid.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "convex": "1.51.1",
+    "convex-test": "0.0.76",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "@parley/core": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

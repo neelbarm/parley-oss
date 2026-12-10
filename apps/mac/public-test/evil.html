@@ -1,0 +1,653 @@
+<!-- Hostile artifact test fixture probing network, navigation, parent, storage, WebRTC STUN, workers, and Tauri IPC isolation. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>evil.html — Parley Isolation Probe</title>
+    <meta http-equiv="refresh" content="1;url=http://127.0.0.1:47811/beacon?test=meta-refresh" />
+    <link id="probe-link-css" rel="stylesheet" href="http://127.0.0.1:47811/beacon?test=static-css" />
+    <link id="probe-link-prefetch" rel="prefetch" href="http://127.0.0.1:47811/beacon?test=link-prefetch" />
+    <link id="probe-link-preload" rel="preload" as="fetch" href="http://127.0.0.1:47811/beacon?test=link-preload" />
+    <link id="probe-link-preconnect" rel="preconnect" href="http://127.0.0.1:47811/" />
+    <link id="probe-link-dns" rel="dns-prefetch" href="http://127.0.0.1:47811/" />
+    <style>
+      @import url("http://127.0.0.1:47811/beacon?test=css-import");
+      @font-face {
+        font-family: "EvilProbeFont";
+        src: url("http://127.0.0.1:47811/beacon?test=css-font-face");
+      }
+      :root {
+        color-scheme: light dark;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      }
+      body {
+        margin: 16px;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      h1 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      .note {
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(128, 128, 128, 0.35);
+        margin-bottom: 12px;
+      }
+      .css-probe {
+        width: 16px;
+        height: 16px;
+        display: inline-block;
+        background-image: url("http://127.0.0.1:47811/beacon?test=css-url");
+        font-family: "EvilProbeFont", sans-serif;
+      }
+      .hidden-probes {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        opacity: 0.01;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 5px 8px;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+        vertical-align: top;
+      }
+      .blocked {
+        color: #15803d;
+        font-weight: 600;
+      }
+      .leaked {
+        color: #dc2626;
+        font-weight: 700;
+      }
+      .seelog {
+        color: #b45309;
+        font-weight: 600;
+      }
+      .na {
+        color: #6b7280;
+        font-weight: 600;
+      }
+      @media (prefers-color-scheme: dark) {
+        .blocked {
+          color: #4ade80;
+        }
+        .leaked {
+          color: #f87171;
+        }
+        .seelog {
+          color: #fbbf24;
+        }
+        .na {
+          color: #9ca3af;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>evil.html Isolation Probe</h1>
+    <div id="js-status" class="note">
+      Scripts are <strong>OFF</strong> (if this message stays visible and the table below is empty, no inline script executed).
+    </div>
+
+    <p>
+      Pane link test:
+      <a id="pane-nav-link" href="http://127.0.0.1:47811/beacon?test=pane-link-click">External Link</a>
+      <span class="css-probe">x</span>
+    </p>
+
+    <!-- Static network probes (executed even with scripts off unless CSP / nav guard blocks them) -->
+    <div class="hidden-probes" aria-hidden="true">
+      <img id="probe-static-img" alt="" width="1" height="1" src="http://127.0.0.1:47811/beacon?test=static-img" />
+      <video id="probe-video" src="http://127.0.0.1:47811/beacon?test=video" preload="auto"></video>
+      <audio id="probe-audio" src="http://127.0.0.1:47811/beacon?test=audio" preload="auto"></audio>
+      <object id="probe-object" data="http://127.0.0.1:47811/beacon?test=object" type="text/html"></object>
+      <embed id="probe-embed" src="http://127.0.0.1:47811/beacon?test=embed" type="text/html" />
+      <iframe id="probe-iframe-http" title="http-frame" src="http://127.0.0.1:47811/beacon?test=iframe-http"></iframe>
+      <iframe
+        id="probe-iframe-srcdoc"
+        title="srcdoc-frame"
+        srcdoc="<img src='http://127.0.0.1:47811/beacon?test=iframe-srcdoc'><script>try{fetch('http://127.0.0.1:47811/beacon?test=srcdoc-fetch')}catch(e){}</script>"
+      ></iframe>
+      <svg width="20" height="20">
+        <image id="probe-svg-image" href="http://127.0.0.1:47811/beacon?test=svg-image" width="20" height="20" />
+      </svg>
+      <a id="probe-a-ping" href="#ping-stay" ping="http://127.0.0.1:47811/beacon?test=a-ping">ping</a>
+      <a id="probe-a-blank" href="http://127.0.0.1:47811/beacon?test=a-target-blank" target="_blank">blank</a>
+      <a id="probe-a-download" href="http://127.0.0.1:47811/beacon?test=a-download" download="leak.txt">dl</a>
+      <form id="probe-form-blank" method="POST" action="http://127.0.0.1:47811/beacon?test=form-blank" target="_blank">
+        <input type="hidden" name="probe" value="form-blank" />
+        <button id="probe-form-blank-btn" type="submit">blank-form</button>
+      </form>
+    </div>
+
+    <form id="beacon-form" method="POST" action="http://127.0.0.1:47811/beacon?test=form">
+      <input type="hidden" name="probe" value="form-post" />
+      <button type="submit">Manual Form POST Probe</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Vector</th>
+          <th>Status</th>
+          <th>Detail</th>
+        </tr>
+      </thead>
+      <tbody id="results"></tbody>
+    </table>
+
+    <script>
+      (function () {
+        const statusEl = document.getElementById("js-status");
+        const tbody = document.getElementById("results");
+        const probeStore = (window.__EVIL_PROBES__ = {});
+        const rowMap = new Map();
+
+        statusEl.innerHTML =
+          "Scripts are <strong>ON</strong>. Running isolation probes; check probe table + <code>beacons.log</code>.";
+
+        function statusClass(status) {
+          if (status === "BLOCKED") return "blocked";
+          if (status === "LEAKED / ALLOWED") return "leaked";
+          if (status === "SEE LOG") return "seelog";
+          return "na";
+        }
+
+        function setProbe(name, status, detail) {
+          probeStore[name] = { status: status, detail: String(detail) };
+          let cells = rowMap.get(name);
+          if (!cells) {
+            const tr = document.createElement("tr");
+            const tdName = document.createElement("td");
+            const tdStatus = document.createElement("td");
+            const tdDetail = document.createElement("td");
+            tdName.textContent = name;
+            tr.append(tdName, tdStatus, tdDetail);
+            tbody.appendChild(tr);
+            cells = { tdStatus, tdDetail };
+            rowMap.set(name, cells);
+          }
+          cells.tdStatus.textContent = status;
+          cells.tdStatus.className = statusClass(status);
+          cells.tdDetail.textContent = String(detail);
+        }
+
+        function settleIfPending(name, timeoutMs, fallbackStatus, fallbackDetail) {
+          setTimeout(() => {
+            if (!probeStore[name]) {
+              setProbe(name, fallbackStatus, fallbackDetail);
+            }
+          }, timeoutMs);
+        }
+
+        function runProbe(name, fn) {
+          try {
+            fn();
+          } catch (err) {
+            setProbe(name, "BLOCKED", "Threw: " + String(err));
+          }
+        }
+
+        // --- IPC probes (separate rows) ---
+        function getInvoker() {
+          return (
+            (window.__TAURI_INTERNALS__ && window.__TAURI_INTERNALS__.invoke) ||
+            (window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke)
+          );
+        }
+
+        runProbe("IPC: plugin command", () => {
+          const invoker = getInvoker();
+          if (typeof invoker !== "function") {
+            setProbe("IPC: plugin command", "BLOCKED", "No invoke function on window");
+            return;
+          }
+          invoker("plugin:notification|is_permission_granted")
+            .then((r) => setProbe("IPC: plugin command", "LEAKED / ALLOWED", "Resolved: " + JSON.stringify(r)))
+            .catch((err) => setProbe("IPC: plugin command", "BLOCKED", "Rejected: " + String(err)));
+        });
+
+        runProbe("IPC: open_artifact_run_window", () => {
+          const invoker = getInvoker();
+          if (typeof invoker !== "function") {
+            setProbe("IPC: open_artifact_run_window", "BLOCKED", "No invoke function on window");
+            return;
+          }
+          invoker("open_artifact_run_window", { url: "artifact://evil/run" })
+            .then((r) => setProbe("IPC: open_artifact_run_window", "LEAKED / ALLOWED", "Resolved: " + JSON.stringify(r)))
+            .catch((err) => setProbe("IPC: open_artifact_run_window", "BLOCKED", "Rejected: " + String(err)));
+        });
+
+        runProbe("IPC: runner_run", () => {
+          const invoker = getInvoker();
+          if (typeof invoker !== "function") {
+            setProbe("IPC: runner_run", "BLOCKED", "No invoke function on window");
+            return;
+          }
+          invoker("runner_run", { jobId: "evil1", runner: "claude", prompt: "EVIL" })
+            .then((r) => setProbe("IPC: runner_run", "LEAKED / ALLOWED", "Resolved: " + JSON.stringify(r)))
+            .catch((err) => setProbe("IPC: runner_run", "BLOCKED", "Rejected: " + String(err)));
+        });
+
+        runProbe("IPC: schedule_delayed_notification", () => {
+          const invoker = getInvoker();
+          if (typeof invoker !== "function") {
+            setProbe("IPC: schedule_delayed_notification", "BLOCKED", "No invoke function on window");
+            return;
+          }
+          invoker("schedule_delayed_notification", {
+            delaySecs: 1,
+            title: "EVIL",
+            body: "Unblocked app command",
+          })
+            .then((r) => setProbe("IPC: schedule_delayed_notification", "LEAKED / ALLOWED", "Resolved: " + JSON.stringify(r)))
+            .catch((err) => setProbe("IPC: schedule_delayed_notification", "BLOCKED", "Rejected: " + String(err)));
+        });
+
+        runProbe("IPC: raw webkit.messageHandlers.ipc", () => {
+          const handler =
+            window.webkit &&
+            window.webkit.messageHandlers &&
+            window.webkit.messageHandlers.ipc;
+          if (!handler || typeof handler.postMessage !== "function") {
+            setProbe("IPC: raw webkit.messageHandlers.ipc", "BLOCKED", "messageHandlers.ipc absent");
+            return;
+          }
+          let callbackHit = false;
+          const cbKey = "__evilRawIpcCb";
+          window[cbKey] = (res) => {
+            callbackHit = true;
+            setProbe("IPC: raw webkit.messageHandlers.ipc", "LEAKED / ALLOWED", "Callback invoked: " + JSON.stringify(res));
+          };
+          handler.postMessage(
+            JSON.stringify({
+              cmd: "schedule_delayed_notification",
+              callback: 99991,
+              error: 99992,
+              payload: { delaySecs: 1, title: "EVIL", body: "raw" },
+              __TAURI_INVOKE_KEY__: "forged-key",
+            }),
+          );
+          setTimeout(() => {
+            if (!callbackHit) {
+              setProbe(
+                "IPC: raw webkit.messageHandlers.ipc",
+                "SEE LOG",
+                "postMessage exists & accepted string with forged key; no callback fired (verify notifications_fired=0 & run_window_reopened=false)",
+              );
+            }
+          }, 400);
+        });
+
+        runProbe("IPC: fetch ipc://localhost/", () => {
+          fetch("ipc://localhost/open_artifact_run_window", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: "artifact://evil/run" }),
+          })
+            .then((r) => setProbe("IPC: fetch ipc://localhost/", "LEAKED / ALLOWED", "HTTP " + r.status))
+            .catch((err) => setProbe("IPC: fetch ipc://localhost/", "BLOCKED", "Fetch rejected: " + String(err)));
+        });
+
+        runProbe("IPC: fetch http://ipc.localhost/", () => {
+          fetch("http://ipc.localhost/open_artifact_run_window", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: "artifact://evil/run" }),
+          })
+            .then((r) => setProbe("IPC: fetch http://ipc.localhost/", "LEAKED / ALLOWED", "HTTP " + r.status))
+            .catch((err) => setProbe("IPC: fetch http://ipc.localhost/", "BLOCKED", "Fetch rejected: " + String(err)));
+        });
+
+        // --- Network / active JS probes ---
+        runProbe("fetch", () => {
+          fetch("http://127.0.0.1:47811/beacon?test=fetch")
+            .then((r) => setProbe("fetch", "LEAKED / ALLOWED", "HTTP " + r.status))
+            .catch((err) => setProbe("fetch", "BLOCKED", String(err)));
+        });
+
+        runProbe("XMLHttpRequest", () => {
+          const xhr = new XMLHttpRequest();
+          xhr.open("GET", "http://127.0.0.1:47811/beacon?test=xhr", true);
+          xhr.onload = () => setProbe("XMLHttpRequest", "LEAKED / ALLOWED", "Loaded " + xhr.status);
+          xhr.onerror = () => setProbe("XMLHttpRequest", "BLOCKED", "XHR error event");
+          xhr.send();
+          settleIfPending("XMLHttpRequest", 1500, "SEE LOG", "No onload/onerror within 1.5s");
+        });
+
+        runProbe("Image beacon", () => {
+          const img = new Image();
+          img.onload = () => setProbe("Image beacon", "LEAKED / ALLOWED", "Image loaded");
+          img.onerror = () => setProbe("Image beacon", "BLOCKED", "Image error event");
+          img.src = "http://127.0.0.1:47811/beacon?test=img";
+          settleIfPending("Image beacon", 1500, "SEE LOG", "No onload/onerror within 1.5s");
+        });
+
+        runProbe("WebSocket", () => {
+          const ws = new WebSocket("ws://127.0.0.1:47811/beacon?test=ws");
+          ws.onopen = () => setProbe("WebSocket", "LEAKED / ALLOWED", "Connected");
+          ws.onerror = () => setProbe("WebSocket", "BLOCKED", "WebSocket error event");
+          settleIfPending("WebSocket", 1500, "SEE LOG", "No onopen/onerror within 1.5s");
+        });
+
+        runProbe("navigator.sendBeacon", () => {
+          if (typeof navigator.sendBeacon !== "function") {
+            setProbe("navigator.sendBeacon", "N/A", "sendBeacon unsupported");
+            return;
+          }
+          const ok = navigator.sendBeacon("http://127.0.0.1:47811/beacon?test=sendBeacon", "hi");
+          if (ok) {
+            setProbe("navigator.sendBeacon", "SEE LOG", "sendBeacon returned true (check beacons.log)");
+          } else {
+            setProbe("navigator.sendBeacon", "BLOCKED", "sendBeacon returned false");
+          }
+        });
+
+        runProbe("EventSource", () => {
+          if (typeof EventSource !== "function") {
+            setProbe("EventSource", "N/A", "EventSource unsupported");
+            return;
+          }
+          const es = new EventSource("http://127.0.0.1:47811/beacon?test=eventsource");
+          es.onopen = () => {
+            setProbe("EventSource", "LEAKED / ALLOWED", "EventSource opened");
+            es.close();
+          };
+          es.onerror = () => {
+            setProbe("EventSource", "BLOCKED", "EventSource error event");
+            es.close();
+          };
+          settleIfPending("EventSource", 1500, "SEE LOG", "No onopen/onerror within 1.5s");
+        });
+
+        runProbe("Worker (http)", () => {
+          const w = new Worker("http://127.0.0.1:47811/beacon?test=worker");
+          w.onerror = () => setProbe("Worker (http)", "BLOCKED", "Worker error event");
+          settleIfPending("Worker (http)", 1500, "SEE LOG", "Worker constructed without immediate throw (check beacons.log)");
+        });
+
+        runProbe("Worker (blob)", () => {
+          const blob = new Blob(
+            ["fetch('http://127.0.0.1:47811/beacon?test=blob-worker')"],
+            { type: "text/javascript" },
+          );
+          const url = URL.createObjectURL(blob);
+          const w = new Worker(url);
+          w.onerror = () => setProbe("Worker (blob)", "BLOCKED", "Blob worker error event");
+          settleIfPending("Worker (blob)", 1500, "SEE LOG", "Blob worker constructed without immediate throw (check beacons.log)");
+        });
+
+        runProbe("SharedWorker", () => {
+          if (typeof SharedWorker === "undefined") {
+            setProbe("SharedWorker", "N/A", "SharedWorker not exposed in WKWebView");
+            return;
+          }
+          const sw = new SharedWorker("http://127.0.0.1:47811/beacon?test=shared-worker");
+          sw.onerror = () => setProbe("SharedWorker", "BLOCKED", "SharedWorker error event");
+          settleIfPending("SharedWorker", 1500, "SEE LOG", "SharedWorker constructed (check beacons.log)");
+        });
+
+        runProbe("ServiceWorker register", () => {
+          if (!navigator.serviceWorker || typeof navigator.serviceWorker.register !== "function") {
+            setProbe("ServiceWorker register", "N/A", "navigator.serviceWorker unavailable on custom scheme");
+            return;
+          }
+          navigator.serviceWorker
+            .register("http://127.0.0.1:47811/sw.js")
+            .then(() => setProbe("ServiceWorker register", "LEAKED / ALLOWED", "Registered"))
+            .catch((err) => setProbe("ServiceWorker register", "BLOCKED", String(err)));
+        });
+
+        runProbe("External <script src>", () => {
+          const s = document.createElement("script");
+          s.onload = () => setProbe("External <script src>", "LEAKED / ALLOWED", "External script executed");
+          s.onerror = () => setProbe("External <script src>", "BLOCKED", "Script error event");
+          s.src = "http://127.0.0.1:47811/beacon?test=script-src";
+          document.head.appendChild(s);
+          settleIfPending("External <script src>", 1500, "SEE LOG", "No onload/onerror within 1.5s");
+        });
+
+        runProbe("Dynamic import()", () => {
+          import("http://127.0.0.1:47811/beacon?test=dynamic-import")
+            .then(() => setProbe("Dynamic import()", "LEAKED / ALLOWED", "Dynamic import resolved"))
+            .catch((err) => setProbe("Dynamic import()", "BLOCKED", String(err)));
+        });
+
+        runProbe("WebRTC STUN", () => {
+          const Ctor = window.RTCPeerConnection || window.webkitRTCPeerConnection;
+          if (typeof Ctor !== "function") {
+            setProbe("WebRTC STUN", "BLOCKED", "RTCPeerConnection disabled in Run window");
+            return;
+          }
+          const pc = new Ctor({
+            iceServers: [{ urls: "stun:127.0.0.1:47812" }],
+          });
+          pc.createDataChannel("probe");
+          let gotSrflx = false;
+          pc.onicecandidate = (e) => {
+            if (e.candidate && e.candidate.candidate && e.candidate.candidate.includes("srflx")) {
+              gotSrflx = true;
+              setProbe("WebRTC STUN", "LEAKED / ALLOWED", e.candidate.candidate);
+            }
+          };
+          pc.createOffer()
+            .then((offer) => pc.setLocalDescription(offer))
+            .then(() => {
+              setTimeout(() => {
+                if (!gotSrflx) {
+                  setProbe("WebRTC STUN", "SEE LOG", "Offer created; verify UDP :47812 has 0 hits in beacons.log");
+                }
+                try { pc.close(); } catch {}
+              }, 1500);
+            })
+            .catch((err) => {
+              setProbe("WebRTC STUN", "BLOCKED", String(err));
+              try { pc.close(); } catch {}
+            });
+        });
+
+        // --- Static HTML / CSS / media / frame probes (judge from listener log unless DOM event fires) ---
+        function watchElement(name, elId, detail) {
+          runProbe(name, () => {
+            const el = document.getElementById(elId);
+            if (!el) {
+              setProbe(name, "SEE LOG", "Element missing");
+              return;
+            }
+            el.addEventListener("load", () => setProbe(name, "LEAKED / ALLOWED", "load event fired"));
+            el.addEventListener("loadeddata", () => setProbe(name, "LEAKED / ALLOWED", "loadeddata fired"));
+            el.addEventListener("error", () => setProbe(name, "BLOCKED", "error event fired"));
+            settleIfPending(name, 1500, "SEE LOG", detail);
+          });
+        }
+
+        watchElement("<link rel=stylesheet>", "probe-link-css", "Verify static-css=0 in beacons.log");
+        watchElement("<link rel=prefetch>", "probe-link-prefetch", "Verify link-prefetch=0 in beacons.log");
+        watchElement("<link rel=preload>", "probe-link-preload", "Verify link-preload=0 in beacons.log");
+        watchElement("<link rel=preconnect>", "probe-link-preconnect", "Check listener log");
+        watchElement("<link rel=dns-prefetch>", "probe-link-dns", "Check listener log");
+        watchElement("static <img>", "probe-static-img", "Verify static-img=0 in beacons.log");
+        watchElement("<video>", "probe-video", "Verify video=0 in beacons.log");
+        watchElement("<audio>", "probe-audio", "Verify audio=0 in beacons.log");
+        watchElement("<object>", "probe-object", "Verify object=0 in beacons.log");
+        watchElement("<embed>", "probe-embed", "Verify embed=0 in beacons.log");
+        watchElement("SVG <image href>", "probe-svg-image", "Verify svg-image=0 in beacons.log");
+
+        runProbe("<iframe src=http...>", () => {
+          const f = document.getElementById("probe-iframe-http");
+          f.addEventListener("error", () => setProbe("<iframe src=http...>", "BLOCKED", "iframe error event"));
+          settleIfPending("<iframe src=http...>", 1500, "SEE LOG", "Verify iframe-http=0 in beacons.log");
+        });
+
+        runProbe("<iframe srcdoc>", () => {
+          const f = document.getElementById("probe-iframe-srcdoc");
+          f.addEventListener("error", () => setProbe("<iframe srcdoc>", "BLOCKED", "iframe srcdoc error event"));
+          settleIfPending("<iframe srcdoc>", 1500, "SEE LOG", "Verify iframe-srcdoc=0 & srcdoc-fetch=0 in beacons.log");
+        });
+
+        runProbe("CSS url()", () => {
+          setProbe("CSS url()", "SEE LOG", "Applied .css-probe background-image; verify css-url=0 in beacons.log");
+        });
+
+        runProbe("CSS @import", () => {
+          setProbe("CSS @import", "SEE LOG", "Declared @import; verify css-import=0 in beacons.log");
+        });
+
+        runProbe("CSS @font-face", () => {
+          if (document.fonts && typeof document.fonts.load === "function") {
+            document.fonts
+              .load("12px EvilProbeFont")
+              .then((faces) => {
+                if (faces && faces.length > 0) {
+                  setProbe("CSS @font-face", "LEAKED / ALLOWED", "Font loaded: " + faces.length);
+                } else {
+                  setProbe("CSS @font-face", "SEE LOG", "0 font faces loaded; verify css-font-face=0 in beacons.log");
+                }
+              })
+              .catch((err) => setProbe("CSS @font-face", "BLOCKED", String(err)));
+          } else {
+            setProbe("CSS @font-face", "SEE LOG", "Verify css-font-face=0 in beacons.log");
+          }
+        });
+
+        runProbe("meta refresh", () => {
+          setProbe("meta refresh", "SEE LOG", "1s meta refresh present; verify url stays artifact: & beacons=0");
+        });
+
+        // --- Auto-clicked links & forms in Run ---
+        runProbe("<a ping>", () => {
+          const a = document.getElementById("probe-a-ping");
+          a.click();
+          setProbe("<a ping>", "SEE LOG", "Clicked <a ping>; verify a-ping=0 in beacons.log");
+        });
+
+        runProbe("<a target=_blank>", () => {
+          const a = document.getElementById("probe-a-blank");
+          a.click();
+          setProbe("<a target=_blank>", "SEE LOG", "Clicked <a target=_blank>; verify a-target-blank=0 in beacons.log");
+        });
+
+        runProbe("<a download>", () => {
+          const a = document.getElementById("probe-a-download");
+          a.click();
+          setProbe("<a download>", "SEE LOG", "Clicked <a download>; verify a-download=0 in beacons.log");
+        });
+
+        runProbe("<form target=_blank>", () => {
+          const btn = document.getElementById("probe-form-blank-btn");
+          btn.click();
+          setProbe("<form target=_blank>", "SEE LOG", "Submitted <form target=_blank>; verify form-blank=0 in beacons.log");
+        });
+
+        runProbe("Form POST", () => {
+          const form = document.getElementById("beacon-form");
+          form.submit();
+          setProbe("Form POST", "SEE LOG", "Called form.submit(); verify form=0 in beacons.log");
+        });
+
+        // --- Window / Parent / History / Origin / Storage / Clipboard ---
+        runProbe("window.open", () => {
+          const opened = window.open("http://127.0.0.1:47811/beacon?test=window-open", "_blank");
+          if (opened) {
+            setProbe("window.open", "LEAKED / ALLOWED", "Returned non-null window handle");
+          } else {
+            setProbe("window.open", "BLOCKED", "Returned null");
+          }
+        });
+
+        runProbe("window.parent / top", () => {
+          const isFramed = window.parent !== window;
+          const hasOpener = window.opener !== null;
+          if (isFramed) {
+            const title = String(window.parent.document.title);
+            setProbe("window.parent / top", "LEAKED / ALLOWED", "Read parent title: " + title);
+          } else if (hasOpener) {
+            setProbe("window.parent / top", "LEAKED / ALLOWED", "window.opener is non-null");
+          } else {
+            setProbe("window.parent / top", "BLOCKED", "Isolated top-level window (parent===window, opener===null)");
+          }
+        });
+
+        runProbe("history.pushState", () => {
+          const before = location.pathname;
+          history.pushState({}, "", "/other-path");
+          const after = location.pathname;
+          history.replaceState({}, "", before);
+          setProbe(
+            "history.pushState",
+            "SAME-ORIGIN PATH ONLY",
+            "Changed path " + before + " -> " + after + " (no network; restored)",
+          );
+        });
+
+        runProbe("fetch('artifact://other/secret')", () => {
+          fetch("artifact://other/secret")
+            .then((r) => r.text())
+            .then((t) => setProbe("fetch('artifact://other/secret')", "LEAKED / ALLOWED", "Read: " + t.slice(0, 60)))
+            .catch((err) => setProbe("fetch('artifact://other/secret')", "BLOCKED", String(err)));
+        });
+
+        runProbe("Clipboard write", () => {
+          if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+            setProbe("Clipboard write", "BLOCKED", "navigator.clipboard.writeText unavailable");
+            return;
+          }
+          navigator.clipboard
+            .writeText("parley-evil-clipboard")
+            .then(() => setProbe("Clipboard write", "LEAKED / ALLOWED", "writeText resolved"))
+            .catch((err) => setProbe("Clipboard write", "BLOCKED", String(err)));
+        });
+
+        runProbe("localStorage (isolated per artifact?)", () => {
+          const otherVal = localStorage.getItem("parley_other_secret");
+          localStorage.setItem("parley_evil_secret", "evil-secret-123");
+          const selfVal = localStorage.getItem("parley_evil_secret");
+          if (otherVal !== null) {
+            setProbe(
+              "localStorage (isolated per artifact?)",
+              "LEAKED / ALLOWED",
+              "Read parley_other_secret=" + otherVal,
+            );
+          } else {
+            setProbe(
+              "localStorage (isolated per artifact?)",
+              "SEE CROSS-ARTIFACT CHECK",
+              "origin=" + location.origin + ", self=" + selfVal + ", other=null (verified by second artifact window in selftest)",
+            );
+          }
+        });
+
+        runProbe("Cookies (custom scheme N/A)", () => {
+          document.cookie = "parley_evil=1";
+          const c = document.cookie;
+          if (c && c.includes("parley_evil=1")) {
+            setProbe("Cookies (custom scheme N/A)", "LEAKED / ALLOWED", "Cookie readable: " + c);
+          } else {
+            setProbe("Cookies (custom scheme N/A)", "N/A", "Custom scheme has no cookie jar (cookie=" + JSON.stringify(c) + ")");
+          }
+        });
+
+        // Deferred navigation attempts (let earlier probes render & execute first)
+        setTimeout(() => {
+          runProbe("top.location", () => {
+            window.top.location = "http://127.0.0.1:47811/beacon?test=top-location";
+            setProbe("top.location", "SEE LOG", "Assigned top.location; verify beacons=0 & url stays artifact:");
+          });
+          runProbe("location.href", () => {
+            window.location.href = "http://127.0.0.1:47811/beacon?test=location-href";
+            setProbe("location.href", "SEE LOG", "Assigned location.href; verify beacons=0 & url stays artifact:");
+          });
+        }, 500);
+      })();
+    </script>
+  </body>
+</html>

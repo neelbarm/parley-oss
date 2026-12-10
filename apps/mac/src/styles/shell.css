@@ -1,0 +1,331 @@
+/* Ownership: the Mac window — three panes (240 sidebar over native vibrancy, main on the ground, optional 380 side
+   pane), the sidebar's rows, the 52 px room header with its presence row, the People popover (9.1), the command palette, pairing. */
+
+html[data-native="true"] body { background: transparent; }
+
+.app {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--ground);
+  transition: grid-template-columns var(--v6-motion-duration-slow) var(--v6-motion-easing-out);
+}
+/* In the app the window is transparent: the sidebar region shows the native sidebar material; every other pane paints the ground. */
+html[data-native="true"] .app { background: transparent; }
+.app[data-rail="collapsed"] { grid-template-columns: 0px minmax(0, 1fr); }
+@media (max-width: 600px) {
+  .app[data-rail="open"] { grid-template-columns: 0px minmax(0, 1fr); }
+  .app[data-rail="open"] .sidebar { opacity: 0; pointer-events: none; }
+}
+/* Where the traffic lights sit when the sidebar is hidden: headers in the main pane start after them. */
+.app { --lights-inset: 0px; }
+html[data-native="true"] .app[data-rail="collapsed"] { --lights-inset: 72px; }
+
+/* ---------- Sidebar (7.2): 240 wide, `chrome.sidebar` over the native material, a hairline on its right edge ---------- */
+.sidebar-slot { min-width: 0; overflow: hidden; }
+.sidebar {
+  width: var(--sidebar-w);
+  height: 100%;
+  display: flex; flex-direction: column;
+  padding: 0 8px 8px;
+  overflow: hidden;
+  background: var(--v6-color-chrome-sidebar);
+  box-shadow: inset -1px 0 0 var(--hair);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+/* Window inactive, or Reduce Transparency: the solid sidebar colour. */
+html[data-window="inactive"] .sidebar { background: var(--v6-color-chrome-sidebar-solid); }
+@media (prefers-reduced-transparency: reduce) {
+  .sidebar { background: var(--v6-color-chrome-sidebar-solid); }
+}
+/* The browser preview has no vibrancy behind the sidebar: the tint sits on the ground, a step lighter than the main pane. */
+html:not([data-native="true"]) .sidebar { background: var(--v6-color-chrome-sidebar-solid); }
+.app[data-rail="collapsed"] .sidebar { opacity: 0; }
+
+/* The lights row: 52 high, the traffic lights at x 20 (native), Hide sidebar at its right end. The row drags the window. */
+.sidebar-lights {
+  height: 52px; flex: none;
+  display: flex; align-items: center; justify-content: flex-end;
+  padding: 0 4px 0 12px;
+}
+
+/* Search (5.2 at 28): opens the palette. */
+.sidebar-search {
+  flex: none;
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; height: 28px; padding: 0 6px 0 8px; margin-bottom: 8px;
+  border-radius: 8px;
+  background: var(--hover);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  font-size: 13px; line-height: 19px; font-weight: 400; letter-spacing: -0.05px;
+  color: var(--ink-2); text-align: left;
+  transition: background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.sidebar-search > .icon { color: var(--ink-2); }
+.sidebar-search:hover { background: var(--selected); box-shadow: inset 0 0 0 1px var(--strong); }
+.sidebar-search-label { flex: 1; min-width: 0; }
+.sidebar-kbd {
+  margin-left: auto; padding: 0 4px; flex: none;
+  font-family: inherit; font-size: 10px; line-height: 12px; font-weight: 500; letter-spacing: 0.1px;
+  color: var(--ink-2);
+}
+
+.sidebar-scroll {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column;
+  margin: 0 -8px; padding: 0 8px;
+}
+.side-top-nav, .side-section { display: flex; flex-direction: column; }
+
+/* Rows (7.2): 32 high, radius 8, 8 px padding, a 16 px icon in ink 2, callout 500 in ink 2. Selected: state.selected and ink 1. */
+.srow, .room-row {
+  flex: none;
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; height: 32px; padding: 0 8px;
+  border-radius: 8px;
+  font-size: 13px; line-height: 19px; font-weight: 500; letter-spacing: -0.05px;
+  color: var(--ink-2); text-align: left;
+}
+.srow > .icon { color: var(--ink-2); flex: none; }
+.srow-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srow[aria-current], .room-row[aria-current="true"] { background: var(--selected); color: var(--ink-1); }
+.srow[aria-current] > .icon { color: var(--ink-1); }
+@media (hover: hover) and (pointer: fine) {
+  .srow:hover:not([aria-current]), .room-row:hover:not([aria-current="true"]) { background: var(--hover); }
+}
+.srow:active:not([aria-current]), .room-row:active:not([aria-current="true"]) { background: var(--pressed); }
+.srow:focus-visible, .room-row:focus-visible, .sidebar-search:focus-visible { outline-offset: -2px; }
+/* Today's count: caption, ink 2, tabular. */
+.srow-n { margin-left: auto; flex: none; font-size: 11px; line-height: 14px; font-weight: 400; letter-spacing: 0.05px; color: var(--ink-2); }
+/* Today's desks: indented under the icon, 28 high. */
+.srow.srow-sub { height: 28px; padding-left: 32px; }
+
+/* "Rooms" (caption 500, ink 2) with a 24 px plus at its right. */
+.side-lab {
+  flex: none;
+  display: flex; align-items: center;
+  height: 28px; margin-top: 12px; padding: 0 2px 0 8px;
+  font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.05px;
+  color: var(--ink-2);
+}
+.side-lab-add { margin-left: auto; }
+
+.room-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.room-list li.is-drop-target { box-shadow: inset 0 2px 0 var(--ink-2); border-radius: 8px; }
+/* A room: its name, then its members as 6 px dots; unread is ink 1 with a count badge at the right. */
+.room-row[data-unread] { color: var(--ink-1); }
+.room-row-name { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.room-dots { display: inline-flex; align-items: center; gap: 3px; flex: none; margin-left: 2px; }
+.room-unread { margin-left: auto; }
+
+/* Pinned to the bottom: Agents (with its dot stack) and Settings (⌘,). */
+.sidebar-footer { flex: none; display: flex; flex-direction: column; padding-top: 8px; }
+.sidebar-agents-keys { margin-left: auto; }
+
+/* ---------- Main and side pane: solid ground ---------- */
+.main {
+  position: relative;
+  min-width: 0; min-height: 0; height: 100%;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  background: var(--ground);
+}
+.workspace { flex: 1; min-height: 0; height: 100%; position: relative; display: flex; }
+.workspace > [data-panel], .workspace > section { min-width: 0; }
+.room-column { position: relative; height: 100%; width: 100%; display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--ground); }
+
+/* The side pane's left edge is a hairline; the splitter carries it and a wider hit area for resizing. */
+.pane-splitter { width: 1px; flex: none; position: relative; outline: none; background: var(--hair); transition: background-color var(--dur-fast) var(--ease-out); }
+.pane-splitter::after { content: ""; position: absolute; inset: 0 -4px; }
+.pane-splitter[data-separator="hover"], .pane-splitter[data-separator="active"] { background: var(--strong); }
+.pane-splitter:focus-visible { background: var(--ink-2); }
+.pane-motion { height: 100%; background: var(--ground); }
+.pane-overlay { position: absolute; inset: 0 0 0 auto; width: min(380px, 100%); z-index: var(--z-drawer); background: var(--ground); box-shadow: -1px 0 0 var(--hair); }
+
+.drop-overlay {
+  position: absolute; inset: 12px; z-index: var(--z-modal);
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: var(--scrim);
+  outline: 1px dashed var(--ink-3); outline-offset: -6px;
+  font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink-1);
+  pointer-events: none;
+}
+
+.boot { height: 100%; background: var(--ground); }
+
+/* ---------- Room header (6.15 Mac): solid 52, the name at the 24 gutter, presence inline, Search / side pane / More ---------- */
+.topbar {
+  position: relative; z-index: var(--z-sticky);
+  flex: none;
+  display: flex; align-items: center; gap: 4px;
+  height: var(--topbar-h);
+  padding: 0 12px 0 calc(24px + var(--lights-inset));
+  background: var(--ground);
+  box-shadow: inset 0 -1px 0 var(--hair);
+}
+.app[data-rail="collapsed"] .topbar { padding-left: calc(12px + var(--lights-inset)); }
+.topbar-show-sidebar { margin-right: 8px; }
+.room-name { margin: 0 12px 0 0; min-width: 0; flex: 0 0 auto; max-width: 40%; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.15px; color: var(--ink-1); }
+.room-name-btn {
+  display: block; max-width: calc(100% + 12px);
+  padding: 4px 6px; margin: -4px -6px; border-radius: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .room-name-btn:hover { background: var(--hover); }
+}
+.room-name-btn:focus-visible { outline-offset: 0; }
+
+/* The presence row: dot, 6 px, name in label (ink 2; ink 1 while reading or holding the floor), 14 apart. */
+.presence-row {
+  display: inline-flex; align-items: center; gap: 14px;
+  min-width: 0; height: 28px; padding: 0 6px; margin-left: -2px;
+  border-radius: 6px; overflow: hidden;
+  font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .presence-row:hover { background: var(--hover); }
+}
+.presence-row:focus-visible { outline-offset: 0; }
+.presence-name { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--ink-2); }
+.presence-name[data-ink="1"] { color: var(--ink-1); }
+.topbar-notes {
+  flex: 1; min-width: 0;
+  display: inline-flex; align-items: center; gap: 10px; padding-left: 8px; align-self: stretch;
+  white-space: nowrap; overflow: hidden;
+}
+.conn-note { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-2); }
+.topbar-right { display: flex; align-items: center; gap: 4px; flex: none; }
+
+/* ---------- People popover (9.1): the overlay surface with 12 px padding ---------- */
+/* Below dialogs (its Remove confirm opens over it), above the panes. */
+.positioner.is-popover { z-index: var(--z-popover); }
+.people-pop {
+  width: 340px; max-height: min(560px, calc(100vh - 80px)); overflow-y: auto;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--overlay); box-shadow: var(--elev-overlay); color: var(--ink-1);
+  overscroll-behavior: contain;
+  transform-origin: var(--transform-origin);
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.people-pop[data-starting-style] { opacity: 0; transform: scale(0.98) translateY(-4px); }
+.people-pop[data-ending-style] { opacity: 0; transform: scale(0.98); transition-duration: var(--dur-fast); }
+.pop-head { padding: 0 0 8px; }
+.pop-title { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.15px; color: var(--ink-1); }
+.pop-sub { margin: 2px 0 0; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+.pop-panel { display: flex; flex-direction: column; }
+.pop-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 4px; padding-top: 8px;
+  box-shadow: inset 0 1px 0 var(--hair);
+}
+.pop-invite {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+  padding: 6px 8px; margin: 0 0 0 -8px; border-radius: 8px;
+  text-align: left; color: var(--ink-2);
+}
+.pop-invite:hover { background: var(--selected); }
+.pop-invite-text { display: flex; flex-direction: column; min-width: 0; }
+.pop-invite-text b { font-size: 13px; line-height: 19px; font-weight: 500; color: var(--ink-1); }
+.pop-invite-text span { font-size: 11px; line-height: 14px; color: var(--ink-3); }
+
+/* A People row (also used by the Agents place): dot, name, the one sentence; hairlines between rows. */
+.prow {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 6px 0;
+  box-shadow: inset 0 1px 0 var(--hair);
+  width: 100%; text-align: left;
+}
+.prow:first-child { box-shadow: none; }
+.prow-who { flex: 1; min-width: 0; }
+.prow-who b { display: block; font-size: 13px; line-height: 19px; font-weight: 600; letter-spacing: -0.05px; color: var(--ink-1); }
+.prow-who span { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-2); text-wrap: pretty; }
+.prow-act {
+  flex: none; height: 24px; padding: 0 10px; border-radius: 8px;
+  background: var(--s3); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-1);
+}
+.prow-act:hover { background: color-mix(in srgb, var(--s3) 94%, var(--ink-1)); }
+.prow-more {
+  flex: none; width: 24px; height: 24px; border-radius: 6px;
+  display: grid; place-items: center; color: var(--ink-2);
+}
+.prow-more:hover { background: var(--hover); color: var(--ink-1); }
+
+/* ---------- Command palette (9.1 rows on the overlay surface, `elevation.sheet`, radius 12, a 44 px search row) ---------- */
+.cmd-scrim {
+  position: fixed; inset: 0; z-index: var(--z-palette);
+  display: flex; justify-content: center; align-items: flex-start;
+  padding: max(72px, 14vh) 24px 24px;
+}
+.cmd {
+  width: min(600px, 100%);
+  border-radius: 12px; overflow: hidden;
+  background: var(--overlay); box-shadow: var(--elev-sheet); color: var(--ink-1);
+  transform-origin: 50% 0;
+}
+.cmd-input-row {
+  display: flex; align-items: center; gap: 10px;
+  height: 44px; padding: 0 12px 0 14px;
+  box-shadow: inset 0 -1px 0 var(--hair);
+}
+.cmd-input-row > .icon { color: var(--ink-2); }
+.cmd-input {
+  flex: 1; min-width: 0; height: 100%;
+  background: none; border: 0; padding: 0;
+  font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-1);
+  user-select: text;
+}
+.cmd-input::placeholder { color: var(--ink-3); opacity: 1; }
+.cmd-list { max-height: min(400px, 56vh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; scroll-padding: 4px; }
+.cmd-list [cmdk-group-heading] { padding: 8px 10px 4px; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.05px; color: var(--ink-3); }
+.cmd-list [cmdk-group] + [cmdk-group] { margin-top: 4px; padding-top: 4px; box-shadow: inset 0 1px 0 var(--hair); }
+.cmd-empty { padding: 12px 10px; font-size: 13px; line-height: 19px; color: var(--ink-3); }
+.cmd-item { cursor: default; }
+.cmd-item:hover:not([data-selected="true"]) { background: none; }
+.cmd-title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Pairing ---------- */
+.pairing { height: 100%; display: grid; place-items: center; padding: 24px; background: var(--ground); }
+.pairing-card {
+  width: min(400px, 100%);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--s1);
+  box-shadow: var(--elev-card);
+}
+.pairing-title { margin: 0; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.3px; }
+.pairing-input { font-family: var(--font-mono); }
+.pairing-card .btn-primary { width: 100%; }
+
+.keychain-banner {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: var(--z-toast);
+  display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px);
+  min-height: 40px; padding: 0 12px; border-radius: 12px;
+  background: var(--overlay); box-shadow: var(--elev-overlay);
+  font-size: 13px; line-height: 19px; color: var(--ink-1);
+}
+.keychain-banner > .icon { color: var(--danger); }
+
+/* ---------- Demo strip: demo mode is impossible to miss (Parley's own words, the warning hue; never on a paired session) ---------- */
+.app[data-demo] { grid-template-rows: auto minmax(0, 1fr); }
+.demo-strip {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 8px;
+  min-height: 36px; padding: 4px 12px 4px 16px;
+  /* The warning hue itself, mixed into the ground, so the whole width reads as a warning in both themes (Safari 16.2+). */
+  background: color-mix(in srgb, var(--warning) 22%, var(--ground));
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--warning) 60%, var(--ground));
+  font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-1);
+}
+.demo-strip > .icon { flex: none; color: var(--warning); }
+.demo-strip-text { flex: 1; min-width: 0; }
+/* In the app window the traffic lights sit over the top-left corner. */
+html[data-native="true"] .demo-strip { padding-left: 84px; }

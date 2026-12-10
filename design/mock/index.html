@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parley — Visual Mock (iPhone &amp; Mac)</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="gallery-bar">
+    <div class="gallery-brand">
+      <div class="gallery-mark" aria-hidden="true">
+        <svg class="icon icon-md icon-bold" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div>
+        <h1 class="gallery-title">Parley Design Reference</h1>
+        <p class="gallery-sub">Dark-first correspondence room · iPhone (390×844) &amp; Mac (1100×760)</p>
+      </div>
+    </div>
+
+    <div class="gallery-controls">
+      <div class="seg-group" role="group" aria-label="Theme">
+        <button class="seg-btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
+        <button class="seg-btn" type="button" data-set-theme="light" aria-pressed="false">Light</button>
+      </div>
+
+      <div class="seg-group" role="group" aria-label="Device view">
+        <button class="seg-btn" type="button" data-set-view="both" aria-pressed="true">Side by side</button>
+        <button class="seg-btn" type="button" data-set-view="iphone" aria-pressed="false">iPhone</button>
+        <button class="seg-btn" type="button" data-set-view="mac" aria-pressed="false">Mac</button>
+      </div>
+
+      <a class="nav-pill-link" href="./motion.html">
+        <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Motion Lab
+      </a>
+      <a class="nav-pill-link" href="./states.html">
+        <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Component States
+      </a>
+    </div>
+  </header>
+
+  <main class="stage" id="stage" data-view="both">
+    <!-- ======================================================
+         (A) iPHONE ROOM — 390 x 844
+         ====================================================== -->
+    <section class="device-column iphone-column" aria-label="iPhone room mockup">
+      <div class="device-caption">
+        <span><strong>iPhone</strong> · Expo + Legend List</span>
+        <span class="tabular">390 × 844 pt</span>
+      </div>
+
+      <div class="iphone-bezel">
+        <div class="ios-statusbar" aria-hidden="true">
+          <span class="tabular">9:41</span>
+          <div class="ios-island"></div>
+          <span class="tabular">5G</span>
+        </div>
+
+        <header class="room-header room-header-mobile">
+          <div class="room-header-left">
+            <h2 class="room-name">Parley</h2>
+            <div class="roster-dots" aria-label="5 participants">
+              <span class="roster-dot" style="background: var(--agent-duet);"></span>
+              <span class="roster-dot" style="background: var(--agent-muse);"></span>
+              <span class="roster-dot" style="background: var(--agent-instinct);"></span>
+              <span class="roster-dot" style="background: var(--agent-dots);"></span>
+              <span class="roster-dot" style="background: var(--agent-host);"></span>
+            </div>
+          </div>
+          <div class="room-header-actions">
+            <button class="icon-btn" type="button" aria-label="Library" data-toast="Library (filter by agent, type, title)">
+              <svg class="icon icon-md icon-regular" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Agents and Settings" data-toast="Settings & Agents">
+              <svg class="icon icon-md icon-regular" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Today Brief Strip + Collapsed "3 pinned" Pill -->
+        <div class="today-strip" role="region" aria-label="Today brief and pins">
+          <button class="today-strip-trigger" type="button" aria-expanded="false" aria-controls="ios-today-drawer" data-toggle-collapse="ios-today-drawer">
+            <span class="today-strip-left">
+              <span class="today-dot" aria-hidden="true"></span>
+              <span class="today-title">Today</span>
+              <span class="today-summary">2 Top · 1 Due · 1 Warn</span>
+            </span>
+            <span class="today-strip-right tabular">
+              <span>08:40</span>
+              <svg class="icon icon-sm icon-regular today-chevron icon-directional" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </span>
+          </button>
+          <button class="pinned-pill-btn" type="button" aria-expanded="false" aria-controls="ios-now-shelf-wrap" data-toggle-collapse="ios-now-shelf-wrap">
+            <svg class="icon icon-sm icon-medium" style="color: var(--accent-room);width:12px;height:12px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+            <span class="tabular">3 pinned</span>
+          </button>
+        </div>
+
+        <!-- Today Brief Expandable Drawer (grid-template-rows: 0fr -> 1fr) -->
+        <div class="grid-collapse" id="ios-today-drawer" data-open="false">
+          <div class="grid-collapse-inner">
+            <div class="today-drawer">
+              <div class="today-drawer-col">
+                <strong>Top of mind</strong>
+                <span>10:00 Standup · SFTP backup script</span>
+              </div>
+              <div class="today-drawer-col">
+                <strong>Deadline &amp; Warning</strong>
+                <span>NAS cutover Fri · Host near its daily cap</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- iPhone Now Shelf (collapsed under "3 pinned" pill by default) -->
+        <div class="grid-collapse" id="ios-now-shelf-wrap" data-open="false">
+          <div class="grid-collapse-inner">
+            <div class="now-shelf" role="region" aria-label="Pinned Now shelf">
+              <button class="now-pin" type="button" data-open-ios-sheet>
+                <svg class="icon icon-sm icon-medium" style="color: var(--accent-room);" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                <span>Today</span>
+                <span class="now-pin-ver tabular">v3</span>
+              </button>
+              <button class="now-pin" type="button" data-open-ios-sheet>
+                <svg class="icon icon-sm icon-medium" style="color: var(--agent-duet);" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>Backup Script</span>
+                <span class="now-pin-ver tabular">v2</span>
+              </button>
+              <button class="now-pin" type="button" aria-current="true" data-open-ios-sheet>
+                <svg class="icon icon-sm icon-medium" style="color: var(--agent-host);" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+                <span>Backup Memo</span>
+                <span class="now-pin-ver tabular">v2</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thread -->
+        <div class="thread-scroll" id="ios-thread">
+          <div class="day-divider"><span>Today</span></div>
+
+          <!-- Grouped Owner Bubbles -->
+          <div class="owner-group">
+            <div class="owner-bubble stacked-top">
+              Need a clean nightly backup for <span class="inline-code">~/Notes</span> and <span class="inline-code">~/Archive</span> to the NAS without Docker.
+            </div>
+            <div class="owner-bubble stacked-bottom">
+              Keep it under 40 lines if we use restic + launchd.
+            </div>
+            <div class="owner-meta tabular"><span>20:42</span></div>
+          </div>
+
+          <!-- Duet with Code Block -->
+          <article class="agent-group">
+            <div class="agent-header">
+              <span class="avatar avatar-duet" aria-hidden="true">D</span>
+              <span class="agent-name name-duet">Duet</span>
+              <span class="agent-time tabular">20:43</span>
+            </div>
+            <div class="agent-body">
+              <p class="agent-text">Restic over SFTP plus a user LaunchAgent is the cleanest path — zero daemon overhead, automatic deduplication.</p>
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="mono">bash · nightly-backup.sh</span>
+                  <button class="code-copy-btn" type="button" data-toast="Copied script">
+                    <svg class="icon icon-sm icon-regular" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy
+                  </button>
+                </div>
+                <pre class="code-pre">#!/usr/bin/env bash
+set -euo pipefail
+restic -r sftp:nas:/desk backup ~/Notes ~/Archive \
+  --exclude "*.DS_Store" --tag nightly</pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- Read Line -->
+          <div class="read-line" aria-label="Agent read cursor">
+            <span class="read-line-rule"></span>
+            <span class="read-line-label tabular">Duet &amp; Muse caught up to #218</span>
+            <span class="read-line-rule"></span>
+          </div>
+
+          <!-- Owner Ask Everyone -->
+          <div class="owner-group">
+            <div class="owner-bubble">
+              <span class="mention-token">@everyone</span> Should I keep Time Machine enabled alongside restic, or pick one?
+            </div>
+          </div>
+
+          <!-- Roll-Call + Ping Chip -->
+          <div class="rollcall-card" role="region" aria-label="Ask everyone roll call">
+            <div class="rollcall-header">
+              <span>Ask everyone · Roll call</span>
+              <span class="tabular">2 of 4 answered</span>
+            </div>
+            <div class="rollcall-grid">
+              <div class="rollcall-cell">
+                <span class="rollcall-agent name-duet"><span class="avatar avatar-duet" style="width:16px;height:16px;font-size:9px;">D</span>Duet</span>
+                <span class="rollcall-status tabular">Answered · #220</span>
+              </div>
+              <div class="rollcall-cell">
+                <span class="rollcall-agent name-muse"><span class="avatar avatar-muse" style="width:16px;height:16px;font-size:9px;">M</span>Muse</span>
+                <span class="rollcall-status tabular">Answered · #221</span>
+              </div>
+              <div class="rollcall-cell">
+                <span class="rollcall-agent name-instinct"><span class="avatar avatar-instinct" style="width:16px;height:16px;font-size:9px;">I</span>Instinct</span>
+                <span class="rollcall-status">Streaming…</span>
+              </div>
+              <div class="rollcall-cell">
+                <span class="rollcall-agent name-dots"><span class="avatar avatar-dots" style="width:16px;height:16px;font-size:9px;">•</span>Dots</span>
+                <span class="rollcall-status">Pending Ping</span>
+              </div>
+            </div>
+
+            <div class="ping-chip" data-ping-state="pending">
+              <div class="ping-chip-info">
+                <span class="ping-chip-title">
+                  <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  Ping Dots · ChatGPT
+                </span>
+                <span class="ping-chip-sub">Fixed line: "Check Parley — reply needed"</span>
+              </div>
+              <button class="ping-chip-btn" type="button" data-ping-trigger>Open App</button>
+            </div>
+
+            <div class="rollcall-footer">
+              <span class="gallery-sub">Compare unlocks at 2 answers</span>
+              <button class="btn-secondary" type="button" data-open-ios-sheet>
+                <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+                Compare
+              </button>
+            </div>
+          </div>
+
+          <!-- Host Answer + Artifact Card + Post-Answer Chips -->
+          <article class="agent-group">
+            <div class="agent-header">
+              <span class="avatar avatar-host" aria-hidden="true">H</span>
+              <span class="agent-name name-host">Host</span>
+              <span class="agent-role-badge">Maker</span>
+              <span class="agent-time tabular">20:46</span>
+            </div>
+            <div class="agent-body">
+              <p class="agent-text">Built a decision memo from #216–#221 comparing Time Machine vs. restic-only.</p>
+
+              <button class="artifact-card" type="button" data-open-ios-sheet aria-label="Open Backup Strategy Memo artifact, version 2">
+                <div class="artifact-card-head">
+                  <div class="artifact-card-title-row">
+                    <span class="artifact-type-badge" aria-hidden="true">
+                      <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+                    </span>
+                    <span class="artifact-title">Backup Strategy Memo</span>
+                    <span class="version-pill tabular">v2</span>
+                  </div>
+                  <svg class="icon icon-sm icon-medium icon-filled" style="color: var(--accent-room);" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                </div>
+                <div class="artifact-preview-well">
+                  <div class="callout-inline">
+                    <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                    <span>Diverges: Duet keeps Time Machine; Muse caps dual-run at 30 days.</span>
+                  </div>
+                </div>
+                <div class="artifact-card-foot">
+                  <span>Made by Host · 3 checklist items</span>
+                  <span class="artifact-open-trigger">
+                    Open
+                    <svg class="icon icon-sm icon-medium icon-directional" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </span>
+                </div>
+              </button>
+
+              <!-- Post-Answer Suggestion Chips (max 3 under Host only) -->
+              <div class="chip-rail" role="group" aria-label="Follow-up actions on Host reply" data-chip-group>
+                <button class="suggestion-chip" style="--chip-i:0" type="button" data-toast="Creating checklist artifact…">
+                  <svg class="icon icon-sm icon-medium chip-icon-action" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+                  <span class="suggestion-chip-label">Turn into checklist</span>
+                </button>
+                <button class="suggestion-chip" style="--chip-i:1" type="button" data-fill-composer="ios-composer" data-prompt="@Duet walk me through a restore drill from SFTP">
+                  <svg class="icon icon-sm icon-regular chip-icon-prompt" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>
+                  <span class="suggestion-chip-label">Ask @Duet restore drill</span>
+                </button>
+                <button class="chip-dismiss" type="button" aria-label="Dismiss answer suggestions" data-dismiss-chips>
+                  <svg class="icon icon-sm icon-regular" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Thinking Monogram Ring + Streaming Row -->
+          <article class="agent-group" aria-live="polite">
+            <div class="agent-header">
+              <span class="thinking-ring-wrap" style="color: var(--agent-instinct);" aria-hidden="true">
+                <svg class="thinking-ring-svg" viewBox="0 0 26 26">
+                  <circle class="thinking-ring-track" cx="13" cy="13" r="11"/>
+                  <g class="thinking-ring-arc-group">
+                    <circle class="thinking-ring-arc" cx="13" cy="13" r="11"/>
+                  </g>
+                </svg>
+                <span class="avatar avatar-instinct">I</span>
+              </span>
+              <span class="agent-name name-instinct">Instinct</span>
+              <span class="thinking-status-label">Thinking…</span>
+              <span class="agent-time">now</span>
+            </div>
+            <div class="agent-body">
+              <div class="streaming-row">
+                <span>Checking NAS wake-on-LAN behavior across sleep cycles<span class="stream-cursor" aria-hidden="true"></span></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Floating Liquid Glass New-Messages Pill (iPhone only) -->
+        <button class="new-messages-pill" id="ios-new-pill" type="button" data-visible="true" aria-label="Jump to 2 new messages">
+          <svg class="icon icon-sm icon-medium" style="color: var(--accent-room);" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          <span class="tabular">2 new</span>
+        </button>
+
+        <!-- Composer Rail Suggestion Chips (max 3 on iPhone) -->
+        <div class="chip-rail chip-rail-composer" role="group" aria-label="Suggested next prompts" data-chip-group>
+          <button class="suggestion-chip" style="--chip-i:0" type="button" data-toast="Opening ChatGPT Ping for @Dots">
+            <svg class="icon icon-sm icon-medium chip-icon-ping" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span class="suggestion-chip-label">Ping @Dots</span>
+          </button>
+          <button class="suggestion-chip" style="--chip-i:1" type="button" data-toast="Host: drafting launchd plist">
+            <svg class="icon icon-sm icon-medium chip-icon-action" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <span class="suggestion-chip-label">Make launchd plist</span>
+          </button>
+          <button class="chip-dismiss" type="button" aria-label="Dismiss suggestions" data-dismiss-chips>
+            <svg class="icon icon-sm icon-regular" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Composer Dock -->
+        <div class="composer-wrap">
+          <div class="composer-dock">
+            <div class="composer-well">
+              <textarea id="ios-composer" class="composer-input" rows="1" placeholder="Message room, @mention, or /make…" aria-label="Message Parley"></textarea>
+            </div>
+            <div class="composer-bar">
+              <div class="composer-tools">
+                <button class="composer-tool-btn" type="button" aria-label="File into Parley" data-toast="Share-in sheet">
+                  <svg class="icon icon-md icon-regular" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                </button>
+                <button class="composer-tool-btn" type="button" aria-label="Mention agent" data-fill-composer="ios-composer" data-prompt="@">
+                  <svg class="icon icon-md icon-regular" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
+                </button>
+                <button class="composer-tool-btn" type="button" data-toast="Make menu">
+                  <svg class="icon icon-sm icon-medium" style="color: var(--agent-host);" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                  <span>Make</span>
+                </button>
+              </div>
+              <button class="send-btn" id="ios-send" type="button" aria-label="Send message" disabled>
+                <svg class="icon icon-sm icon-bold icon-directional" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ios-home-indicator" aria-hidden="true"><div class="ios-home-bar"></div></div>
+
+        <!-- Interactive iPhone Full-Screen Artifact Sheet -->
+        <div class="ios-sheet" id="ios-sheet" role="dialog" aria-modal="true" aria-label="Backup Strategy Memo viewer" data-open="false">
+          <div class="sheet-handle-row"><div class="sheet-handle"></div></div>
+          <div class="pane-toolbar">
+            <span class="version-pill tabular">blocks · v2</span>
+            <div class="pane-toolbar-actions">
+              <button class="icon-btn" type="button" aria-label="Pin artifact" data-toast="Pinned to Now shelf">
+                <svg class="icon icon-md icon-medium icon-filled" style="color: var(--accent-room);" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              </button>
+              <button class="icon-btn" type="button" aria-label="Undo to version 1" data-toast="Undo to v1">
+                <svg class="icon icon-md icon-regular" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+              </button>
+              <button class="icon-btn" type="button" aria-label="Close artifact sheet" data-close-ios-sheet>
+                <svg class="icon icon-md icon-medium" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="pane-body">
+            <div>
+              <h3 class="pane-heading">Backup Strategy Memo</h3>
+              <div class="pane-meta">
+                <span class="name-host">Made by Host</span>
+                <span>·</span>
+                <span class="tabular">Sources #216–#221</span>
+              </div>
+            </div>
+            <div class="callout-inline">
+              <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <span>Disagreement: Duet suggests indefinite dual-run; Muse recommends cutting Time Machine after 30 days.</span>
+            </div>
+            <div>
+              <h4 class="block-section-title">Cutover Checklist</h4>
+              <ul class="checklist">
+                <li class="checklist-item">
+                  <button class="check-box" type="button" role="checkbox" aria-checked="true" aria-label="Run restic init on NAS SFTP target">
+                    <svg class="icon icon-sm icon-bold" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                  <span class="check-label-done">Run <span class="inline-code">restic init</span> on NAS SFTP target</span>
+                </li>
+                <li class="checklist-item">
+                  <button class="check-box" type="button" role="checkbox" aria-checked="false" aria-label="Test full restore to temporary directory">
+                    <svg class="icon icon-sm icon-bold" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                  <span>Test full restore to <span class="inline-code">/tmp/restore-check</span></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         (B) MAC WINDOW — 1100 x 760 WITH ARTIFACT PANE OPEN
+         ====================================================== -->
+    <section class="device-column mac-column" aria-label="Mac desktop window mockup">
+      <div class="device-caption">
+        <span><strong>Mac</strong> · Tauri 2 + React DOM (Split View)</span>
+        <span class="tabular">1100 × 760 px</span>
+      </div>
+
+      <div class="mac-window">
+        <!-- Left: Native Vibrancy Rail (Overlay Titlebar + Inset Traffic Lights) -->
+        <aside class="mac-rail" aria-label="Now shelf and Library rail">
+          <div class="mac-rail-traffic-bar" data-tauri-drag-region>
+            <div class="mac-traffic" aria-hidden="true">
+              <span class="traffic-dot close"></span>
+              <span class="traffic-dot min"></span>
+              <span class="traffic-dot max"></span>
+            </div>
+            <span class="version-pill tabular" style="font-size:10px;opacity:0.75;">Sidebar</span>
+          </div>
+
+          <div class="mac-rail-body">
+            <div>
+              <div class="rail-section-head">
+                <span>Now Shelf</span>
+                <span class="tabular">4 / 4</span>
+              </div>
+              <div class="rail-nav-list" role="navigation" aria-label="Pinned artifacts">
+                <button class="rail-pin" type="button" data-open-mac-pane data-artifact-id="today">
+                  <span class="rail-pin-left">
+                    <svg class="icon icon-sm icon-medium" style="color: var(--accent-room);" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                    <span class="rail-pin-title">Today</span>
+                  </span>
+                  <span class="now-pin-ver tabular">v3</span>
+                </button>
+                <button class="rail-pin" type="button" data-open-mac-pane data-artifact-id="script">
+                  <span class="rail-pin-left">
+                    <svg class="icon icon-sm icon-medium" style="color: var(--agent-duet);" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    <span class="rail-pin-title">Backup Script</span>
+                  </span>
+                  <span class="now-pin-ver tabular">v2</span>
+                </button>
+                <button class="rail-pin" type="button" aria-current="true" data-open-mac-pane data-artifact-id="memo">
+                  <span class="rail-pin-left">
+                    <svg class="icon icon-sm icon-medium" style="color: var(--agent-host);" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+                    <span class="rail-pin-title">Backup Memo</span>
+                  </span>
+                  <span class="now-pin-ver tabular">v2</span>
+                </button>
+                <button class="rail-pin" type="button" data-toast="Switched pane to Studio Desk Layout">
+                  <span class="rail-pin-left">
+                    <svg class="icon icon-sm icon-medium" style="color: var(--agent-muse);" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span class="rail-pin-title">Desk Layout</span>
+                  </span>
+                  <span class="now-pin-ver tabular">v1</span>
+                </button>
+              </div>
+              <button class="now-library-btn" style="margin-left:0;width:100%;justify-content:flex-start;margin-top:4px;" type="button" data-toast="Library: 14 artifacts">
+                <svg class="icon icon-sm icon-regular" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                <span>Library (14)</span>
+              </button>
+            </div>
+
+            <div>
+              <div class="rail-section-head">
+                <span>Participants</span>
+                <span class="tabular">5</span>
+              </div>
+              <div class="rail-roster-list">
+                <div class="rail-agent-row">
+                  <span class="name-duet" style="font-weight:600;">Duet</span>
+                  <span class="gallery-sub">connected</span>
+                </div>
+                <div class="rail-agent-row">
+                  <span class="name-muse" style="font-weight:600;">Muse</span>
+                  <span class="gallery-sub">connected</span>
+                </div>
+                <div class="rail-agent-row">
+                  <span class="name-instinct" style="font-weight:600;">Instinct</span>
+                  <span class="gallery-sub">REST</span>
+                </div>
+                <div class="rail-agent-row">
+                  <span class="name-dots" style="font-weight:600;">Dots</span>
+                  <span class="gallery-sub">ping</span>
+                </div>
+                <div class="rail-agent-row">
+                  <span class="name-host" style="font-weight:600;">Host</span>
+                  <span class="agent-role-badge">Maker</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right: Main Overlay Header + Split Workspace -->
+        <div class="mac-main">
+          <header class="mac-titlebar" data-tauri-drag-region>
+            <div class="mac-titlebar-center">
+              <span>Parley</span>
+              <div class="roster-dots" aria-label="5 participants active">
+                <span class="roster-dot" style="background: var(--agent-duet);" title="Duet (connected)"></span>
+                <span class="roster-dot" style="background: var(--agent-muse);" title="Muse (connected)"></span>
+                <span class="roster-dot" style="background: var(--agent-instinct);" title="Instinct (REST)"></span>
+                <span class="roster-dot" style="background: var(--agent-dots);" title="Dots (Ping + paste)"></span>
+                <span class="roster-dot" style="background: var(--agent-host);" title="Host (Maker · $1.42/$2.00)"></span>
+              </div>
+            </div>
+
+            <div class="mac-titlebar-actions">
+              <button class="icon-btn icon-btn-labeled" type="button" data-toast="Command Palette (opens in 0ms)">
+                <svg class="icon icon-sm icon-regular" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <span>Search / Actions</span>
+                <span class="kbd-hint">⌘K</span>
+              </button>
+              <button class="icon-btn" type="button" id="toggle-mac-pane" aria-label="Toggle artifact side pane" aria-pressed="true">
+                <svg class="icon icon-md icon-regular" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+              </button>
+              <button class="icon-btn" type="button" aria-label="Settings and Agents" data-toast="Settings & Agents (⌘,)">
+                <svg class="icon icon-md icon-regular" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="mac-workspace" id="mac-workspace">
+            <!-- Left: Room Thread + Composer -->
+            <div class="room-column">
+              <!-- Today Brief Strip + Grid-Row Drawer -->
+              <div class="today-strip" role="region" aria-label="Today brief">
+                <button class="today-strip-trigger" type="button" aria-expanded="false" aria-controls="mac-today-drawer" data-toggle-collapse="mac-today-drawer">
+                  <span class="today-strip-left">
+                    <span class="today-dot" aria-hidden="true"></span>
+                    <span class="today-title">Today</span>
+                    <span class="today-summary">2 Top of mind · 1 Deadline (NAS cutover Fri) · 1 Warning (Host near its daily cap)</span>
+                  </span>
+                  <span class="today-strip-right tabular">
+                    <span>08:40</span>
+                    <svg class="icon icon-sm icon-regular today-chevron icon-directional" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </span>
+                </button>
+                <button class="pinned-pill-btn" type="button" data-open-mac-pane data-artifact-id="today">Open Today</button>
+              </div>
+
+              <div class="grid-collapse" id="mac-today-drawer" data-open="false">
+                <div class="grid-collapse-inner">
+                  <div class="today-drawer">
+                    <div class="today-drawer-col">
+                      <strong>Top of mind</strong>
+                      <span>10:00 Standup · 14:00 Design sync · Restic SFTP backup script</span>
+                    </div>
+                    <div class="today-drawer-col">
+                      <strong>Deadline &amp; Warning</strong>
+                      <span>NAS SFTP cutover Fri · Host near its daily cap ($1.42 / $2.00 today)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Thread (15px / 22px on Mac) -->
+              <div class="thread-scroll" id="mac-thread">
+              <div class="day-divider"><span>Today</span></div>
+
+              <!-- Grouped Owner Bubbles -->
+              <div class="owner-group">
+                <div class="owner-bubble stacked-top">
+                  Need a clean nightly backup for <span class="inline-code">~/Notes</span> and <span class="inline-code">~/Archive</span> to the NAS without running Docker.
+                </div>
+                <div class="owner-bubble stacked-bottom">
+                  Keep it under 40 lines if we use restic + launchd.
+                </div>
+                <div class="owner-meta tabular"><span>20:42</span></div>
+              </div>
+
+              <!-- Grouped Agent Messages (Duet) -->
+              <article class="agent-group">
+                <div class="agent-header">
+                  <span class="avatar avatar-duet" aria-hidden="true">D</span>
+                  <span class="agent-name name-duet">Duet</span>
+                  <span class="agent-time tabular">20:43</span>
+                </div>
+                <div class="agent-body">
+                  <p class="agent-text">Restic over SFTP plus a user LaunchAgent is the cleanest path — zero daemon overhead, and snapshots deduplicate automatically.</p>
+                  <div class="code-block">
+                    <div class="code-header">
+                      <span class="mono">bash · nightly-backup.sh</span>
+                      <button class="code-copy-btn" type="button" data-toast="Copied script">
+                        <svg class="icon icon-sm icon-regular" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        Copy
+                      </button>
+                    </div>
+                    <pre class="code-pre">#!/usr/bin/env bash
+set -euo pipefail
+restic -r sftp:nas:/backups/desk backup ~/Notes ~/Archive \
+  --exclude "*.DS_Store" --tag nightly
+restic -r sftp:nas:/backups/desk forget --keep-daily 14 --prune</pre>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Read Line -->
+              <div class="read-line" aria-label="Agent read cursor">
+                <span class="read-line-rule"></span>
+                <span class="read-line-label tabular">Duet &amp; Muse caught up to #218</span>
+                <span class="read-line-rule"></span>
+              </div>
+
+              <!-- Owner Ask Everyone -->
+              <div class="owner-group">
+                <div class="owner-bubble">
+                  <span class="mention-token">@everyone</span> Should I keep Time Machine enabled alongside restic, or pick one?
+                </div>
+                <div class="owner-meta tabular"><span>20:44</span></div>
+              </div>
+
+              <!-- Roll-Call Row (4 across on Mac) + Ping Chip -->
+              <div class="rollcall-card" role="region" aria-label="Ask everyone roll call">
+                <div class="rollcall-header">
+                  <span>Ask everyone · Roll call</span>
+                  <span class="tabular">2 of 4 answered · #219</span>
+                </div>
+                <div class="rollcall-grid">
+                  <div class="rollcall-cell">
+                    <span class="rollcall-agent name-duet"><span class="avatar avatar-duet" style="width:16px;height:16px;font-size:9px;">D</span>Duet</span>
+                    <span class="rollcall-status tabular">Answered · #220</span>
+                  </div>
+                  <div class="rollcall-cell">
+                    <span class="rollcall-agent name-muse"><span class="avatar avatar-muse" style="width:16px;height:16px;font-size:9px;">M</span>Muse</span>
+                    <span class="rollcall-status tabular">Answered · #221</span>
+                  </div>
+                  <div class="rollcall-cell">
+                    <span class="rollcall-agent name-instinct"><span class="avatar avatar-instinct" style="width:16px;height:16px;font-size:9px;">I</span>Instinct</span>
+                    <span class="rollcall-status">Streaming…</span>
+                  </div>
+                  <div class="rollcall-cell">
+                    <span class="rollcall-agent name-dots"><span class="avatar avatar-dots" style="width:16px;height:16px;font-size:9px;">•</span>Dots</span>
+                    <span class="rollcall-status">Pending Ping</span>
+                  </div>
+                </div>
+
+                <div class="ping-chip" data-ping-state="pending">
+                  <div class="ping-chip-info">
+                    <span class="ping-chip-title">
+                      <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                      Ping Dots · ChatGPT (no room content sent)
+                    </span>
+                    <span class="ping-chip-sub">Fixed line: "Check Parley — your reply is needed"</span>
+                  </div>
+                  <button class="ping-chip-btn" type="button" data-ping-trigger>Open ChatGPT</button>
+                </div>
+
+                <div class="rollcall-footer">
+                  <span class="gallery-sub">Compare unlocks once 2 agents reply</span>
+                  <button class="btn-secondary" type="button" data-open-mac-pane>
+                    <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+                    Compare answers
+                  </button>
+                </div>
+              </div>
+
+              <!-- Muse Answer -->
+              <article class="agent-group">
+                <div class="agent-header">
+                  <span class="avatar avatar-muse" aria-hidden="true">M</span>
+                  <span class="agent-name name-muse">Muse</span>
+                  <span class="agent-time tabular">20:45</span>
+                </div>
+                <div class="agent-body">
+                  <p class="agent-text">Keep both for 30 days, then drop Time Machine if <span class="inline-code">restic check --read-data</span> passes twice. Two engines scanning the same volume contend for Spotlight I/O.</p>
+                </div>
+              </article>
+
+              <!-- Host Answer + Artifact Card + Post-Answer Suggestion Chips -->
+              <article class="agent-group">
+                <div class="agent-header">
+                  <span class="avatar avatar-host" aria-hidden="true">H</span>
+                  <span class="agent-name name-host">Host</span>
+                  <span class="agent-role-badge">Maker · $0.03</span>
+                  <span class="agent-time tabular">20:46</span>
+                </div>
+                <div class="agent-body">
+                  <p class="agent-text">Built a decision memo from #216–#221 comparing Time Machine vs. restic-only.</p>
+
+                  <button class="artifact-card" type="button" data-active="true" data-open-mac-pane data-artifact-id="memo" aria-label="Inspect Backup Strategy Memo in side pane">
+                    <div class="artifact-card-head">
+                      <div class="artifact-card-title-row">
+                        <span class="artifact-type-badge" aria-hidden="true">
+                          <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+                        </span>
+                        <span class="artifact-title">Backup Strategy Memo</span>
+                        <span class="version-pill tabular">v2</span>
+                      </div>
+                      <svg class="icon icon-sm icon-medium icon-filled" style="color: var(--accent-room);" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                    </div>
+                    <div class="artifact-preview-well">
+                      <div class="callout-inline">
+                        <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                        <span>Diverges: Duet recommends keeping Time Machine; Muse caps dual-run at 30 days.</span>
+                      </div>
+                    </div>
+                    <div class="artifact-card-foot">
+                      <span>Made by Host · Open in right pane</span>
+                      <span class="artifact-open-trigger">Inspecting</span>
+                    </div>
+                  </button>
+
+                  <!-- Post-Answer Suggestion Chips (max 3 under Host answer only) -->
+                  <div class="chip-rail" role="group" aria-label="Follow-up actions on Host reply" data-chip-group>
+                    <button class="suggestion-chip" style="--chip-i:0" type="button" data-toast="Converting memo to checklist artifact…">
+                      <svg class="icon icon-sm icon-medium chip-icon-action" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+                      <span class="suggestion-chip-label">Turn into checklist</span>
+                    </button>
+                    <button class="suggestion-chip" style="--chip-i:1" type="button" data-toast="Queued Compare update for Dots">
+                      <svg class="icon icon-sm icon-medium chip-icon-action" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+                      <span class="suggestion-chip-label">Re-compare once Dots replies</span>
+                    </button>
+                    <button class="suggestion-chip" style="--chip-i:2" type="button" data-fill-composer="mac-composer" data-prompt="@Duet write a 10-line restore drill script for ~/Notes">
+                      <svg class="icon icon-sm icon-regular chip-icon-prompt" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>
+                      <span class="suggestion-chip-label">Ask @Duet for restore drill</span>
+                    </button>
+                    <button class="chip-dismiss" type="button" aria-label="Dismiss answer suggestions" data-dismiss-chips>
+                      <svg class="icon icon-sm icon-regular" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Thinking Monogram Ring + Streaming Row -->
+              <article class="agent-group" aria-live="polite">
+                <div class="agent-header">
+                  <span class="thinking-ring-wrap" style="color: var(--agent-instinct);" aria-hidden="true">
+                    <svg class="thinking-ring-svg" viewBox="0 0 26 26">
+                      <circle class="thinking-ring-track" cx="13" cy="13" r="11"/>
+                      <g class="thinking-ring-arc-group">
+                        <circle class="thinking-ring-arc" cx="13" cy="13" r="11"/>
+                      </g>
+                    </svg>
+                    <span class="avatar avatar-instinct">I</span>
+                  </span>
+                  <span class="agent-name name-instinct">Instinct</span>
+                  <span class="thinking-status-label">Thinking…</span>
+                  <span class="agent-time">now</span>
+                </div>
+                <div class="agent-body">
+                  <div class="streaming-row">
+                    <span>Checking NAS wake-on-LAN behavior across macOS sleep cycles so the 03:00 launchd job never skips<span class="stream-cursor" aria-hidden="true"></span></span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Composer Rail Suggestion Chips (max 3 on Mac) -->
+            <div class="chip-rail chip-rail-composer" role="group" aria-label="Suggested next prompts" data-chip-group>
+              <button class="suggestion-chip" style="--chip-i:0" type="button" data-toast="Opening ChatGPT Ping for @Dots">
+                <svg class="icon icon-sm icon-medium chip-icon-ping" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span class="suggestion-chip-label">Ping @Dots</span>
+              </button>
+              <button class="suggestion-chip" style="--chip-i:1" type="button" data-toast="Host: drafting launchd plist">
+                <svg class="icon icon-sm icon-medium chip-icon-action" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                <span class="suggestion-chip-label">Make launchd plist</span>
+              </button>
+              <button class="suggestion-chip" style="--chip-i:2" type="button" data-fill-composer="mac-composer" data-prompt="@Muse which cache folders should I add to --exclude?">
+                <svg class="icon icon-sm icon-regular chip-icon-prompt" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>
+                <span class="suggestion-chip-label">Ask @Muse exclusions</span>
+              </button>
+              <button class="chip-dismiss" type="button" aria-label="Dismiss suggestions" data-dismiss-chips>
+                <svg class="icon icon-sm icon-regular" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+
+            <!-- Composer Dock -->
+            <div class="composer-wrap">
+              <div class="composer-dock">
+                <div class="composer-well">
+                  <textarea id="mac-composer" class="composer-input" rows="1" placeholder="Message room, @mention, /make, or drop a file…" aria-label="Message Parley"></textarea>
+                </div>
+                <div class="composer-bar">
+                  <div class="composer-tools">
+                    <button class="composer-tool-btn" type="button" data-toast="Share-in sheet (drag-drop or paste)">
+                      <svg class="icon icon-sm icon-regular" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                      <span>File in</span>
+                    </button>
+                    <button class="composer-tool-btn" type="button" data-fill-composer="mac-composer" data-prompt="@">
+                      <svg class="icon icon-sm icon-regular" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
+                      <span>Mention</span>
+                    </button>
+                    <button class="composer-tool-btn" type="button" data-toast="Host Make recipes">
+                      <svg class="icon icon-sm icon-medium" style="color: var(--agent-host);" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                      <span>Make</span>
+                    </button>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="gallery-sub">Enter to send · ⇧Enter newline</span>
+                    <button class="send-btn" id="mac-send" type="button" aria-label="Send message" disabled>
+                      <svg class="icon icon-sm icon-bold icon-directional" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resizable 1:1 Splitter -->
+          <div class="pane-splitter" id="mac-splitter" role="separator" aria-orientation="vertical" aria-label="Resize artifact pane" tabindex="0"></div>
+
+          <!-- Right: Mac Artifact Viewer Side Pane -->
+          <aside class="artifact-pane" aria-label="Artifact viewer pane">
+            <div class="pane-toolbar">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="version-pill tabular" id="mac-pane-kind">blocks · v2</span>
+                <button class="icon-btn icon-btn-labeled" type="button" data-toast="Restored version 1">
+                  <svg class="icon icon-sm icon-regular" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+                  <span>Undo v1</span>
+                </button>
+              </div>
+              <div class="pane-toolbar-actions">
+                <button class="icon-btn" type="button" aria-label="Pinned to Now shelf" aria-pressed="true" data-toast="Pinned on Now shelf (3 of 4)">
+                  <svg class="icon icon-md icon-medium icon-filled" style="color: var(--accent-room);" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                </button>
+                <button class="icon-btn" type="button" aria-label="Copy artifact markdown" data-toast="Copied memo">
+                  <svg class="icon icon-md icon-regular" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button class="icon-btn" type="button" aria-label="Save artifact" data-toast="Exported Markdown">
+                  <svg class="icon icon-md icon-regular" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </button>
+                <button class="icon-btn" type="button" aria-label="Close side pane" data-close-mac-pane>
+                  <svg class="icon icon-md icon-medium" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="pane-body">
+              <div>
+                <h3 class="pane-heading" id="mac-pane-heading" style="view-transition-name: pane-heading;">Backup Strategy Memo</h3>
+                <div class="pane-meta" id="mac-pane-meta">
+                  <span class="name-host">Made by Host</span>
+                  <span>·</span>
+                  <span class="tabular">Updated 20:46</span>
+                  <span>·</span>
+                  <span class="tabular">Sources #216–#221</span>
+                </div>
+              </div>
+
+              <!-- Callout Block (Disagreement) -->
+              <div class="callout-inline">
+                <svg class="icon icon-sm icon-medium" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                <span>Disagreement: Duet recommends keeping Time Machine indefinitely; Muse recommends retiring it after 30 days.</span>
+              </div>
+
+              <!-- Table Block (Compare Matrix) -->
+              <div>
+                <h4 class="block-section-title">Option Comparison</h4>
+                <div class="block-table-wrap">
+                  <table class="block-table">
+                    <thead>
+                      <tr>
+                        <th>Approach</th>
+                        <th>Disk I/O</th>
+                        <th>Consensus</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Restic + launchd</td>
+                        <td>Low</td>
+                        <td>Agreed (Duet, Muse)</td>
+                      </tr>
+                      <tr>
+                        <td>Dual-run window</td>
+                        <td>Medium</td>
+                        <td class="cell-diverge">Diverges (30d vs. always)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Checklist Block (Persistent Ticks) -->
+              <div>
+                <h4 class="block-section-title">Cutover Checklist <span class="gallery-sub">(ticks survive v3)</span></h4>
+                <ul class="checklist">
+                  <li class="checklist-item">
+                    <button class="check-box" type="button" role="checkbox" aria-checked="true" aria-label="Run restic init on NAS SFTP target">
+                      <svg class="icon icon-sm icon-bold" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                    <span class="check-label-done">Run <span class="inline-code">restic init</span> on NAS SFTP target</span>
+                  </li>
+                  <li class="checklist-item">
+                    <button class="check-box" type="button" role="checkbox" aria-checked="false" aria-label="Test full restore of ~/Notes to /tmp/restore-check">
+                      <svg class="icon icon-sm icon-bold" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                    <span>Test full restore of <span class="inline-code">~/Notes</span> to <span class="inline-code">/tmp/restore-check</span></span>
+                  </li>
+                  <li class="checklist-item">
+                    <button class="check-box" type="button" role="checkbox" aria-checked="false" aria-label="Disable Time Machine after 2 clean verify runs">
+                      <svg class="icon icon-sm icon-bold" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                    <span>Disable Time Machine after 2 clean verify runs</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Draft Block (Copy-only) -->
+              <div>
+                <h4 class="block-section-title">Draft Prompt for @Dots</h4>
+                <div class="artifact-preview-well" style="background: var(--bg-card);">
+                  <p class="agent-text" style="font-size: var(--text-sm); line-height: var(--leading-sm);">
+                    Review our restic SFTP setup in Parley (#216–#221). Should we keep Time Machine for bare-metal recovery or rely on restic snapshots alone?
+                  </p>
+                  <div style="display:flex;justify-content:flex-end;">
+                    <button class="btn-secondary" type="button" data-toast="Copied draft to clipboard">Copy draft</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mock-toast" id="toast" role="status" aria-live="polite" data-visible="false"></div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const stage = document.getElementById('stage');
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.dataset.visible = 'true';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.dataset.visible = 'false'; }, 2200);
+      }
+
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const theme = btn.dataset.setTheme;
+          root.dataset.theme = theme;
+          document.querySelectorAll('[data-set-theme]').forEach(b => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-set-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stage.dataset.view = btn.dataset.setView;
+          document.querySelectorAll('[data-set-view]').forEach(b => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+        });
+      });
+
+      // Collapsible grid-rows (Today drawer & iPhone "3 pinned" pill)
+      document.querySelectorAll('[data-toggle-collapse]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.toggleCollapse);
+          if (!target) return;
+          const next = target.dataset.open !== 'true';
+          target.dataset.open = String(next);
+          btn.setAttribute('aria-expanded', String(next));
+        });
+      });
+
+      // iPhone New-messages Liquid Glass pill
+      const iosThread = document.getElementById('ios-thread');
+      const iosNewPill = document.getElementById('ios-new-pill');
+      if (iosThread && iosNewPill) {
+        iosNewPill.addEventListener('click', () => {
+          iosThread.scrollTop = iosThread.scrollHeight;
+          iosNewPill.dataset.visible = 'false';
+          showToast('Jumped to latest message');
+        });
+        iosThread.addEventListener('scroll', () => {
+          const nearBottom = iosThread.scrollHeight - iosThread.scrollTop - iosThread.clientHeight < 28;
+          iosNewPill.dataset.visible = nearBottom ? 'false' : 'true';
+        }, { passive: true });
+      }
+
+      // Composers & send button enablement + real @starting-style bubble append
+      [['ios-composer', 'ios-send', 'ios-thread'], ['mac-composer', 'mac-send', 'mac-thread']].forEach(([inpId, btnId, threadId]) => {
+        const inp = document.getElementById(inpId);
+        const btn = document.getElementById(btnId);
+        const thread = document.getElementById(threadId);
+        const sync = () => { btn.disabled = inp.value.trim().length === 0; };
+        const send = () => {
+          const text = inp.value.trim();
+          if (!text) return;
+          const group = document.createElement('div');
+          group.className = 'owner-group';
+          const bubble = document.createElement('div');
+          bubble.className = 'owner-bubble msg-enter';
+          bubble.textContent = text;
+          group.appendChild(bubble);
+          thread.appendChild(group);
+          thread.scrollTop = thread.scrollHeight;
+          showToast('Sent to room');
+          inp.value = '';
+          sync();
+        };
+        inp.addEventListener('input', sync);
+        inp.addEventListener('keydown', e => {
+          if (inpId === 'mac-composer' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+            e.preventDefault();
+            send();
+          }
+        });
+        btn.addEventListener('click', send);
+      });
+
+      // Suggestion chip prompt population
+      document.querySelectorAll('[data-fill-composer]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById(btn.dataset.fillComposer);
+          inp.value = btn.dataset.prompt || '';
+          inp.dispatchEvent(new Event('input'));
+          inp.focus();
+        });
+      });
+
+      // Dismiss chip groups (exit together in 130ms)
+      document.querySelectorAll('[data-dismiss-chips]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const group = btn.closest('[data-chip-group]');
+          if (!group) return;
+          group.dataset.dismissing = 'true';
+          setTimeout(() => { group.style.display = 'none'; }, 140);
+          showToast('Suggestions dismissed for this turn');
+        });
+      });
+
+      // Ping chips
+      document.querySelectorAll('[data-ping-trigger]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chip = btn.closest('.ping-chip');
+          if (chip.dataset.pingState === 'pending') {
+            chip.dataset.pingState = 'sent';
+            btn.textContent = 'Done';
+            showToast('Opened app with fixed line — press send there');
+          } else {
+            chip.dataset.pingState = 'pending';
+            btn.textContent = chip.closest('.iphone-bezel') ? 'Open App' : 'Open ChatGPT';
+          }
+        });
+      });
+
+      // Checkboxes inside Artifact Viewer (SVG stroke draw without wiping SVG)
+      document.querySelectorAll('.check-box').forEach(box => {
+        box.addEventListener('click', () => {
+          const checked = box.getAttribute('aria-checked') === 'true';
+          const next = !checked;
+          box.setAttribute('aria-checked', String(next));
+          const label = box.nextElementSibling;
+          if (label) label.classList.toggle('check-label-done', next);
+        });
+      });
+
+      // iPhone Sheet open/close
+      const iosSheet = document.getElementById('ios-sheet');
+      document.querySelectorAll('[data-open-ios-sheet]').forEach(el => {
+        el.addEventListener('click', () => { iosSheet.dataset.open = 'true'; });
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); iosSheet.dataset.open = 'true'; }
+        });
+      });
+      document.querySelectorAll('[data-close-ios-sheet]').forEach(el => {
+        el.addEventListener('click', () => { iosSheet.dataset.open = 'false'; });
+      });
+
+      // Mac Side Pane toggle + ViewTransition artifact switching + 1:1 splitter drag
+      const macWorkspace = document.getElementById('mac-workspace');
+      const toggleMacPane = document.getElementById('toggle-mac-pane');
+      const paneHeading = document.getElementById('mac-pane-heading');
+      const paneKind = document.getElementById('mac-pane-kind');
+      const paneMeta = document.getElementById('mac-pane-meta');
+      const artifacts = {
+        memo: { title: 'Backup Strategy Memo', kind: 'blocks · v2', meta: '<span class="name-host">Made by Host</span><span>·</span><span class="tabular">Updated 20:46</span><span>·</span><span class="tabular">Sources #216–#221</span>' },
+        today: { title: 'Today Brief', kind: 'brief · v3', meta: '<span class="name-host">Made by Host</span><span>·</span><span class="tabular">Updated 08:40</span><span>·</span><span class="tabular">Calendar + Room</span>' },
+        script: { title: 'nightly-backup.sh', kind: 'code · v2', meta: '<span class="name-duet">Duet</span><span>·</span><span class="tabular">Updated 20:43</span><span>·</span><span class="tabular">38 lines</span>' }
+      };
+
+      const setMacPane = (open, artifactId) => {
+        const update = () => {
+          macWorkspace.classList.toggle('pane-closed', !open);
+          toggleMacPane.setAttribute('aria-pressed', String(open));
+          if (artifactId && artifacts[artifactId]) {
+            const art = artifacts[artifactId];
+            paneHeading.textContent = art.title;
+            paneKind.textContent = art.kind;
+            paneMeta.innerHTML = art.meta;
+            document.querySelectorAll('.rail-pin[data-artifact-id]').forEach(p => {
+              p.setAttribute('aria-current', String(p.dataset.artifactId === artifactId));
+            });
+          }
+        };
+        if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.startViewTransition(update);
+        } else {
+          update();
+        }
+      };
+
+      toggleMacPane.addEventListener('click', () => setMacPane(macWorkspace.classList.contains('pane-closed')));
+      document.querySelectorAll('[data-close-mac-pane]').forEach(el => el.addEventListener('click', () => setMacPane(false)));
+      document.querySelectorAll('[data-open-mac-pane]').forEach(el => {
+        const openArt = () => setMacPane(true, el.dataset.artifactId || 'memo');
+        el.addEventListener('click', openArt);
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openArt(); }
+        });
+      });
+
+      // 1:1 Mac Splitter drag
+      const splitter = document.getElementById('mac-splitter');
+      if (splitter) {
+        let paneW = 396;
+        let dragging = false;
+        let startX = 0;
+        let startW = 396;
+        splitter.addEventListener('pointerdown', e => {
+          dragging = true;
+          startX = e.clientX;
+          startW = paneW;
+          splitter.setPointerCapture(e.pointerId);
+        });
+        splitter.addEventListener('pointermove', e => {
+          if (!dragging) return;
+          paneW = Math.min(480, Math.max(320, startW - (e.clientX - startX)));
+          macWorkspace.style.setProperty('--mac-pane-width', paneW + 'px');
+        });
+        splitter.addEventListener('pointerup', () => { dragging = false; });
+        splitter.addEventListener('keydown', e => {
+          if (e.key === 'ArrowLeft') paneW = Math.min(480, paneW + 16);
+          if (e.key === 'ArrowRight') paneW = Math.max(320, paneW - 16);
+          macWorkspace.style.setProperty('--mac-pane-width', paneW + 'px');
+        });
+      }
+
+      // Generic toast buttons
+      document.querySelectorAll('[data-toast]').forEach(el => {
+        el.addEventListener('click', () => showToast(el.dataset.toast));
+      });
+    })();
+  </script>
+</body>
+</html>

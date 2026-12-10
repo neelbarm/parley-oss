@@ -1,0 +1,17 @@
+/* Ownership: locally bundled SIL OFL 1.1 fonts (no remote requests). Inter static text cuts and JetBrains Mono only. */
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+/* Newsreader (SIL OFL 1.1, design/fonts, latin standard): the result reader's document voice only: the title, the
+   headline figure, section and tile headings and the Pick amount. One upright cut; weight 500 comes from the variable axis. */
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../../../design/fonts/newsreader-latin-standard-normal.woff2") format("woff2");
+}

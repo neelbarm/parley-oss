@@ -1,0 +1,119 @@
+# gitleaks configuration, used by `pnpm secrets:scan` and CI.
+# The default rules stay on; Parley's own token shapes are added; the allowlist is narrow.
+# Never allowlist a folder of docs: build notes and pasted smoke output are where a token would land.
+
+title = "Parley"
+
+[extend]
+useDefault = true
+
+# Agent bearer token, minted in convex/admin.ts: "parley_tok_" + 32 random bytes as base64url (43 characters).
+[[rules]]
+id = "parley-agent-token"
+description = "Parley agent bearer token"
+regex = '''parley_tok_[A-Za-z0-9_-]{43}'''
+keywords = ["parley_tok_"]
+tags = ["parley", "token"]
+
+# Paired-device session token, minted in convex/auth.ts: "parley_dev_" + 43 characters.
+[[rules]]
+id = "parley-session-token"
+description = "Parley device session token"
+regex = '''parley_dev_[A-Za-z0-9_-]{43}'''
+keywords = ["parley_dev_"]
+tags = ["parley", "token"]
+
+# Single-use setup code, scripts/new-setup-code.mjs: "parley_setup_" + 24 random bytes as base64url (32 characters).
+[[rules]]
+id = "parley-setup-code"
+description = "Parley single-use setup code"
+regex = '''parley_setup_[A-Za-z0-9_-]{32}'''
+keywords = ["parley_setup_"]
+tags = ["parley", "token"]
+
+# Convex deploy key: "<kind>:<deployment-name>|<long base64 body>".
+[[rules]]
+id = "convex-deploy-key"
+description = "Convex deploy or admin key"
+regex = '''(?:dev|prod|preview|project):[a-z0-9]+(?:-[a-z0-9]+)*\|[A-Za-z0-9+/=_-]{40,}'''
+keywords = ["dev:", "prod:", "preview:", "project:"]
+tags = ["convex", "key"]
+
+[[allowlists]]
+description = "Lockfiles hold integrity hashes, not credentials"
+paths = [
+  '''(^|/)pnpm-lock\.yaml$''',
+  '''(^|/)Cargo\.lock$''',
+]
+
+[[allowlists]]
+description = "packages/core/src/tokens.ts exports design tokens (names such as NUMERIC_TOKENS); the generic rule reads them as keys"
+targetRules = ["generic-api-key"]
+paths = [
+  '''(^|/)packages/core/src/tokens\.ts$''',
+]
+
+[[allowlists]]
+description = "Documented placeholders: a fixture token must say FIXTURE, EXAMPLE, NOT_A_REAL or SENTINEL in its body"
+regexes = [
+  '''parley_(?:tok|dev|setup)_[A-Za-z0-9_-]*(?:FIXTURE|EXAMPLE|NOT_A_REAL|SENTINEL)[A-Za-z0-9_-]*''',
+]
+
+# Known false positives. Each entry is one file and one rule; the values are visibly made-up test fixtures
+# (checked by hand). Do not widen these to a folder or to all rules.
+
+[[allowlists]]
+description = "sk_live_ shaped string used as a redaction fixture: the test asserts no line shows a key"
+targetRules = ["stripe-access-token"]
+paths = [
+  '''(^|/)apps/mac/src/features/presence/presenceModel\.test\.ts$''',
+]
+
+[[allowlists]]
+description = "SENTINEL strings (sk_live_SENTINEL...) used as fixtures to prove a secret is never rendered"
+targetRules = ["generic-api-key"]
+paths = [
+  '''(^|/)apps/ios/src/__tests__/connections\.test\.tsx$''',
+]
+
+[[allowlists]]
+description = "SENTINEL strings (sk_live_SENTINEL_...) used as fixtures to prove a secret is never kept"
+targetRules = ["generic-api-key"]
+paths = [
+  '''(^|/)apps/ios/src/__tests__/connectionsData\.test\.ts$''',
+]
+
+[[allowlists]]
+description = "SENTINEL strings (sk_live_SENTINEL_..., GOCSPX-SENTINEL-...) used as fixtures to prove a secret is never sent back"
+targetRules = ["generic-api-key"]
+paths = [
+  '''(^|/)apps/mac/src/data/live/liveBackend\.connections\.test\.ts$''',
+]
+
+[[allowlists]]
+description = "SENTINEL strings (sk_live_SENTINEL_..., GOCSPX-SENTINEL-...) used as fixtures to prove a secret is never rendered"
+targetRules = ["generic-api-key"]
+paths = [
+  '''(^|/)apps/mac/src/features/connections\.test\.tsx$''',
+]
+
+[[allowlists]]
+description = "a made-up session token (tok_0123...) asserted to be absent from the offline cache and outbox"
+targetRules = ["generic-api-key"]
+paths = [
+  '''(^|/)apps/ios/src/__tests__/liveRoom\.test\.tsx$''',
+]
+
+[[allowlists]]
+description = "the same sk_live_ redaction fixture as the stripe-access-token entry above; the tree scan also reads it as a generic key"
+targetRules = ["generic-api-key"]
+paths = [
+  '''(^|/)apps/mac/src/features/presence/presenceModel\.test\.ts$''',
+]
+
+[[allowlists]]
+description = "runner.rs test canary (CANARY-PROMPT-SENTINEL sessionToken=...) proves the prompt never reaches a log; a made-up value"
+targetRules = ["generic-api-key"]
+paths = [
+  '''(^|/)apps/mac/src-tauri/src/runner\.rs$''',
+]

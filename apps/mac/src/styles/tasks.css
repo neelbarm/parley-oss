@@ -1,0 +1,341 @@
+/* Ownership: Tasks — the kept-from-agents mark, the create sheet, the room card,
+   the task page (board, thread, log, result), the Ping sheet, and the Tasks rows in Playground and Today. Ink, hairlines and dots only:
+   nothing turns red, amber or green. */
+
+/* ---------- Kept from agents (a quiet caption mark) ---------- */
+.kept-mark { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); white-space: nowrap; }
+.kept-mark .icon { color: var(--ink-3); }
+.pane-kept { display: flex; align-items: center; gap: 8px; color: var(--ink-3); }
+
+/* ---------- The create sheet (9.4: 620 wide for New task) ---------- */
+.task-sheet { width: min(620px, calc(100vw - 32px)); }
+.task-goal { min-height: 84px; resize: none; font-size: 15px; line-height: 22px; letter-spacing: -0.08px; }
+.task-who { margin: 0; padding: 0; list-style: none; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--hair); }
+.task-who-row { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 12px; }
+.task-who-row + .task-who-row { box-shadow: 0 -1px 0 var(--hair); }
+.task-who-row:not([data-on]) .task-who-name b, .task-who-row:not([data-on]) .task-who-sentence { color: var(--ink-3); }
+.task-who-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.task-who-name { display: flex; align-items: baseline; gap: 8px; font-size: 13px; line-height: 19px; color: var(--ink-1); }
+.task-who-name b { font-weight: 600; }
+.task-leads { font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.05px; color: var(--ink-2); }
+.task-lead-btn { font-size: 11px; line-height: 14px; }
+.task-who-sentence { font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task-role { width: 128px; flex: none; min-height: 28px; padding: 3px 8px; font-size: 12px; line-height: 16px; border-radius: 8px; }
+.task-settings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.task-settings .field-block + .field-block { margin-top: 0; }
+.task-select { width: 100%; }
+.task-meaning { margin: 16px 0 0; font-size: 12px; line-height: 18px; letter-spacing: 0; color: var(--ink-2); text-wrap: pretty; }
+.task-sheet .fine { margin: 8px 0 0; }
+/* The kind of task (TM3): Work together or Council, the shared segmented control, and one plain line saying what it means. */
+.task-kind { margin: 0 0 16px; }
+.task-kind-line { margin: 8px 0 0; font-size: 12px; line-height: 18px; color: var(--ink-2); text-wrap: pretty; }
+.task-council-settings { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 8px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--hair); }
+.task-council-settings .switch { flex: none; }
+.task-council-ask { display: flex; flex-direction: column; min-width: 0; }
+.task-council-ask-name { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink-1); }
+.task-council-ask-sentence { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+
+/* FINISH: "Done when" in the create sheet. The owner's lines in the same hairline box as "Who works on it": a quiet numeral, the line as plain
+   text you can type into, and a small remove. "Add a line" is a quiet text button under them. */
+.task-done { margin-top: 16px; }
+.field-optional { font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+.task-done-hint { margin: -4px 0 0; font-size: 12px; line-height: 18px; color: var(--ink-2); text-wrap: pretty; }
+.task-done-lines { margin: 0; padding: 0; list-style: none; border-radius: 10px; background: var(--s1); box-shadow: inset 0 0 0 1px var(--strong); }
+.task-done-row { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 2px 4px 2px 12px; }
+.task-done-row + .task-done-row { box-shadow: 0 -1px 0 var(--hair); }
+.task-done-row:focus-within .task-done-n { color: var(--ink-1); }
+.task-done-n { flex: none; width: 12px; font-size: 12px; line-height: 18px; font-weight: 500; color: var(--ink-3); text-align: right; }
+.task-done-input { flex: 1; min-width: 0; padding: 7px 0; border: 0; background: transparent; font-size: 13px; line-height: 19px; color: var(--ink-1); user-select: text; }
+.task-done-input::placeholder { color: var(--ink-3); }
+.task-done-input:focus { outline: none; }
+.task-done-remove { width: 24px; height: 24px; border-radius: 6px; color: var(--ink-3); }
+.task-done-add { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 24px; }
+.task-done-add .icon { color: var(--ink-3); }
+
+/* The council page (TM3). Parley's heads, roll-call and clock from server state; agent words plain, outlined by a hairline, never
+   filled and never in a head row. No motion: the clock's words change in place. */
+.council-question { margin-bottom: 18px; }
+.council-rounds { margin: 0; padding: 0; list-style: none; }
+.council-round { padding: 16px 0 18px; box-shadow: inset 0 1px 0 var(--hair); }
+.council-round[data-state="upcoming"] .council-round-title h3 { color: var(--ink-3); }
+.council-round-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.council-round-title { min-width: 0; }
+.council-round-kicker { margin: 0 0 2px; font-size: 11px; line-height: 14px; color: var(--ink-3); }
+.council-round-head h3 { margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink-1); }
+.council-round-state { flex: none; display: flex; gap: 10px; margin: 2px 0 0; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+.council-round[data-state="open"] .council-round-state span:last-child { color: var(--ink-1); font-weight: 500; }
+.council-rollcall { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; padding: 0; list-style: none; }
+.council-person { display: inline-flex; align-items: center; gap: 6px; min-height: 22px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+.council-person b { font-weight: 600; color: var(--ink-1); }
+.council-person:not([data-did]) b { color: var(--ink-2); }
+.council-person[data-absent] span { color: var(--ink-3); }
+.council-ping { margin-left: 2px; }
+.council-none, .council-absent { margin: 8px 0 0; font-size: 12px; line-height: 18px; color: var(--ink-3); text-wrap: pretty; }
+.council-absent { color: var(--ink-2); }
+.council-sealed { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 11px; line-height: 16px; color: var(--ink-3); text-wrap: pretty; }
+.council-answers { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+.council-answer { min-width: 0; }
+.council-answer-by { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 12px; line-height: 18px; color: var(--ink-3); }
+.council-answer-by b { font-weight: 600; color: var(--ink-1); }
+.council-basis-tag { padding: 0 6px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--strong); font-size: 11px; line-height: 16px; color: var(--ink-1); }
+.council-answer-text { margin: 6px 0 0; padding: 0 0 0 12px; box-shadow: inset 1px 0 0 var(--strong); font-size: 14px; line-height: 21px; color: var(--ink-body); white-space: pre-wrap; overflow-wrap: anywhere; text-wrap: pretty; user-select: text; }
+.council-answer[data-basis] .council-answer-text { box-shadow: inset 2px 0 0 var(--ink-2); }
+.council-basis { margin: 6px 0 0 12px; }
+.council-cut { margin: 4px 0 0 12px; font-size: 11px; line-height: 16px; color: var(--ink-3); }
+.council-verdict-line { margin: 10px 0 0; font-size: 13px; line-height: 19px; color: var(--ink-2); }
+.council-read { margin-left: 8px; }
+.council-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
+.council-close-note { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+
+/* "How they got here" in the verdict reader: Parley's lines, one per member, the pick quoted on one line. Outlined, not filled. */
+.council-how { margin: 0 0 20px; padding: 12px 0; box-shadow: inset 0 1px 0 var(--hair), inset 0 -1px 0 var(--hair); }
+.council-how h3 { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-1); }
+.council-how-sub { margin: 2px 0 8px; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.council-how ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.council-how li { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 24px; font-size: 12px; line-height: 18px; color: var(--ink-2); white-space: nowrap; }
+.council-how b { flex: none; font-weight: 600; color: var(--ink-1); }
+.council-how-said { flex: none; }
+.council-how-pick { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ink-body); }
+.council-how .council-basis { flex: none; margin: 0 0 0 auto; }
+.council-how .council-basis-tag { flex: none; }
+
+/* ---------- The room card (6.11) ---------- */
+.task-card-wrap { position: relative; }
+.task-open { margin: 6px 0 0 2px; }
+.task-card.is-gone .task-now { color: var(--ink-3); padding-bottom: 10px; }
+
+/* ---------- The task page ---------- */
+.task-page { min-width: 0; }
+.task-head { gap: 2px; }
+.task-head-text { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.task-head .pane-title { line-height: 18px; }
+.task-dateline { margin: 0; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task-tabs { flex: none; padding: 8px 16px; box-shadow: 0 1px 0 var(--hair); }
+.task-body { display: flex; gap: 0; padding: 0; }
+.task-main { flex: 1; min-width: 0; padding: 16px 16px 24px; overflow-wrap: anywhere; }
+.task-body.is-full { justify-content: center; }
+.task-body.is-full .task-main { max-width: 680px; margin: 0 auto; padding: 24px 24px 32px; }
+.task-rail { flex: none; width: 300px; padding: 20px 16px 24px; box-shadow: inset 1px 0 0 var(--hair); overflow: auto; }
+.task-rail .t-label-strong { margin: 0 0 8px; color: var(--ink-2); }
+.task-empty { margin: 0; padding: 10px 0; font-size: 13px; line-height: 19px; color: var(--ink-3); }
+.task-ended { display: flex; align-items: baseline; gap: 12px; margin: 16px 0 0; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.task-loose-wait { margin-top: 12px; }
+
+/* Paused for the owner (14.7): under a hairline (6.11: no heavy rule), a title, a sentence, one capsule, two text buttons. */
+.task-paused { margin: 0 0 20px; padding: 14px 0 0; box-shadow: inset 0 1px 0 var(--hair); animation: task-in var(--dur-base) var(--ease-out); }
+.task-paused-title { margin: 0; color: var(--ink-1); text-wrap: balance; }
+.task-paused-sentence { margin: 4px 0 0; font-size: 13px; line-height: 19px; color: var(--ink-2); text-wrap: pretty; }
+.task-paused-acts { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+@keyframes task-in { from { opacity: 0; } }
+
+/* The goal, the byline, the budget line. */
+.task-goal-block { margin: 0 0 14px; }
+.task-goal-text { margin: 0; font-size: 16px; line-height: 24px; letter-spacing: -0.2px; color: var(--ink-1); white-space: pre-wrap; text-wrap: pretty; user-select: text; }
+.task-byline { margin: 4px 0 0; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.task-budget { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 10px 0; box-shadow: 0 1px 0 var(--hair), 0 -1px 0 var(--hair); }
+.task-bmeter { display: inline-flex; gap: 3px; flex: none; }
+.task-bmeter i { width: 9px; height: 4px; border-radius: 2px; background: var(--strong); }
+.task-bmeter i.is-on { background: var(--ink-1); }
+.task-budget-line { flex: 1; min-width: 0; margin: 0; font-size: 12px; line-height: 18px; color: var(--ink-2); text-wrap: pretty; }
+.task-readout { flex: none; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--ink-1); }
+
+/* Steps (14.4): ruled rows, a box, the text, a meta, the owner's dot, the last note beneath. */
+.task-steps-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 4px; }
+.task-steps-head h3 { margin: 0; color: var(--ink-2); }
+.task-count { font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.task-step-list { margin: 0; padding: 0; list-style: none; }
+.step-row { position: relative; min-height: 44px; padding: 4px 0; box-shadow: 0 1px 0 var(--hair); border-radius: 0; }
+.step-row:focus-visible { outline-offset: -2px; border-radius: 6px; }
+.step-main { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.step-tick { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; }
+.step-tick:hover:not(:disabled) { background: var(--hover); }
+.step-box { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--strong); color: var(--on-primary); }
+.step-box.is-done { background: var(--ink-1); box-shadow: none; }
+.step-box.is-doing { box-shadow: inset 0 0 0 1.5px var(--c, var(--ink-2)); }
+.step-box.is-blocked { box-shadow: inset 0 0 0 1.5px var(--ink-3); position: relative; }
+.step-box.is-blocked::after { content: ""; width: 6px; height: 1.5px; border-radius: 1px; background: var(--ink-2); }
+.step-box.is-skipped { box-shadow: inset 0 0 0 1.5px var(--hair); }
+.step-text { flex: 1; min-width: 0; text-align: left; font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-1); border-radius: 4px; user-select: text; cursor: text; }
+.step-text:disabled { cursor: default; color: var(--ink-2); }
+.step-row.is-done .step-text { color: var(--ink-2); }
+.step-row.is-skipped .step-text, .step-row.is-pending .step-text { color: var(--ink-3); text-decoration: line-through; }
+.step-edit { flex: 1; min-height: 28px; padding: 3px 8px; font-size: 14px; line-height: 21px; }
+.step-meta { flex: none; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); white-space: nowrap; }
+.step-owner { flex: none; width: 28px; height: 28px; display: grid; place-items: center; }
+.step-owner .link-btn { display: grid; place-items: center; width: 28px; height: 28px; }
+.step-owner .link-btn::before { display: none; }
+.step-more { opacity: 0; }
+.step-more-slot { flex: none; width: 24px; height: 24px; }
+.step-row:hover .step-more, .step-row:focus-within .step-more, .step-more[data-popup-open] { opacity: 1; }
+.step-note { margin: 0 0 4px 32px; font-size: 12px; line-height: 18px; color: var(--ink-2); text-wrap: pretty; user-select: text; }
+.step-note b { font-weight: 600; color: var(--ink-1); }
+.step-add { display: flex; align-items: center; gap: 8px; min-height: 40px; padding-left: 5px; color: var(--ink-3); }
+.step-add-input { flex: 1; min-width: 0; background: none; border: 0; padding: 6px 0; font-size: 14px; line-height: 21px; color: var(--ink-1); }
+.step-add-input::placeholder { color: var(--ink-3); }
+.step-add-input:focus { outline: none; }
+.step-add:focus-within { color: var(--ink-1); }
+
+/* Waiting and stalled (14.6): a sentence under the step, then a chip and two text buttons. */
+.wait-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 6px 32px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+.wait-sentence { display: inline; text-wrap: pretty; }
+.wait-acts { display: inline-flex; align-items: center; gap: 12px; }
+.chip { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: var(--s3); color: var(--ink-1); font-size: 12px; line-height: 16px; font-weight: 500; position: relative; }
+.chip:hover { background-image: linear-gradient(var(--hover), var(--hover)); }
+.chip::before { content: ""; position: absolute; inset: -2px -2px; }
+.hand-menu .menu-head { padding: 6px 10px 4px; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ink-3); }
+.hand-menu { min-width: 236px; }
+
+/* Result in review (14.8). */
+.task-result { margin: 0 0 24px; padding: 0 0 20px; box-shadow: 0 1px 0 var(--hair); }
+.task-result-by { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.task-result-title { margin: 0 0 12px; }
+.task-result-lead { margin: 0 0 16px; font-size: 15px; line-height: 24px; color: var(--ink-1); user-select: text; }
+.task-parley-sections { margin: 0 0 16px; padding: 4px 12px 12px; border-radius: 10px; background: var(--s1); box-shadow: inset 0 0 0 1px var(--hair); }
+.task-sechead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 12px 0 4px; font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.1px; text-transform: uppercase; color: var(--ink-3); }
+.task-sechead-by { font-weight: 400; text-transform: none; letter-spacing: 0.05px; }
+.task-sec-list { margin: 0; padding: 0; list-style: none; }
+.task-sec-list li { display: flex; align-items: baseline; gap: 8px; padding: 4px 0; font-size: 13px; line-height: 19px; color: var(--ink-1); }
+.sec-n { flex: none; width: 16px; color: var(--ink-3); font-size: 12px; }
+.task-sec-list .dot, .task-sec-list .dot-gap { align-self: center; flex: none; }
+.dot-gap { display: inline-block; width: 7px; }
+.sec-text { min-width: 0; }
+.sec-note { display: block; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+.sec-budget { margin: 0; font-size: 13px; line-height: 19px; color: var(--ink-1); }
+.task-result-acts { display: flex; align-items: center; gap: 8px; }
+.task-sendback { display: flex; gap: 8px; margin-top: 10px; }
+.task-sendback .text-field { flex: 1; }
+.task-result .fine { margin: 10px 0 0; }
+
+/* The thread (14.5): slips by time; "to [dot] Name" on the name line; one outcome sentence under a slip; the owner's start on the ground. */
+.task-thread { display: flex; flex-direction: column; gap: 12px; }
+.thread-older { align-self: flex-start; }
+.thread-start { margin: 0; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+.thread-start b { font-weight: 600; color: var(--ink-1); }
+.thread-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.thread-row { display: flex; flex-direction: column; gap: 4px; }
+.thread-name { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.thread-name b { font-weight: 600; color: var(--ink-1); }
+.thread-to { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; color: var(--ink-2); }
+.thread-time { margin-left: auto; font-size: 11px; color: var(--ink-3); }
+.thread-body { font-size: 14px; line-height: 21px; color: var(--ink-1); text-wrap: pretty; user-select: text; padding-left: 13px; box-shadow: inset 2px 0 0 var(--c, var(--strong)); border-radius: 1px; }
+.thread-row.is-owner .thread-body { padding: 6px 10px; border-radius: 10px; background: var(--s3); box-shadow: none; align-self: flex-end; max-width: 92%; }
+.thread-row.is-owner .thread-name { justify-content: flex-end; }
+.thread-row.is-owner .thread-time { margin-left: 8px; }
+.thread-owner-text { margin: 0; white-space: pre-wrap; }
+.thread-body .agent-text > :first-child { margin-top: 0; }
+.thread-body .agent-text > :last-child { margin-bottom: 0; }
+.thread-outcome { display: flex; align-items: center; gap: 6px; margin: 2px 0 0 13px; max-width: 520px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+.thread-outcome b { font-weight: 600; color: var(--ink-1); }
+.thread-waits { margin-top: 4px; }
+.thread-waits .wait-line { margin-left: 0; }
+
+/* The log (14.10): time (52 wide), a mark, the sentence in Parley's words, an agent's own words only in quotation marks. */
+.log-head { margin: 0 0 8px; font-size: 12px; line-height: 18px; color: var(--ink-2); text-wrap: pretty; }
+.log-list { margin: 0; padding: 0; list-style: none; }
+.log-row { display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; box-shadow: 0 1px 0 var(--hair); }
+.log-time { flex: none; width: 52px; padding-top: 2px; font-size: 11px; line-height: 16px; color: var(--ink-3); }
+.log-mark { flex: none; width: 13px; height: 21px; display: grid; place-items: center; }
+.parley-square { width: 8px; height: 8px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.log-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.log-sentence { font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-1); text-wrap: pretty; }
+.log-sentence b { font-weight: 600; }
+.log-quote { font-size: 12px; line-height: 18px; color: var(--ink-2); text-wrap: pretty; }
+.task-rail .log-row { padding: 6px 0; }
+.task-rail .log-sentence { font-size: 13px; line-height: 19px; }
+.task-rail .log-time { width: 44px; }
+
+/* The dock: message the task. */
+.task-dock { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 12px 14px; box-shadow: 0 -1px 0 var(--hair); }
+.task-to { flex: none; min-height: 32px; max-width: 112px; }
+.task-dock-input { flex: 1; min-width: 0; }
+
+/* The Ping sheet. */
+.ping-sheet { width: min(560px, calc(100vw - 32px)); }
+.ping-text { margin: 0; max-height: 280px; overflow: auto; padding: 12px; border-radius: 10px; background: var(--ground); box-shadow: inset 0 0 0 1px var(--hair); font-family: var(--font-mono); font-size: 12px; line-height: 19px; color: var(--ink-1); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.ping-paste { margin-top: 16px; }
+
+/* Tasks in Playground and Today. */
+.task-row-steps { margin: 0; padding: 0; list-style: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .task-paused { animation: none; }
+}
+
+.task-shelf { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px 16px; }
+.task-tile { display: flex; flex-direction: column; width: 100%; min-width: 0; text-align: left; border-radius: 8px; color: var(--ink-1); gap: 0; }
+.task-tile:focus-visible { outline-offset: 4px; }
+.task-thumb { display: flex; flex-direction: column; gap: 2px; height: 138px; padding: 12px; border-radius: 8px; background: var(--s1); box-shadow: inset 0 0 0 1px var(--hair); overflow: hidden; transition: box-shadow var(--dur-fast) var(--ease-out); }
+.task-tile:hover .task-thumb { box-shadow: inset 0 0 0 1px var(--strong); }
+.mini-step { display: flex; align-items: center; gap: 8px; height: 27px; font-size: 12px; line-height: 16px; color: var(--ink-body); }
+.mini-box { flex: none; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--strong); }
+.mini-step.is-done .mini-box { background: var(--ink-1); box-shadow: none; }
+.mini-step.is-doing .mini-box { box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.mini-step.is-done .mini-text { color: var(--ink-3); }
+.mini-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task-tile .shelf-title { margin-top: 8px; }
+.task-tile-line { margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.need-task-icon { color: var(--ink-2); }
+.need-do.is-text { align-items: center; gap: 12px; }
+.wait-dot { display: inline-block; vertical-align: middle; margin: 0 6px 2px 0; }
+.need-task-icon { margin-left: 3px; }
+
+/* A pick from a short list (the create sheet's Ends, Budget, Check with me; the dock's To): a well, not the browser's select. */
+.pick-well {
+  display: inline-flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0 8px 0 10px; border-radius: 8px;
+  background: var(--s1); box-shadow: inset 0 0 0 1px var(--strong); color: var(--ink-1);
+  font-size: 13px; line-height: 19px; letter-spacing: -0.05px; text-align: left; white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast);
+}
+.pick-well:hover:not(:disabled) { background-image: linear-gradient(var(--hover), var(--hover)); }
+.pick-well[data-popup-open] { background-image: linear-gradient(var(--selected), var(--selected)); }
+.pick-well:disabled { color: var(--ink-4); box-shadow: inset 0 0 0 1px var(--hair); }
+.pick-well .pick-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pick-well .icon { flex: none; color: var(--ink-3); }
+.pick-menu { min-width: 168px; }
+
+/* Hand to…: the name, and under it how the agent is reached. */
+.hand-row { align-items: center; }
+.hand-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.hand-sub { font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+
+/* The dock: To, the field, and the room's own send button. */
+.task-dock .task-to { width: auto; min-width: 104px; max-width: 132px; flex: none; }
+.task-dock-over { position: absolute; right: 52px; bottom: 2px; font-size: 11px; line-height: 14px; }
+.task-dock { position: relative; }
+
+/* A task's changed-since-you-looked mark (Playground): a 6 px dot and one word in ink 2. */
+.shelf-changed { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.05px; color: var(--ink-2); white-space: nowrap; }
+.shelf-changed i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-2); }
+
+/* The result's file row, as a button (after Accept it opens the document). */
+.task-file-open { display: block; width: 100%; text-align: left; border-radius: 8px; }
+.task-file-open:hover .c-filerow { background-image: linear-gradient(var(--hover), var(--hover)); }
+.task-takeover { margin-left: 8px; }
+.task-result-link { margin-left: 4px; }
+
+/* What Accept also shares with the room (TB4 review S2) */
+.task-release { margin: 12px 0 4px; }
+.task-release-head { margin: 0 0 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-1); }
+.task-release-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.task-release-list li { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 19px; color: var(--ink-1); }
+.task-release-kind { margin-left: auto; font-size: 11px; line-height: 14px; color: var(--ink-3); }
+
+/* FINISH: the card's quiet chip ("2 of 3 done"): a hairline pill in caption ink. Words only; it never turns a colour. */
+.finish-chip { display: inline-flex; align-items: center; flex: none; min-height: 18px; padding: 0 7px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--strong); font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.05px; color: var(--ink-2); white-space: nowrap; }
+.rt-meta .finish-chip { margin-top: 6px; }
+
+/* FINISH: the owner's finish line in the reader's footer, above Send it back and Accept. Parley's head and state words; the owner's lines in ink 1; the
+   filer's note is its own words, plain caption text after a label, never filled. Each state is an icon and a word, never a colour. */
+.finish { padding: 12px 16px 2px 24px; }
+.finish-head { margin: 0 0 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-2); }
+.finish-rows { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.finish-row { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; align-items: start; }
+.finish-state { display: inline-flex; align-items: center; gap: 6px; min-height: 19px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-2); }
+.finish-state .icon { flex: none; color: var(--ink-2); }
+.finish-row[data-state="met"] .finish-state, .finish-row[data-state="met"] .finish-state .icon { color: var(--ink-1); }
+.finish-row[data-state="unchecked"] .finish-state, .finish-row[data-state="unchecked"] .finish-state .icon { color: var(--ink-3); }
+.finish-body { display: flex; flex-direction: column; min-width: 0; }
+.finish-text { font-size: 13px; line-height: 19px; color: var(--ink-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.finish-note { font-size: 12px; line-height: 16px; color: var(--ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.finish-note-by { color: var(--ink-3); }
+.finish-fine { margin: 6px 0 0; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }

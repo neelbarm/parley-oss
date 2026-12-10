@@ -1,0 +1,230 @@
+/* Parley Design Tokens CSS v2 — Dark-first warm editorial studio */
+/* Matches design/tokens.json and docs/DESIGN.md */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-room: #121110;
+  --bg-shelf: #191816;
+  --bg-card: #211F1C;
+  --bg-popover: #282622;
+  --bg-well: #0D0C0B;
+  --bg-owner-bubble: #2A2621;
+  --bg-hover: #252320;
+  --bg-active: #2F2C27;
+  --bg-scrim: rgba(10, 9, 8, 0.72);
+  --bg-glass-dock: rgba(25, 24, 22, 0.76);
+  --bg-vibrancy-rail: rgba(25, 24, 22, 0.84);
+
+  /* Ink (Typography & Icons) */
+  --ink-primary: #F2EEE8;
+  --ink-secondary: #BEB7AD;
+  --ink-tertiary: #968E83;
+  --ink-disabled: #625C54;
+  --ink-on-accent: #121110;
+
+  /* Borders */
+  --border-hairline: rgba(242, 238, 232, 0.06);
+  --border-subtle: rgba(242, 238, 232, 0.10);
+  --border-control: #706A61;
+  --border-focus: #D89B56;
+
+  /* Room Primary Action Accent */
+  --accent-room: #D89B56;
+  --accent-room-hover: #E3AA68;
+  --accent-room-soft: rgba(216, 155, 86, 0.12);
+
+  /* Agent Accents (all >= 4.5:1 on every surface) */
+  --agent-duet: #DF8264;
+  --agent-duet-soft: rgba(223, 130, 100, 0.12);
+  --agent-duet-ring: rgba(223, 130, 100, 0.28);
+
+  --agent-muse: #68B994;
+  --agent-muse-soft: rgba(104, 185, 148, 0.12);
+  --agent-muse-ring: rgba(104, 185, 148, 0.28);
+
+  --agent-instinct: #DAA64C;
+  --agent-instinct-soft: rgba(218, 166, 76, 0.12);
+  --agent-instinct-ring: rgba(218, 166, 76, 0.28);
+
+  --agent-dots: #6BAED0;
+  --agent-dots-soft: rgba(107, 174, 208, 0.12);
+  --agent-dots-ring: rgba(107, 174, 208, 0.28);
+
+  --agent-host: #9BB968;
+  --agent-host-soft: rgba(155, 185, 104, 0.12);
+  --agent-host-ring: rgba(155, 185, 104, 0.28);
+
+  /* Status */
+  --status-success: #63B884;
+  --status-success-soft: rgba(99, 184, 132, 0.12);
+  --status-warning: #DFAA4F;
+  --status-warning-soft: rgba(223, 170, 79, 0.12);
+  --status-error: #E3736F;
+  --status-error-soft: rgba(227, 115, 111, 0.12);
+  --status-info: #6BAED0;
+  --status-info-soft: rgba(107, 174, 208, 0.12);
+
+  /* Elevation & Image Outlines (better-ui) */
+  --shadow-card: 0 0 0 1px oklch(1 0 0 / 0.08);
+  --shadow-card-hover: 0 0 0 1px oklch(1 0 0 / 0.14);
+  --shadow-overlay: 0 0 0 1px oklch(1 0 0 / 0.12), 0 12px 32px -4px rgba(0, 0, 0, 0.56);
+  --outline-image: oklch(1 0 0 / 0.1);
+
+  /* Selection & Scrollbar */
+  --selection-bg: rgba(216, 155, 86, 0.28);
+  --scrollbar-thumb: rgba(242, 238, 232, 0.14);
+  --scrollbar-thumb-hover: rgba(242, 238, 232, 0.24);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-room: #FAF8F5;
+  --bg-shelf: #F2EFE9;
+  --bg-card: #FFFFFF;
+  --bg-popover: #FFFFFF;
+  --bg-well: #EDEAE3;
+  --bg-owner-bubble: #ECE6DC;
+  --bg-hover: #EAE5DC;
+  --bg-active: #E2DDD3;
+  --bg-scrim: rgba(24, 23, 21, 0.42);
+  --bg-glass-dock: rgba(242, 239, 233, 0.80);
+  --bg-vibrancy-rail: rgba(242, 239, 233, 0.86);
+
+  /* Ink */
+  --ink-primary: #181715;
+  --ink-secondary: #524E47;
+  --ink-tertiary: #666057;
+  --ink-disabled: #9C958B;
+  --ink-on-accent: #FAF8F5;
+
+  /* Borders */
+  --border-hairline: rgba(24, 23, 21, 0.06);
+  --border-subtle: rgba(24, 23, 21, 0.10);
+  --border-control: #827B72;
+  --border-focus: #8D5618;
+
+  /* Room Primary Action Accent */
+  --accent-room: #8D5618;
+  --accent-room-hover: #774712;
+  --accent-room-soft: rgba(141, 86, 24, 0.10);
+
+  /* Agent Accents (all >= 4.5:1 on every light surface) */
+  --agent-duet: #A33F22;
+  --agent-duet-soft: rgba(163, 63, 34, 0.10);
+  --agent-duet-ring: rgba(163, 63, 34, 0.24);
+
+  --agent-muse: #1C6848;
+  --agent-muse-soft: rgba(28, 104, 72, 0.10);
+  --agent-muse-ring: rgba(28, 104, 72, 0.24);
+
+  --agent-instinct: #85580A;
+  --agent-instinct-soft: rgba(133, 88, 10, 0.10);
+  --agent-instinct-ring: rgba(133, 88, 10, 0.24);
+
+  --agent-dots: #1B607F;
+  --agent-dots-soft: rgba(27, 96, 127, 0.10);
+  --agent-dots-ring: rgba(27, 96, 127, 0.24);
+
+  --agent-host: #476A1A;
+  --agent-host-soft: rgba(71, 106, 26, 0.10);
+  --agent-host-ring: rgba(71, 106, 26, 0.24);
+
+  /* Status */
+  --status-success: #1C6A42;
+  --status-success-soft: rgba(28, 106, 66, 0.10);
+  --status-warning: #875908;
+  --status-warning-soft: rgba(135, 89, 8, 0.10);
+  --status-error: #B32B27;
+  --status-error-soft: rgba(179, 43, 39, 0.10);
+  --status-info: #1B607F;
+  --status-info-soft: rgba(27, 96, 127, 0.10);
+
+  /* Elevation & Image Outlines (better-ui) */
+  --shadow-card: 0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 2px 4px 0 oklch(0 0 0 / 0.04);
+  --shadow-card-hover: 0 0 0 1px oklch(0 0 0 / 0.09), 0 2px 4px -1px oklch(0 0 0 / 0.08), 0 4px 8px 0 oklch(0 0 0 / 0.05);
+  --shadow-overlay: 0 0 0 1px oklch(0 0 0 / 0.08), 0 8px 20px -4px oklch(0 0 0 / 0.12), 0 2px 6px -1px oklch(0 0 0 / 0.06);
+  --outline-image: oklch(0 0 0 / 0.1);
+
+  /* Selection & Scrollbar */
+  --selection-bg: rgba(141, 86, 24, 0.18);
+  --scrollbar-thumb: rgba(24, 23, 21, 0.14);
+  --scrollbar-thumb-hover: rgba(24, 23, 21, 0.26);
+}
+
+/* Theme-invariant Design System Tokens */
+:root {
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+
+  --text-xs: 12px;
+  --leading-xs: 16px;
+  --text-sm: 14px;
+  --leading-sm: 20px;
+  --text-thread-mac: 15px;
+  --leading-thread-mac: 22px;
+  --text-md: 16px;
+  --leading-md: 24px;
+  --text-lg: 20px;
+  --leading-lg: 26px;
+  --text-code: 13px;
+  --leading-code: 20px;
+
+  /* Spacing (4px base) */
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Concentric Radii */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --duration-instant: 0ms;
+  --duration-word: 120ms;
+  --duration-exit: 130ms;
+  --duration-press: 140ms;
+  --duration-ui: 180ms;
+  --duration-sheet: 320ms;
+  --duration-stagger: 30ms;
+
+  /* Apple-style Physics Springs (pre-sampled CSS linear() curves, mass: 1) */
+  --spring-snappy-duration: 525ms;
+  --spring-snappy-ease: linear(0.0, 0.0599, 0.1819, 0.3202, 0.4522, 0.5681, 0.6648, 0.7431, 0.8049, 0.853, 0.89, 0.918, 0.9392, 0.9551, 0.9669, 0.9757, 0.9822, 0.9869, 0.9905, 0.993, 0.9949, 0.9963, 0.9973, 0.998, 0.9986, 0.999, 0.9993, 0.9995, 0.9996, 0.9997, 0.9998, 0.9999, 0.9999, 0.9999, 0.9999, 1.0);
+
+  --spring-ui-duration: 705ms;
+  --spring-ui-ease: linear(0.0, 0.0327, 0.1061, 0.199, 0.298, 0.3947, 0.4848, 0.566, 0.6374, 0.6991, 0.7517, 0.7962, 0.8334, 0.8643, 0.8898, 0.9107, 0.9279, 0.9419, 0.9532, 0.9624, 0.9699, 0.9759, 0.9807, 0.9846, 0.9877, 0.9902, 0.9922, 0.9938, 0.9951, 0.9961, 0.9969, 0.9975, 0.998, 0.9984, 0.9988, 0.999, 0.9992, 0.9994, 0.9995, 0.9996, 0.9997, 0.9998, 0.9998, 0.9998, 0.9999, 0.9999, 0.9999, 1.0);
+
+  --spring-sheet-duration: 960ms;
+  --spring-sheet-ease: linear(0.0, 0.0169, 0.0577, 0.1137, 0.1785, 0.2472, 0.3166, 0.3844, 0.449, 0.5097, 0.5657, 0.6169, 0.6633, 0.7051, 0.7424, 0.7756, 0.8049, 0.8308, 0.8535, 0.8734, 0.8908, 0.9059, 0.919, 0.9304, 0.9403, 0.9488, 0.9561, 0.9624, 0.9679, 0.9726, 0.9766, 0.98, 0.983, 0.9855, 0.9876, 0.9895, 0.991, 0.9924, 0.9935, 0.9945, 0.9953, 0.996, 0.9966, 0.9971, 0.9976, 0.9979, 0.9983, 0.9985, 0.9988, 0.9989, 0.9991, 0.9992, 0.9994, 0.9995, 0.9995, 0.9996, 0.9997, 0.9997, 0.9998, 0.9998, 0.9998, 0.9999, 0.9999, 0.9999, 1.0);
+
+  --spring-pop-duration: 660ms;
+  --spring-pop-ease: linear(0.0, 0.0263, 0.0896, 0.1753, 0.2722, 0.3723, 0.4699, 0.5612, 0.644, 0.7172, 0.7803, 0.8337, 0.8779, 0.9137, 0.9422, 0.9644, 0.9812, 0.9935, 1.0023, 1.0081, 1.0118, 1.0137, 1.0144, 1.0142, 1.0134, 1.0122, 1.0108, 1.0094, 1.008, 1.0066, 1.0054, 1.0043, 1.0034, 1.0026, 1.0019, 1.0014, 1.0009, 1.0006, 1.0003, 1.0001, 1.0, 0.9999, 0.9998, 0.9998, 1.0);
+
+  /* Z-Index Scale */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-drawer: 20;
+  --z-popover: 30;
+  --z-modal: 40;
+  --z-palette: 50;
+  --z-toast: 60;
+}

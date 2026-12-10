@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "tools/*"
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  react-native-enriched-markdown: false

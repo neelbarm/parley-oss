@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-runner-cancel"
+description = "Enables the runner_cancel command without any pre-configured scope."
+commands.allow = ["runner_cancel"]
+
+[[permission]]
+identifier = "deny-runner-cancel"
+description = "Denies the runner_cancel command without any pre-configured scope."
+commands.deny = ["runner_cancel"]

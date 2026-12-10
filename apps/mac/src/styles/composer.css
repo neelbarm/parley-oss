@@ -1,0 +1,175 @@
+/* Ownership: the composer. Solid, inside the thread column, 14 above and 20 below: the one slot strip, then
+   the field (44 min, radius 12, surface 1, 1 px strong edge; ink 2 on focus) with the 36 px plus, the text, the key hints and Send. */
+
+.composer-wrap { flex: none; width: 100%; position: relative; z-index: 4; }
+.composer-col {
+  position: relative; width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin: 0 auto; padding: 14px var(--gutter) 20px;
+}
+
+/* ---------- The slot: one 32 px strip above the field, one thing at a time ---------- */
+.composer-slot { display: flex; align-items: center; min-height: 32px; margin-bottom: 8px; }
+.slot-strip { display: flex; align-items: center; gap: 8px; min-width: 0; height: 32px; margin: 0; }
+
+.offline-strip { padding: 0 2px; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-2); }
+.offline-strip .offline-icon { color: var(--warning); }
+
+.composer-note { padding: 0 2px; gap: 10px; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-2); }
+
+/* Now playing: pause, the name, elapsed and total. */
+.now-playing { gap: 6px; max-width: 100%; }
+.now-playing-pause {
+  display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; color: var(--ink-1);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.now-playing-pause:hover { background: var(--hover); }
+.now-playing-pause:active { background: var(--pressed); transform: scale(0.94); }
+.now-playing-title {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 13px; line-height: 19px; font-weight: 500; letter-spacing: -0.05px; color: var(--ink-1);
+}
+.now-playing-title:hover { text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
+.now-playing-time { flex: none; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* The agent's suggestion: one 32 px hairline capsule with the dot, the label and an X (web ruling). */
+.chip-rail {
+  display: inline-flex; align-items: center; gap: 2px; max-width: 100%; height: 32px; padding: 0 4px 0 0; border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--hair);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.chip-rail[data-dim="true"] { opacity: 0.6; }
+.chip-rail[data-dismissing="true"] { opacity: 0; }
+.suggestion-chip {
+  display: inline-flex; align-items: center; gap: 8px; min-width: 0; height: 32px; padding: 0 6px 0 12px; border-radius: 8px;
+  font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-2);
+  transition: color var(--dur-fast);
+}
+.suggestion-chip:hover:not(:disabled) { color: var(--ink-1); }
+.suggestion-chip:disabled { color: var(--ink-4); }
+.suggestion-chip-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip-dismiss {
+  display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 6px; color: var(--ink-3);
+}
+.chip-dismiss:hover { background: var(--hover); color: var(--ink-1); }
+
+/* ---------- The field ---------- */
+.composer-dock { position: relative; }
+.composer-field {
+  position: relative; display: flex; align-items: flex-end; gap: 2px;
+  min-height: 44px; padding: 7px 7px 7px 2px; border-radius: 12px;
+  background: var(--s1); box-shadow: inset 0 0 0 1px var(--strong);
+  transition: box-shadow var(--dur-fast) var(--ease-out);
+}
+.composer-field:hover { box-shadow: inset 0 0 0 1px var(--ink-4); }
+.composer-field:focus-within { box-shadow: inset 0 0 0 1px var(--ink-2); }
+
+.composer-plus {
+  display: grid; place-items: center; flex: none; width: 34px; height: 30px; border-radius: 8px; color: var(--ink-2);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast), transform var(--dur-fast) var(--ease-out);
+}
+.composer-plus:hover, .composer-plus.is-open, .composer-plus[data-popup-open] { background: var(--hover); color: var(--ink-1); }
+.composer-plus:active { background: var(--pressed); transform: scale(0.94); }
+
+.composer-input {
+  flex: 1; min-width: 0; min-height: 30px; max-height: calc(21px * 6 + 9px); padding: 4px 0 5px;
+  border: 0; outline: none; resize: none; background: transparent; field-sizing: content; overflow-y: auto;
+  font-family: var(--font-sans); font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-1);
+  user-select: text; -webkit-user-select: text; cursor: text;
+}
+.composer-input::placeholder { color: var(--ink-3); opacity: 1; }
+.composer-input:focus-visible { outline: none; }
+
+.send-ghost {
+  position: absolute; left: 36px; top: 11px; right: 160px; pointer-events: none;
+  white-space: pre-wrap; overflow: hidden; max-height: 21px;
+  font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-1);
+}
+
+/* The key hints, as in the mock: an "@" cap, "mention", a return cap, "send". */
+.composer-hints {
+  display: flex; align-items: center; gap: 6px; flex: none; height: 30px; margin: 0 8px 0 12px;
+  font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); white-space: nowrap;
+}
+.composer-hints .kbd { box-shadow: inset 0 0 0 1px var(--strong); font-weight: 500; color: var(--ink-3); }
+.composer-hints span + .kbd { margin-left: 6px; }
+@container (max-width: 520px) { .composer-hints { display: none; } }
+.composer-col { container-type: inline-size; }
+
+/* Send: 30 px, radius 8. Empty: surface 3 with an ink 4 arrow. With text: the primary. */
+.send-btn {
+  display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 8px;
+  background: var(--primary); color: var(--on-primary);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast), transform var(--dur-fast) var(--ease-out);
+}
+.send-btn:hover:not(:disabled) { background: var(--primary-hover); }
+.send-btn:active:not(:disabled) { background: var(--primary-pressed); transform: scale(0.94); }
+.send-btn:disabled { background: var(--s3); color: var(--ink-4); cursor: default; }
+
+/* The first-run hint and the over-limit line sit in the 20 px under the field, so the field never moves. */
+.composer-caption {
+  position: absolute; left: calc(var(--gutter) + 12px); bottom: 3px;
+  font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3);
+}
+.composer-caption:empty { display: none; }
+
+/* Archived: the field says why, in ink 3; no caret, no Send. */
+.composer-archived {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; padding: 0 14px; border-radius: 12px;
+  background: var(--s1); box-shadow: inset 0 0 0 1px var(--hair);
+  font-size: 14px; line-height: 21px; color: var(--ink-3);
+}
+
+/* ---------- The mention / command picker: a menu (9.1) anchored above the field ---------- */
+.picker {
+  position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 30;
+  width: 320px; max-height: 280px; overflow-y: auto; overscroll-behavior: contain;
+  margin: 0; list-style: none;
+}
+.picker-row { min-height: 32px; padding: 6px 10px; gap: 10px; cursor: default; }
+.picker-row:has(.picker-hint) { min-height: 44px; }
+.picker-icon { display: grid; place-items: center; flex: none; width: 16px; color: var(--ink-2); }
+.picker-text { display: flex; flex-direction: column; min-width: 0; }
+.picker-label { font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-1); }
+.picker-hint {
+  font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* The plus menu. */
+.composer-menu { min-width: 240px; }
+
+/* ---------- Aside and Ask everyone ---------- */
+/* The strip and the field share one box. Rest: the field is the box, as before. With a strip the box takes the edge and the
+   field inside it gives its own up, so a divider (hairline) runs between them. */
+.composer-box { border-radius: 12px; }
+.composer-box[data-mode="aside"], .composer-box[data-mode="ask"] { box-shadow: inset 0 0 0 1px var(--strong); background: var(--s1); transition: box-shadow var(--dur-base) var(--ease-out); }
+.composer-box[data-mode="aside"]:focus-within, .composer-box[data-mode="ask"]:focus-within { box-shadow: inset 0 0 0 1px var(--ink-2); }
+.composer-box[data-mode="aside"] .composer-field, .composer-box[data-mode="ask"] .composer-field { background: transparent; box-shadow: none; }
+/* Aside is hollow: the ground shows through, and the edge is ink 2 (a status colour is never used). */
+.composer-box[data-mode="aside"] { background: var(--ground); box-shadow: inset 0 0 0 1px var(--ink-2); }
+.composer-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; padding: 0 10px 0 12px;
+  box-shadow: inset 0 -1px 0 var(--hair); font-size: 12px; line-height: 16px; color: var(--ink-2); animation: strip-open var(--dur-base) var(--ease-out);
+}
+@keyframes strip-open { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .composer-strip { animation: none; } }
+.strip-lead { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.strip-lead b { flex: none; font-weight: 600; color: var(--ink-1); }
+.strip-words { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.strip-end { display: flex; align-items: center; flex: none; gap: 10px; }
+.strip-end .kbd { box-shadow: inset 0 0 0 1px var(--strong); font-weight: 500; color: var(--ink-3); }
+.strip-off { font-size: 12px; padding: 4px 2px; min-height: 28px; }
+.strip-blind-label { font-weight: 600; color: var(--ink-1); }
+
+/* The lock toggle sits right of plus, at the far end from Send. */
+.composer-lock {
+  display: grid; place-items: center; flex: none; width: 28px; height: 28px; margin: 1px 4px 1px 0; border-radius: 8px; color: var(--ink-2);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.composer-lock:hover { background: var(--hover); color: var(--ink-1); }
+.composer-lock.is-on { background: var(--s2); color: var(--ink-1); box-shadow: inset 0 0 0 1px var(--strong); }
+.composer-plus.is-off { color: var(--ink-4); cursor: default; }
+.composer-plus.is-off:hover, .composer-plus.is-off:active { background: transparent; color: var(--ink-4); transform: none; }
+/* In an aside Send is a worded button, so it cannot be taken for the round arrow. */
+.send-btn.is-worded { width: auto; padding: 0 12px; font-size: 13px; line-height: 19px; font-weight: 600; letter-spacing: -0.05px; }

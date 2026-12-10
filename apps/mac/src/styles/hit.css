@@ -1,0 +1,25 @@
+/* Ownership: hit areas. A small control keeps its drawn size and gets an invisible `::before` that grows the area
+   it answers to: 28 px on the Mac, 24 px inside a card header. `--hit-box` is the control's drawn height (a text line or a fixed
+   size); the pseudo-element reaches `(--hit-min - --hit-box) / 2` past it on each side. `hit.test.tsx` reads these numbers. */
+:root { --hit-min: 28px; }
+.c-head, .card-head { --hit-min: 24px; }
+
+/* Text buttons: a line of text. */
+.link-btn, .read-line-name, .read-line-withdraw { position: relative; --hit-box: 14px; --hit-x: 6px; }
+/* Chips and small fixed-size controls. */
+.reaction-cap { position: relative; --hit-box: 22px; --hit-x: 3px; }
+.chip-dismiss, .qc-send, .icon-btn-sm, .prow-act, .prow-more, .step-tick { position: relative; --hit-box: 24px; --hit-x: 2px; }
+
+/* Maps, boards and lists: the list box (16), the outline chevron (18), the compact buttons (24). The + is placed absolutely by live.css, so it
+   is not made relative here, except in an outline row where it sits in the flow. */
+.btn-compact { position: relative; --hit-box: 24px; --hit-x: 2px; }
+.lv-chev { position: relative; --hit-box: 18px; --hit-x: 5px; }
+.lv-box { position: relative; --hit-box: 16px; --hit-x: 6px; }
+.lv-plusbtn { --hit-box: 20px; --hit-x: 4px; }
+.lv-orow .lv-plusbtn { position: relative; }
+
+.link-btn::before, .read-line-name::before, .read-line-withdraw::before,
+.reaction-cap::before, .chip-dismiss::before, .qc-send::before, .icon-btn-sm::before, .prow-act::before, .prow-more::before, .step-tick::before,
+.btn-compact::before, .lv-chev::before, .lv-box::before, .lv-plusbtn::before {
+  content: ""; position: absolute; inset: calc((var(--hit-box) - var(--hit-min)) / 2) calc(-1 * var(--hit-x)); border-radius: 6px;
+}

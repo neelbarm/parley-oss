@@ -1,0 +1,855 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "Parley design tokens v5: additions and changes on top of design/tokens-v4.json. Load v4 first, then this. Every value here appears with the same name in design/tokens-v5.css.",
+  "color": {
+    "day": {
+      "slip": {
+        "muse": {
+          "$value": "#F5E8F6",
+          "$type": "color",
+          "$description": "Orchid paper, pushed toward violet so it never reads as Duet."
+        },
+        "instinct": {
+          "$value": "#E3F2E7",
+          "$type": "color",
+          "$description": "Green paper, pushed toward yellow-green so it never reads as Dots."
+        },
+        "duet": {
+          "$value": "#FBEAE2",
+          "$type": "color",
+          "$description": "Peach paper."
+        },
+        "dots": {
+          "$value": "#E1EEF8",
+          "$type": "color",
+          "$description": "Blue paper, pushed away from Instinct green."
+        },
+        "host": {
+          "$value": "#FFFFFF",
+          "$type": "color",
+          "$description": "Host is the app: plain sheet, no hue."
+        },
+        "owner": {
+          "$value": "#1C3A9E",
+          "$type": "color",
+          "$description": "Your slip: solid owner ink. The only filled slip, the only one on the right."
+        }
+      },
+      "slipEdge": {
+        "muse": {
+          "$value": "#DDB9DE",
+          "$type": "color",
+          "$description": "1 px inset edge of the slip, same hue at mid strength."
+        },
+        "instinct": {
+          "$value": "#A9D3B8",
+          "$type": "color",
+          "$description": "1 px inset edge of the slip, same hue at mid strength."
+        },
+        "duet": {
+          "$value": "#EBBFAE",
+          "$type": "color",
+          "$description": "1 px inset edge of the slip, same hue at mid strength."
+        },
+        "dots": {
+          "$value": "#A8CBE3",
+          "$type": "color",
+          "$description": "1 px inset edge of the slip, same hue at mid strength."
+        },
+        "host": {
+          "$value": "rgba(12, 22, 32, 0.12)",
+          "$type": "color",
+          "$description": "1 px inset edge of the slip, same hue at mid strength."
+        }
+      },
+      "slipQuote": {
+        "agent": {
+          "$value": "rgba(12, 22, 32, 0.055)",
+          "$type": "color",
+          "$description": "Fill of a quote, inline code or other inset inside an agent or Host slip."
+        },
+        "owner": {
+          "$value": "rgba(255, 255, 255, 0.14)",
+          "$type": "color",
+          "$description": "Fill of a quote inside your slip."
+        }
+      },
+      "owner": {
+        "onSoft": {
+          "$value": "rgba(255, 255, 255, 0.78)",
+          "$type": "color",
+          "$description": "Secondary text on your slip (quoted words)."
+        }
+      }
+    },
+    "night": {
+      "slip": {
+        "muse": {
+          "$value": "#33284A",
+          "$type": "color",
+          "$description": "Orchid paper, pushed toward violet so it never reads as Duet."
+        },
+        "instinct": {
+          "$value": "#173B32",
+          "$type": "color",
+          "$description": "Green paper, pushed toward yellow-green so it never reads as Dots."
+        },
+        "duet": {
+          "$value": "#43281F",
+          "$type": "color",
+          "$description": "Peach paper."
+        },
+        "dots": {
+          "$value": "#153650",
+          "$type": "color",
+          "$description": "Blue paper, pushed away from Instinct green."
+        },
+        "host": {
+          "$value": "#1B2838",
+          "$type": "color",
+          "$description": "Host is the app: plain sheet, no hue."
+        },
+        "owner": {
+          "$value": "#A4B6FF",
+          "$type": "color",
+          "$description": "Your slip: solid owner ink. The only filled slip, the only one on the right."
+        }
+      },
+      "slipEdge": {
+        "muse": {
+          "$value": "#5C447A",
+          "$type": "color",
+          "$description": "1 px inset edge of the slip, same hue at mid strength."
+        },
+        "instinct": {
+          "$value": "#27614F",
+          "$type": "color",
+          "$description": "1 px inset edge of the slip, same hue at mid strength."
+        },
+        "duet": {
+          "$value": "#754535",
+          "$type": "color",
+          "$description": "1 px inset edge of the slip, same hue at mid strength."
+        },
+        "dots": {
+          "$value": "#245A80",
+          "$type": "color",
+          "$description": "1 px inset edge of the slip, same hue at mid strength."
+        },
+        "host": {
+          "$value": "rgba(234, 240, 245, 0.14)",
+          "$type": "color",
+          "$description": "1 px inset edge of the slip, same hue at mid strength."
+        }
+      },
+      "slipQuote": {
+        "agent": {
+          "$value": "rgba(234, 240, 245, 0.08)",
+          "$type": "color",
+          "$description": "Fill of a quote, inline code or other inset inside an agent or Host slip."
+        },
+        "owner": {
+          "$value": "rgba(15, 23, 32, 0.12)",
+          "$type": "color",
+          "$description": "Fill of a quote inside your slip."
+        }
+      },
+      "owner": {
+        "onSoft": {
+          "$value": "rgba(15, 23, 32, 0.74)",
+          "$type": "color",
+          "$description": "Secondary text on your slip (quoted words)."
+        }
+      }
+    }
+  },
+  "type": {
+    "slipProse": {
+      "iphone": {
+        "family": {
+          "$value": "{font.family.read}",
+          "$type": "fontFamily"
+        },
+        "size": {
+          "$value": "17px",
+          "$type": "dimension"
+        },
+        "leading": {
+          "$value": "25px",
+          "$type": "dimension",
+          "$description": "CHANGED from 26: the paper frames the lines."
+        },
+        "weight": {
+          "$value": 400,
+          "$type": "number"
+        }
+      },
+      "mac": {
+        "family": {
+          "$value": "{font.family.read}",
+          "$type": "fontFamily"
+        },
+        "size": {
+          "$value": "16.5px",
+          "$type": "dimension"
+        },
+        "leading": {
+          "$value": "25px",
+          "$type": "dimension",
+          "$description": "CHANGED from 26."
+        },
+        "weight": {
+          "$value": 400,
+          "$type": "number"
+        }
+      }
+    },
+    "slipQuote": {
+      "family": {
+        "$value": "{font.family.read}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "leading": {
+        "$value": "20px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 400,
+        "$type": "number"
+      }
+    },
+    "tabLabel": {
+      "family": {
+        "$value": "{font.family.ui}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "10.5px",
+        "$type": "dimension"
+      },
+      "leading": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 600,
+        "$type": "number"
+      }
+    },
+    "sectionLabel": {
+      "family": {
+        "$value": "{font.family.ui}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "13px",
+        "$type": "dimension"
+      },
+      "leading": {
+        "$value": "18px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 600,
+        "$type": "number"
+      }
+    },
+    "node": {
+      "family": {
+        "$value": "{font.family.read}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "14.5px",
+        "$type": "dimension"
+      },
+      "leading": {
+        "$value": "18px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 400,
+        "$type": "number"
+      }
+    },
+    "nodeBranch": {
+      "family": {
+        "$value": "{font.family.read}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "15.5px",
+        "$type": "dimension"
+      },
+      "leading": {
+        "$value": "18px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 560,
+        "$type": "number"
+      }
+    },
+    "nodeOutline": {
+      "family": {
+        "$value": "{font.family.read}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "leading": {
+        "$value": "21px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 400,
+        "$type": "number"
+      }
+    },
+    "todo": {
+      "family": {
+        "$value": "{font.family.read}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "16.5px",
+        "$type": "dimension"
+      },
+      "leading": {
+        "$value": "22px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 400,
+        "$type": "number"
+      }
+    },
+    "deskLead": {
+      "family": {
+        "$value": "{font.family.read}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "19px",
+        "$type": "dimension"
+      },
+      "leading": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 500,
+        "$type": "number"
+      }
+    },
+    "headline": {
+      "family": {
+        "$value": "{font.family.read}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "leading": {
+        "$value": "21px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 500,
+        "$type": "number"
+      }
+    },
+    "question": {
+      "mac": {
+        "family": {
+          "$value": "{font.family.read}",
+          "$type": "fontFamily"
+        },
+        "size": {
+          "$value": "17px",
+          "$type": "dimension"
+        },
+        "leading": {
+          "$value": "24px",
+          "$type": "dimension"
+        },
+        "weight": {
+          "$value": 500,
+          "$type": "number"
+        }
+      },
+      "iphone": {
+        "family": {
+          "$value": "{font.family.read}",
+          "$type": "fontFamily"
+        },
+        "size": {
+          "$value": "17.5px",
+          "$type": "dimension"
+        },
+        "leading": {
+          "$value": "24px",
+          "$type": "dimension"
+        },
+        "weight": {
+          "$value": 500,
+          "$type": "number"
+        }
+      }
+    },
+    "deskLeadPage": {
+      "mac": {
+        "family": {
+          "$value": "{font.family.read}",
+          "$type": "fontFamily"
+        },
+        "size": {
+          "$value": "25px",
+          "$type": "dimension"
+        },
+        "leading": {
+          "$value": "31px",
+          "$type": "dimension"
+        },
+        "weight": {
+          "$value": 500,
+          "$type": "number"
+        }
+      },
+      "iphone": {
+        "family": {
+          "$value": "{font.family.read}",
+          "$type": "fontFamily"
+        },
+        "size": {
+          "$value": "23px",
+          "$type": "dimension"
+        },
+        "leading": {
+          "$value": "29px",
+          "$type": "dimension"
+        },
+        "weight": {
+          "$value": 500,
+          "$type": "number"
+        }
+      }
+    },
+    "headlinePage": {
+      "family": {
+        "$value": "{font.family.read}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "19px",
+        "$type": "dimension"
+      },
+      "leading": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 500,
+        "$type": "number"
+      }
+    }
+  },
+  "radius": {
+    "slip": {
+      "$value": "18px",
+      "$type": "dimension",
+      "$description": "Far corners of a slip."
+    },
+    "slipJoin": {
+      "$value": "8px",
+      "$type": "dimension",
+      "$description": "Speaker-side corners between slips of one group."
+    },
+    "slipSpeaker": {
+      "$value": "5px",
+      "$type": "dimension",
+      "$description": "The one tight corner: top-left on the first agent slip, bottom-right on your last."
+    },
+    "slipQuote": {
+      "$value": "10px",
+      "$type": "dimension"
+    },
+    "reaction": {
+      "$value": "12px",
+      "$type": "dimension"
+    },
+    "node": {
+      "$value": "10px",
+      "$type": "dimension"
+    },
+    "nodeBranch": {
+      "$value": "11px",
+      "$type": "dimension"
+    },
+    "nodeRoot": {
+      "$value": "14px",
+      "$type": "dimension"
+    },
+    "tabBar": {
+      "$value": "31px",
+      "$type": "dimension",
+      "$description": "iPhone tab bar capsule, 62 high; items 26 (31 minus 5 padding)."
+    },
+    "tabItem": {
+      "$value": "26px",
+      "$type": "dimension"
+    },
+    "sidebarRow": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "thumb": {
+      "$value": "7px",
+      "$type": "dimension"
+    },
+    "optionRow": {
+      "$value": "10px",
+      "$type": "dimension",
+      "$description": "D1: question option and reply field."
+    },
+    "picker": {
+      "$value": "18px",
+      "$type": "dimension",
+      "$description": "D1: reaction picker capsule."
+    },
+    "pressMenu": {
+      "$value": "22px",
+      "$type": "dimension",
+      "$description": "D1: iPhone long-press menu."
+    }
+  },
+  "space": {
+    "inTurn": {
+      "$value": "4px",
+      "$type": "dimension",
+      "$description": "CHANGED from 5: name line to first slip."
+    },
+    "inGroup": {
+      "$value": "3px",
+      "$type": "dimension",
+      "$description": "Between slips of one speaker."
+    },
+    "ownerGroupGap": {
+      "$value": "18px",
+      "$type": "dimension"
+    },
+    "slipToCard": {
+      "$value": "6px",
+      "$type": "dimension",
+      "$description": "A slip and the sheet attached under it."
+    },
+    "betweenSpeakers": {
+      "iphone": {
+        "$value": "18px",
+        "$type": "dimension",
+        "$description": "CHANGED from 26."
+      },
+      "mac": {
+        "$value": "18px",
+        "$type": "dimension",
+        "$description": "CHANGED from 22."
+      }
+    },
+    "slipPadX": {
+      "iphone": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "mac": {
+        "$value": "15px",
+        "$type": "dimension"
+      }
+    },
+    "slipPadTop": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "slipPadBottom": {
+      "$value": "9px",
+      "$type": "dimension"
+    },
+    "markGutter": {
+      "$value": "30px",
+      "$type": "dimension",
+      "$description": "Mac: column that holds the 18 px mark beside each group. Replaces the 132 margin column."
+    },
+    "threadColumn": {
+      "$value": "728px",
+      "$type": "dimension",
+      "$description": "Mac: max width of the centred thread, gutter included."
+    },
+    "slipMax": {
+      "iphone": {
+        "$value": "318px",
+        "$type": "dimension"
+      },
+      "mac": {
+        "$value": "592px",
+        "$type": "dimension",
+        "$description": "560 measure plus padding."
+      }
+    },
+    "ownerSlipMax": {
+      "iphone": {
+        "$value": "296px",
+        "$type": "dimension"
+      },
+      "mac": {
+        "$value": "520px",
+        "$type": "dimension"
+      }
+    },
+    "sidebar": {
+      "$value": "224px",
+      "$type": "dimension",
+      "$description": "CHANGED from 232."
+    },
+    "tabBarInset": {
+      "$value": "14px",
+      "$type": "dimension"
+    },
+    "tabBarBottom": {
+      "$value": "22px",
+      "$type": "dimension"
+    },
+    "nodeGap": {
+      "$value": "9px",
+      "$type": "dimension"
+    },
+    "branchGap": {
+      "$value": "30px",
+      "$type": "dimension"
+    }
+  },
+  "size": {
+    "mark": {
+      "gutter": {
+        "$value": "18px",
+        "$type": "dimension"
+      }
+    },
+    "tabBar": {
+      "$value": "62px",
+      "$type": "dimension"
+    },
+    "tabIcon": {
+      "$value": "22px",
+      "$type": "dimension"
+    },
+    "reaction": {
+      "$value": "24px",
+      "$type": "dimension"
+    },
+    "key": {
+      "sidebarRoom": {
+        "$value": "13px",
+        "$type": "dimension",
+        "$description": "CHANGED from 14 overlapping by 4: member keys in a sidebar room row, 3 px apart."
+      }
+    },
+    "node": {
+      "$value": "32px",
+      "$type": "dimension"
+    },
+    "nodeBranch": {
+      "$value": "36px",
+      "$type": "dimension"
+    },
+    "nodeRoot": {
+      "$value": "46px",
+      "$type": "dimension"
+    },
+    "newRing": {
+      "$value": "2px",
+      "$type": "dimension",
+      "$description": "Full-hue ring on a node you have not seen."
+    },
+    "thumb": {
+      "width": {
+        "$value": "64px",
+        "$type": "dimension"
+      },
+      "height": {
+        "$value": "42px",
+        "$type": "dimension"
+      }
+    },
+    "playButton": {
+      "iphone": {
+        "$value": "44px",
+        "$type": "dimension"
+      },
+      "mac": {
+        "$value": "36px",
+        "$type": "dimension"
+      }
+    },
+    "optionRow": {
+      "mac": {
+        "$value": "36px",
+        "$type": "dimension",
+        "$description": "D1: question option and reply field height."
+      },
+      "iphone": {
+        "$value": "44px",
+        "$type": "dimension"
+      }
+    },
+    "needOption": {
+      "mac": {
+        "$value": "30px",
+        "$type": "dimension",
+        "$description": "D1: options inline in Needs you."
+      },
+      "iphone": {
+        "$value": "36px",
+        "$type": "dimension"
+      }
+    },
+    "pickerCell": {
+      "width": {
+        "$value": "52px",
+        "$type": "dimension",
+        "$description": "D1: reaction picker cell."
+      },
+      "height": {
+        "$value": "46px",
+        "$type": "dimension"
+      },
+      "menuWidth": {
+        "$value": "48px",
+        "$type": "dimension",
+        "$description": "Inside the iPhone long-press menu."
+      },
+      "menuHeight": {
+        "$value": "52px",
+        "$type": "dimension"
+      }
+    },
+    "readLineMax": {
+      "mac": {
+        "$value": "440px",
+        "$type": "dimension",
+        "$description": "D1: read line measure."
+      },
+      "iphone": {
+        "$value": "296px",
+        "$type": "dimension"
+      }
+    },
+    "light": {
+      "halo": {
+        "$value": "2px",
+        "$type": "dimension",
+        "$description": "D1: the Reading light halo."
+      },
+      "haloOpacity": {
+        "$value": 0.24,
+        "$type": "number",
+        "$description": "Halo ink at 24%."
+      }
+    },
+    "doctorSheet": {
+      "$value": "540px",
+      "$type": "dimension",
+      "$description": "D1: Mac doctor sheet width."
+    },
+    "pressMenu": {
+      "$value": "262px",
+      "$type": "dimension",
+      "$description": "D1: iPhone long-press menu width."
+    }
+  },
+  "motion": {
+    "spring": {
+      "slip": {
+        "$value": "stiffness 420, damping 34, mass 1",
+        "$type": "string",
+        "$description": "A slip arriving or your slip sending. Settles in about 240 ms, no visible bounce."
+      },
+      "tab": {
+        "$value": "stiffness 500, damping 40, mass 1",
+        "$type": "string",
+        "$description": "Tab selection capsule sliding between items."
+      },
+      "canvas": {
+        "$value": "stiffness 260, damping 30, mass 1",
+        "$type": "string",
+        "$description": "Map pan, zoom and re-layout. Interruptible."
+      },
+      "node": {
+        "$value": "stiffness 380, damping 28, mass 1",
+        "$type": "string",
+        "$description": "A node dropping after a drag."
+      }
+    },
+    "duration": {
+      "slipIn": {
+        "$value": "220ms",
+        "$type": "duration",
+        "$description": "Slip rises 6 px and fades in."
+      },
+      "slipFill": {
+        "$value": "240ms",
+        "$type": "duration",
+        "$description": "The dashed floor outline takes its paper colour when the first word lands."
+      },
+      "reaction": {
+        "$value": "180ms",
+        "$type": "duration"
+      },
+      "tabSwitch": {
+        "$value": "200ms",
+        "$type": "duration",
+        "$description": "Cross-fade between tabs."
+      },
+      "nodeIn": {
+        "$value": "240ms",
+        "$type": "duration",
+        "$description": "A node from a batch scales from 0.94 and fades in."
+      },
+      "nodeStagger": {
+        "$value": "40ms",
+        "$type": "duration",
+        "$description": "Between nodes of one batch, capped at 8 steps."
+      },
+      "edgeDraw": {
+        "$value": "280ms",
+        "$type": "duration",
+        "$description": "An edge draws from parent to child."
+      },
+      "ringFade": {
+        "$value": "600ms",
+        "$type": "duration",
+        "$description": "New ring fading after Mark seen."
+      },
+      "versionScrub": {
+        "$value": "160ms",
+        "$type": "duration",
+        "$description": "Cross-fade between map versions while scrubbing."
+      },
+      "check": {
+        "$value": "200ms",
+        "$type": "duration",
+        "$description": "A to-do box filling and the row dimming."
+      },
+      "rowOut": {
+        "$value": "140ms",
+        "$type": "duration",
+        "$description": "D1: a resolved Needs you row leaving."
+      }
+    }
+  }
+}

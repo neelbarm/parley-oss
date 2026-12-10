@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-runner-run"
+description = "Enables the runner_run command without any pre-configured scope."
+commands.allow = ["runner_run"]
+
+[[permission]]
+identifier = "deny-runner-run"
+description = "Denies the runner_run command without any pre-configured scope."
+commands.deny = ["runner_run"]

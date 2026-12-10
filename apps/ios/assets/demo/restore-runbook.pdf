@@ -1,0 +1,77 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 622 >>
+stream
+BT
+/F2 20 Tf
+56 760 Td
+(Restore runbook) Tj
+/F1 11.5 Tf
+0 -34 Td
+16 TL
+(When the NAS is fine but a file is gone:) Tj T*
+() Tj T*
+(1. Find the snapshot:  restic snapshots --tag nightly) Tj T*
+(2. Mount it read-only:  restic mount /Volumes/restore) Tj T*
+(3. Copy the file back by hand. Never restore over the live folder.) Tj T*
+() Tj T*
+(When the NAS is gone:) Tj T*
+() Tj T*
+(4. Pull the offsite copy to a spare disk.) Tj T*
+(5. Point restic at it and run step 1 again.) Tj T*
+(6. Check three files you know by heart before trusting the rest.) Tj T*
+() Tj T*
+(Time it. The last drill took 41 minutes end to end.) Tj T*
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 251 >>
+stream
+BT
+/F2 20 Tf
+56 760 Td
+(Checks after a restore) Tj
+/F1 11.5 Tf
+0 -34 Td
+16 TL
+(Open the three newest notes and the oldest archive.) Tj T*
+(Compare file counts with the last nightly run.) Tj T*
+(Write the time it took at the top of this page.) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+8 0 obj
+<< /Type /Catalog /Pages 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000827 00000 n 
+0000000963 00000 n 
+0000001265 00000 n 
+0000001401 00000 n 
+0000001464 00000 n 
+trailer
+<< /Size 9 /Root 8 0 R >>
+startxref
+1513
+%%EOF

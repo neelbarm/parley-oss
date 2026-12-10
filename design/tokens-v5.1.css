@@ -1,0 +1,247 @@
+/* Parley design tokens v5.1 "glass": additions and overrides on top of tokens-v4.css and tokens-v5.css.
+   Import v4, then v5, then this file. Generated with design/tokens-v5.1.json by design/directions/v5/src/glass_tokens.py;
+   the two match name for name.
+   Overrides: --color-day-glass-edge, --color-night-glass-regular, --color-day-shadow-glass, --color-night-shadow-glass, --color-day-shadow-sheet, --color-night-shadow-sheet. Everything else is new. */
+
+:root {
+  --color-day-glass-clear: rgba(255, 255, 255, 0.46);
+  --color-day-glass-field: rgba(255, 255, 255, 0.72);
+  --color-day-glass-solid-clear: #F7F9FA;
+  --color-day-glass-solid-field: #FCFDFD;
+  --color-day-glass-sheen: rgba(255, 255, 255, 0.34);
+  --color-day-glass-rim-top: rgba(255, 255, 255, 0.85);
+  --color-day-glass-rim-side: rgba(255, 255, 255, 0.30);
+  --color-day-glass-rim-bottom: rgba(255, 255, 255, 0.55);
+  --color-day-glass-shade: rgba(12, 22, 32, 0.05);
+  --color-day-glass-edge: rgba(12, 22, 32, 0.15);
+  --color-day-glass-lit: rgba(255, 255, 255, 0.66);
+  --color-day-glass-veil: rgba(243, 245, 246, 0.72);
+  --color-day-glass-veil-glass: rgba(243, 245, 246, 0.50);
+  --color-day-glass-depth: rgba(12, 22, 32, 0.09);
+  --color-day-glass-veil-text: rgba(243, 245, 246, 0.86);
+  --color-day-surface-ground-top: #F8FAFB;
+  --color-day-surface-scrim-sheet: rgba(12, 22, 32, 0.24);
+  --color-day-shadow-glass: 0 1px 1.5px -0.5px rgba(12, 22, 32, 0.10), 0 6px 20px -8px rgba(12, 22, 32, 0.20);
+  --color-day-shadow-glass-lift: 0 2px 4px -2px rgba(12, 22, 32, 0.12), 0 18px 44px -14px rgba(12, 22, 32, 0.30);
+  --color-day-shadow-lit: 0 0 0 0.5px rgba(12, 22, 32, 0.08), 0 1px 2px -1px rgba(12, 22, 32, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --color-day-shadow-sheet: 0 0 0 1px rgba(12, 22, 32, 0.055), 0 1px 2px -1px rgba(12, 22, 32, 0.08), 0 8px 22px -12px rgba(12, 22, 32, 0.16);
+  --color-night-glass-clear: rgba(42, 56, 74, 0.46);
+  --color-night-glass-regular: rgba(38, 52, 70, 0.58);
+  --color-night-glass-field: rgba(30, 42, 58, 0.72);
+  --color-night-glass-solid-clear: #1C2836;
+  --color-night-glass-solid-field: #1E2B3A;
+  --color-night-glass-sheen: rgba(255, 255, 255, 0.07);
+  --color-night-glass-rim-top: rgba(255, 255, 255, 0.26);
+  --color-night-glass-rim-side: rgba(255, 255, 255, 0.05);
+  --color-night-glass-rim-bottom: rgba(255, 255, 255, 0.10);
+  --color-night-glass-shade: rgba(0, 0, 0, 0.28);
+  --color-night-glass-lit: rgba(234, 240, 245, 0.10);
+  --color-night-glass-veil: rgba(15, 23, 32, 0.72);
+  --color-night-glass-veil-glass: rgba(15, 23, 32, 0.50);
+  --color-night-glass-depth: rgba(0, 0, 0, 0.30);
+  --color-night-glass-veil-text: rgba(15, 23, 32, 0.86);
+  --color-night-surface-ground-top: #121B26;
+  --color-night-surface-scrim-sheet: rgba(0, 0, 0, 0.46);
+  --color-night-shadow-glass: 0 1px 2px -1px rgba(0, 0, 0, 0.50), 0 8px 24px -8px rgba(0, 0, 0, 0.55);
+  --color-night-shadow-glass-lift: 0 2px 6px -2px rgba(0, 0, 0, 0.55), 0 22px 50px -14px rgba(0, 0, 0, 0.70);
+  --color-night-shadow-lit: 0 0 0 0.5px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --color-night-shadow-sheet: 0 0 0 1px rgba(234, 240, 245, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 28px -16px rgba(0, 0, 0, 0.60);
+  --glass-blur-clear: 16px;
+  --glass-blur-edge: 14px;
+  --glass-brightness-day: 100%;
+  --glass-brightness-night: 72%;
+  --glass-sheen-stop: 46%;
+  --glass-rim: 1px;
+  --glass-scroll-edge-top-iphone: 34px;
+  --glass-scroll-edge-top-mac: 24px;
+  --glass-scroll-edge-bottom-iphone: 112px;
+  --glass-scroll-edge-bottom-mac: 76px;
+  --glass-scroll-edge-bottom-capsule-iphone: 158px;
+  --glass-scroll-edge-bottom-capsule-mac: 118px;
+  --glass-scroll-edge-distance: 24px;
+  --glass-aura-day: 0.14;
+  --glass-aura-night: 0.18;
+  --glass-budget-layers: 8;
+  --glass-budget-wide: 3;
+  --radius-press-menu-row: 17px;
+  --radius-picker-cell: 14px;
+  --radius-lit-sidebar: 8px;
+  --radius-lit-segment: 12px;
+  --radius-sheet-rim-mac: 24px;
+  --radius-thumb-well: 6px;
+  --size-icon-stroke-chrome: 1.5px;
+  --size-icon-stroke-tab: 1.75px;
+  --size-icon-stroke-glyph: 2px;
+  --size-sheet-rim-mac: 6px;
+  --size-sheet-rim-iphone: 8px;
+  --type-tab-label-tracking: 0.012em;
+  --type-section-label-tracking: -0.004em;
+  --type-numerals-prose: lining proportional;
+  --type-numerals-data: lining tabular;
+  --motion-scale-press: 0.97;
+  --motion-scale-press-small: 0.94;
+  --motion-scale-menu-from: 0.96;
+  --motion-duration-glass-in: 180ms;
+  --motion-duration-glass-out: 120ms;
+  --motion-duration-highlight: 120ms;
+  --motion-spring-lens: stiffness 500, damping 40, mass 1;
+  --motion-spring-sheet: stiffness 380, damping 36, mass 1;
+}
+
+:root,
+:root[data-theme="day"] {
+  --color-glass-clear: var(--color-day-glass-clear);
+  --color-glass-depth: var(--color-day-glass-depth);
+  --color-glass-edge: var(--color-day-glass-edge);
+  --color-glass-field: var(--color-day-glass-field);
+  --color-glass-lit: var(--color-day-glass-lit);
+  --color-glass-regular: var(--color-day-glass-regular);
+  --color-glass-rim-bottom: var(--color-day-glass-rim-bottom);
+  --color-glass-rim-side: var(--color-day-glass-rim-side);
+  --color-glass-rim-top: var(--color-day-glass-rim-top);
+  --color-glass-shade: var(--color-day-glass-shade);
+  --color-glass-sheen: var(--color-day-glass-sheen);
+  --color-glass-solid-clear: var(--color-day-glass-solid-clear);
+  --color-glass-solid-field: var(--color-day-glass-solid-field);
+  --color-glass-veil: var(--color-day-glass-veil);
+  --color-glass-veil-glass: var(--color-day-glass-veil-glass);
+  --color-glass-veil-text: var(--color-day-glass-veil-text);
+  --color-shadow-glass: var(--color-day-shadow-glass);
+  --color-shadow-glass-lift: var(--color-day-shadow-glass-lift);
+  --color-shadow-lit: var(--color-day-shadow-lit);
+  --color-shadow-sheet: var(--color-day-shadow-sheet);
+  --color-surface-ground-top: var(--color-day-surface-ground-top);
+  --color-surface-scrim-sheet: var(--color-day-surface-scrim-sheet);
+  --glass-brightness-now: var(--glass-brightness-day);
+  --glass-aura-now: var(--glass-aura-day);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="day"]) {
+    --color-glass-clear: var(--color-night-glass-clear);
+    --color-glass-depth: var(--color-night-glass-depth);
+    --color-glass-edge: var(--color-night-glass-edge);
+    --color-glass-field: var(--color-night-glass-field);
+    --color-glass-lit: var(--color-night-glass-lit);
+    --color-glass-regular: var(--color-night-glass-regular);
+    --color-glass-rim-bottom: var(--color-night-glass-rim-bottom);
+    --color-glass-rim-side: var(--color-night-glass-rim-side);
+    --color-glass-rim-top: var(--color-night-glass-rim-top);
+    --color-glass-shade: var(--color-night-glass-shade);
+    --color-glass-sheen: var(--color-night-glass-sheen);
+    --color-glass-solid-clear: var(--color-night-glass-solid-clear);
+    --color-glass-solid-field: var(--color-night-glass-solid-field);
+    --color-glass-veil: var(--color-night-glass-veil);
+    --color-glass-veil-glass: var(--color-night-glass-veil-glass);
+    --color-glass-veil-text: var(--color-night-glass-veil-text);
+    --color-shadow-glass: var(--color-night-shadow-glass);
+    --color-shadow-glass-lift: var(--color-night-shadow-glass-lift);
+    --color-shadow-lit: var(--color-night-shadow-lit);
+    --color-shadow-sheet: var(--color-night-shadow-sheet);
+    --color-surface-ground-top: var(--color-night-surface-ground-top);
+    --color-surface-scrim-sheet: var(--color-night-surface-scrim-sheet);
+    --glass-brightness-now: var(--glass-brightness-night);
+    --glass-aura-now: var(--glass-aura-night);
+  }
+}
+
+:root[data-theme="night"] {
+  --color-glass-clear: var(--color-night-glass-clear);
+  --color-glass-depth: var(--color-night-glass-depth);
+  --color-glass-edge: var(--color-night-glass-edge);
+  --color-glass-field: var(--color-night-glass-field);
+  --color-glass-lit: var(--color-night-glass-lit);
+  --color-glass-regular: var(--color-night-glass-regular);
+  --color-glass-rim-bottom: var(--color-night-glass-rim-bottom);
+  --color-glass-rim-side: var(--color-night-glass-rim-side);
+  --color-glass-rim-top: var(--color-night-glass-rim-top);
+  --color-glass-shade: var(--color-night-glass-shade);
+  --color-glass-sheen: var(--color-night-glass-sheen);
+  --color-glass-solid-clear: var(--color-night-glass-solid-clear);
+  --color-glass-solid-field: var(--color-night-glass-solid-field);
+  --color-glass-veil: var(--color-night-glass-veil);
+  --color-glass-veil-glass: var(--color-night-glass-veil-glass);
+  --color-glass-veil-text: var(--color-night-glass-veil-text);
+  --color-shadow-glass: var(--color-night-shadow-glass);
+  --color-shadow-glass-lift: var(--color-night-shadow-glass-lift);
+  --color-shadow-lit: var(--color-night-shadow-lit);
+  --color-shadow-sheet: var(--color-night-shadow-sheet);
+  --color-surface-ground-top: var(--color-night-surface-ground-top);
+  --color-surface-scrim-sheet: var(--color-night-surface-scrim-sheet);
+  --glass-brightness-now: var(--glass-brightness-night);
+  --glass-aura-now: var(--glass-aura-night);
+}
+
+/* The composite recipes. A client that cannot use these strings builds the same thing from the parts above. */
+:root {
+  --glass-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness-now));
+  --glass-filter-clear: blur(var(--glass-blur-clear)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness-now));
+  --glass-filter-thick: blur(var(--glass-blur-thick)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness-now));
+  --glass-sheen: linear-gradient(180deg, var(--color-glass-sheen) 0%, transparent var(--glass-sheen-stop));
+  --glass-rim-gradient: linear-gradient(180deg, var(--color-glass-rim-top) 0%, var(--color-glass-rim-side) 50%, var(--color-glass-rim-bottom) 100%);
+  --glass-edges: inset 0 1px 0 var(--color-glass-highlight), inset 0 -1px 0 var(--color-glass-shade), inset 0 -10px 14px -12px var(--color-glass-depth), 0 0 0 0.5px var(--color-glass-edge), var(--color-shadow-glass);
+  --glass-edges-lift: inset 0 1px 0 var(--color-glass-highlight), inset 0 -1px 0 var(--color-glass-shade), inset 0 -10px 14px -12px var(--color-glass-depth), 0 0 0 0.5px var(--color-glass-edge), var(--color-shadow-glass-lift);
+}
+
+/* No backdrop-filter (old WebKit, some embedded views): glass becomes its solid twin and keeps every edge. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --color-glass-clear: var(--color-glass-solid-clear);
+    --color-glass-regular: var(--color-glass-solid);
+    --color-glass-field: var(--color-glass-solid-field);
+    --color-glass-thick: var(--color-glass-solid-thick);
+    --color-glass-window: var(--color-glass-solid);
+    --color-glass-veil: var(--color-surface-ground);
+    --color-glass-veil-text: var(--color-surface-ground);
+    --color-glass-veil-glass: var(--color-surface-ground);
+    --color-glass-sheen: transparent;
+  }
+}
+
+/* Reduce Transparency: v4 already swaps regular, thick and window. v5.1 adds its own materials, the veil and the sheen. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --color-glass-clear: var(--color-glass-solid-clear);
+    --color-glass-field: var(--color-glass-solid-field);
+    --color-glass-veil: var(--color-surface-ground);
+    --color-glass-veil-text: var(--color-surface-ground);
+    --color-glass-veil-glass: var(--color-surface-ground);
+    --color-glass-sheen: transparent;
+    --color-glass-lit: var(--color-surface-sheet);
+    --glass-blur-clear: 0px;
+    --glass-blur-edge: 0px;
+    --glass-aura-now: 0;
+  }
+}
+
+/* Increase Contrast: glass goes solid, the gradient rim becomes one 1 px ink 3 line, the sheen and the aura go. */
+@media (prefers-contrast: more) {
+  :root,
+  :root[data-theme] {
+    --color-glass-clear: var(--color-glass-solid-clear);
+    --color-glass-regular: var(--color-glass-solid);
+    --color-glass-field: var(--color-glass-solid-field);
+    --color-glass-thick: var(--color-glass-solid-thick);
+    --color-glass-veil: var(--color-surface-ground);
+    --color-glass-veil-text: var(--color-surface-ground);
+    --color-glass-veil-glass: var(--color-surface-ground);
+    --color-glass-sheen: transparent;
+    --color-glass-rim-top: var(--color-ink-3);
+    --color-glass-rim-side: var(--color-ink-3);
+    --color-glass-rim-bottom: var(--color-ink-3);
+    --color-glass-edge: var(--color-ink-3);
+    --color-glass-lit: var(--color-surface-sheet);
+    --glass-aura-now: 0;
+  }
+}
+
+/* Reduce Motion: glass arrives as a cut or a short fade; the lens jumps. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-scale-press: 1;
+    --motion-scale-press-small: 1;
+    --motion-scale-menu-from: 1;
+    --motion-duration-glass-in: 120ms;
+    --motion-duration-highlight: 0ms;
+  }
+}

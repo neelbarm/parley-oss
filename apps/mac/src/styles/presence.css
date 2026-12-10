@@ -1,0 +1,146 @@
+/* Ownership: presence on Mac — the read line under your message, the Agents place's People rows, room
+   rules (Guidance, then one 40 px row per agent with its role and reply-mode wells), and the connection doctor sheet. */
+
+/* ---------- Read line (6.1): caption ink 3, right-aligned under your latest message, 6 below, at most 440 wide ---------- */
+.readline-row { margin-top: 6px; position: relative; display: flex; justify-content: flex-end; }
+.row.readline-row { margin-top: 6px; }
+.read-line {
+  margin: 0; max-width: 440px; text-align: right;
+  font-size: 11px; line-height: 14px; font-weight: 400; letter-spacing: 0.05px; color: var(--ink-3);
+  text-wrap: pretty;
+}
+.read-line .read-line-withdraw, .read-line-name {
+  display: inline; padding: 0; margin: 0; border-radius: 4px; background: none; cursor: pointer;
+  font: inherit; font-weight: 600; color: var(--ink-1);
+}
+.read-line-name { font-weight: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--ink-4); text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .read-line-name:hover { color: var(--ink-1); text-decoration-color: var(--ink-1); }
+}
+.read-line-note { position: absolute; right: 0; top: calc(100% + 4px); text-align: left; z-index: var(--z-popover); }
+
+/* ---------- People rows in the Agents place (8.6): dot in its state, name in bodyStrong, the sentence in label ink 2 ---------- */
+.agents-people-panel { margin-top: 0; }
+.prow-open {
+  display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; text-align: left;
+  border-radius: 6px; padding: 0; background: none;
+}
+.prow-open.is-static { cursor: default; }
+.prow-dot { flex: none; width: 7px; display: flex; justify-content: center; }
+.prow-who[data-ink="2"] b { color: var(--ink-2); }
+@media (hover: hover) and (pointer: fine) {
+  button.prow-open:hover .prow-who b { text-decoration: underline; text-decoration-color: var(--ink-4); text-underline-offset: 3px; }
+}
+.prow-why { flex: none; align-self: center; }
+.prow-go { flex: none; align-self: center; color: var(--ink-3); }
+.prow-lg {
+  display: flex; align-items: flex-start; gap: 10px; min-height: 0; padding: 10px 0;
+  box-shadow: 0 1px 0 var(--hair);
+}
+.prow-lg:first-child { box-shadow: 0 1px 0 var(--hair); }
+.prow-lg .prow-open { align-items: flex-start; gap: 10px; }
+.prow-lg .prow-dot { padding-top: 7px; height: 21px; align-items: flex-start; }
+.prow-lg .prow-who b { display: block; font-size: 14px; line-height: 21px; font-weight: 600; letter-spacing: -0.1px; color: var(--ink-1); }
+.prow-lg .prow-who span { display: block; margin-top: 0; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-2); text-wrap: pretty; }
+.prow-lg .prow-more { align-self: center; opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
+.prow-lg:hover .prow-more, .prow-lg:focus-within .prow-more, .prow-lg .prow-more[data-popup-open] { opacity: 1; }
+.prow-lg .prow-act { align-self: center; }
+
+/* ---------- Agents place: the room segment, the embedded Invite list ---------- */
+.rules-seg { display: flex; flex-wrap: wrap; margin: 12px 0 4px -4px; }
+.rules-seg-btn[aria-pressed="true"] { background: var(--s2); box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink-1); }
+.agents-invite-box .mbody { min-height: 340px; }
+.agents-invite-box .mlist, .agents-invite-box .mdetail { background: none; border-radius: 0; }
+.agents-invite-box .mlist { box-shadow: 1px 0 0 var(--hair); }
+
+/* ---------- Room rules (8.6, shot a-sheet): Guidance, then one 40 px row per agent with two wells at the right ---------- */
+.rules { display: flex; flex-direction: column; min-width: 0; }
+.rules-heading { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.15px; color: var(--ink-1); }
+.rules-sub { margin: 2px 0 12px; font-size: 13px; line-height: 19px; color: var(--ink-3); }
+.rules-flab { display: flex; align-items: baseline; gap: 8px; margin: 16px 0 8px; }
+.rules-flab-label { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-2); }
+.rules-flab-fill { flex: 1; }
+.rules-flab-meta { font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rules-flab-list { margin: 20px 0 0; padding-bottom: 6px; box-shadow: 0 1px 0 var(--hair); }
+.rules-guidance, .rules-role { border: 0; appearance: none; -webkit-appearance: none; }
+.rules-guidance {
+  display: block; width: 100%; min-height: 92px; resize: vertical;
+  padding: 10px 12px; border-radius: 10px;
+  background: var(--ground); box-shadow: inset 0 0 0 1px var(--strong);
+  font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-1); text-wrap: pretty;
+  user-select: text; -webkit-user-select: text;
+  transition: box-shadow var(--dur-fast);
+}
+.rules-guidance::placeholder { color: var(--ink-3); }
+.rules-guidance:hover { box-shadow: inset 0 0 0 1px var(--ink-4); }
+.rules-guidance:focus, .rules-guidance:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--ink-2); }
+.rules-guidance:disabled { color: var(--ink-4); box-shadow: inset 0 0 0 1px var(--hair); }
+.rules-fine { margin: 8px 0 0; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+/* Only a failed save takes danger ink (3.2); the offline line stays ink 3. */
+.rules-error { margin: 6px 0 0; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--danger); }
+.rules-offline { margin: 6px 0 0; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+.rules-list { display: flex; flex-direction: column; }
+.rules-row {
+  display: grid; grid-template-columns: 7px minmax(72px, 1fr) minmax(0, 168px) minmax(0, 168px); align-items: center; column-gap: 8px;
+  min-height: 40px; padding: 4px 0; box-shadow: 0 1px 0 var(--hair); position: relative;
+}
+.rules-row .rules-mark { justify-self: center; }
+.rules-name { font-size: 14px; line-height: 21px; font-weight: 600; letter-spacing: -0.1px; color: var(--ink-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-left: 2px; }
+.rules-row.is-host { grid-template-columns: 7px minmax(0, 1fr); box-shadow: none; }
+.rules-host { font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-3); margin-left: 2px; }
+.rules-role, .rules-reply {
+  height: 28px; min-width: 0; border-radius: 8px; padding: 0 10px;
+  background: var(--ground); box-shadow: inset 0 0 0 1px var(--strong);
+  font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-1);
+  transition: box-shadow var(--dur-fast);
+}
+.rules-role { user-select: text; -webkit-user-select: text; text-overflow: ellipsis; }
+.rules-role::placeholder { color: var(--ink-3); }
+.rules-role:hover, .rules-reply:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--ink-4); }
+.rules-role:focus { outline: none; box-shadow: inset 0 0 0 1px var(--ink-2); }
+.rules-reply { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 8px 0 10px; text-align: left; white-space: nowrap; }
+.rules-reply span { overflow: hidden; text-overflow: ellipsis; }
+.rules-reply .icon { color: var(--ink-3); flex: none; }
+.rules-role:disabled, .rules-reply:disabled { color: var(--ink-4); box-shadow: inset 0 0 0 1px var(--hair); }
+.rules-row-error { grid-column: 3 / -1; margin: 0 0 2px; }
+.rules-menu { width: 300px; }
+.rules-menu-item { align-items: flex-start; min-height: 44px; padding: 6px 10px 6px 8px; }
+.rules-menu-tick { width: 14px; height: 19px; display: grid; place-items: center; color: var(--ink-1); flex: none; }
+.rules-menu-text { display: flex; flex-direction: column; min-width: 0; }
+.rules-menu-text b { font-size: 13px; line-height: 19px; font-weight: 500; color: var(--ink-1); }
+.rules-menu-text small { font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+.room-sheet { width: min(560px, calc(100vw - 32px)); }
+.room-sheet .rules { margin-top: 2px; }
+
+/* ---------- The doctor (8.6): a 560 sheet, 24 padding; dot and diagnosis as the title; facts 112 | value; the fix in a code card ---------- */
+.doctor-sheet { width: min(560px, calc(100vw - 32px)); max-height: min(780px, calc(100vh - 48px)); }
+.doctor-panel { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 24px; }
+.doctor-head { display: flex; align-items: center; gap: 10px; }
+.doctor-dot { flex: none; display: grid; place-items: center; width: 10px; }
+.doctor-title { margin: 0; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.3px; color: var(--ink-1); text-wrap: balance; }
+.doctor-reason { margin: 6px 0 0 20px; font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-2); text-wrap: pretty; }
+.doctor-facts { margin: 16px 0 0; box-shadow: 0 -1px 0 var(--hair); }
+.doctor-fact { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 8px 0; box-shadow: 0 1px 0 var(--hair); font-size: 13px; line-height: 19px; }
+.doctor-fact dt { color: var(--ink-3); font-weight: 400; }
+.doctor-fact dd { margin: 0; display: flex; flex-direction: column; font-weight: 500; color: var(--ink-1); font-variant-numeric: tabular-nums; }
+.doctor-fact-note { font-size: 11px; line-height: 14px; font-weight: 400; color: var(--ink-3); margin-top: 1px; }
+.doctor-fix { margin-top: 20px; }
+.doctor-fix-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.doctor-fix-label { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-1); }
+.doctor-fix-meta { font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+.doctor-code { margin-top: 8px; border-radius: 12px; background: var(--ground); box-shadow: var(--elev-card); overflow: hidden; }
+.doctor-code-head {
+  display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 4px 0 12px; box-shadow: 0 1px 0 var(--hair);
+  font-size: 12px; line-height: 16px; font-weight: 500;
+}
+.doctor-code-head > .icon { color: var(--ink-3); }
+.doctor-code-fill { flex: 1; }
+.doctor-line {
+  margin: 0; padding: 10px 12px;
+  font-family: var(--font-mono); font-size: 12px; line-height: 19px; color: var(--v6-color-code-ink);
+  white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; cursor: text;
+}
+.doctor-actions { display: flex; align-items: center; gap: 8px; margin-top: 20px; }
+.doctor-actions-fill { flex: 1; }
+.doctor-done { font-size: 13px; line-height: 18px; }
+.doctor-panel:focus, .doctor-panel:focus-visible { outline: none; }

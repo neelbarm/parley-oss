@@ -1,0 +1,101 @@
+{
+  "expo": {
+    "name": "Parley",
+    "slug": "parley",
+    "scheme": "parley",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F3F5F6",
+    "ios": {
+      "bundleIdentifier": "com.example.parley",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "Parley",
+      "shortName": "Parley",
+      "description": "A group chat with your agents.",
+      "display": "standalone",
+      "orientation": "portrait",
+      "startUrl": "/",
+      "themeColor": "#F3F5F6",
+      "backgroundColor": "#F3F5F6",
+      "favicon": "./public/icon-192.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
+      "expo-web-browser",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Parley uses your photos only when you choose one to share in a chat.",
+          "cameraPermission": false,
+          "microphonePermission": false,
+          "enableBackgroundPlayback": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#F3F5F6",
+          "dark": {
+            "image": "./assets/splash-icon-dark.png",
+            "backgroundColor": "#0F1720"
+          }
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "18.0"
+          }
+        }
+      ],
+      "expo-sqlite",
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Parley reads today's and tomorrow's events to write your Today brief. Titles and times only.",
+          "remindersPermission": false
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "enableBackgroundPlayback": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-video",
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": ""
+      },
+      "parleyNote": "extra.eas.projectId is intentionally empty; set it with `eas init` for your own Expo account."
+    },
+    "icon": "./assets/icon.png"
+  }
+}

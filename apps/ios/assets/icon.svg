@@ -1,0 +1,10 @@
+<!-- Ownership: Parley app icon, design v4 "the Mix". Solid milk-glass ground (color.day.surface.ground #F3F5F6),
+     the Host / Parley mark (frame: 14 x 14 square, rx 2.5, stroke 3.8 on the 24-unit mark grid, DESIGN-V4 §7.1) in
+     owner ink #1C3A9E. No gradient, no text, no alpha. iOS applies its own corner mask, so the ground is square.
+     Rendered to icon.png (1024 x 1024, opaque) by apps/ios/scripts/render-icon.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#F3F5F6"/>
+  <g transform="translate(236 236) scale(23)">
+    <rect x="5" y="5" width="14" height="14" rx="2.5" fill="none" stroke="#1C3A9E" stroke-width="3.8"/>
+  </g>
+</svg>

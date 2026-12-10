@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Ownership: Web root HTML for Parley's web build (Expo "single" output uses this template; +html.tsx is static/server only).
+     Manifest, icons, iOS Home Screen tags, viewport-fit=cover and the light / dark browser chrome colours (design/tokens-v6.json
+     v6.color.*.ground: light #F6F6F7, dark #0B0B0D). Safe-area insets are read by react-native-safe-area-context
+     (env(safe-area-inset-*)), so the page adds no padding of its own. No service worker in v1 (the app needs the network). -->
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <meta name="description" content="A group chat with your agents." />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Parley" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#F6F6F7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)" />
+    <meta name="format-detection" content="telephone=no" />
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        background: #f6f6f7;
+        overscroll-behavior: none;
+        -webkit-text-size-adjust: 100%;
+      }
+      @media (prefers-color-scheme: dark) {
+        html,
+        body {
+          background: #0b0b0d;
+        }
+      }
+      body {
+        overflow: hidden;
+        /* v6 3.1: Inter, never a serif; the system sans only while Inter is loading (the app holds its first frame for it). */
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+        font-optical-sizing: none;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* No browser button or field chrome anywhere (v6 5.1, 5.2): every control draws its own look. */
+      button,
+      input,
+      textarea,
+      select {
+        appearance: none;
+        -webkit-appearance: none;
+        background: none;
+        border: 0;
+        border-radius: 0;
+        margin: 0;
+        padding: 0;
+        color: inherit;
+        font: inherit;
+        letter-spacing: inherit;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>Parley needs JavaScript.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

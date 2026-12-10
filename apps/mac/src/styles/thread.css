@@ -1,0 +1,450 @@
+/* Ownership: the room thread. One 720 px column centred in the main pane. Agents are flat rows
+   (7 px dot, name, time, text on the ground); the owner is the one bubble on the right. Cards (question, approval, artifact) style themselves;
+   this sheet only places them at the text indent. */
+
+/* ---------- Column and list ---------- */
+.thread-wrap {
+  position: relative; flex: 1; min-height: 0; isolation: isolate;
+  user-select: text; -webkit-user-select: text; cursor: auto;
+}
+.thread-scroll { height: 100%; }
+.thread-scroll:focus-visible { outline: 2px solid var(--v6-color-line-focus); outline-offset: -2px; }
+.thread-top-pad { min-height: 12px; display: flex; justify-content: center; }
+.older-loader { padding: 12px 0 0; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ink-3); }
+.thread-bottom-pad { height: 4px; }
+
+/* Every list item is one row of the 720 column (768 with the 24 gutters). Rows sit 20 apart; the lines that belong to the row
+   above (read line, outcome line, a stacked send) sit 6 under it. */
+.row-host { width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin: 0 auto; padding: 20px var(--gutter) 0; }
+.row-host[data-kind="readline"],
+.row-host[data-kind="notice"],
+.row-host[data-tight="true"] { padding-top: 6px; }
+.row-host[data-kind="rollcall"],
+.row-host[data-kind="ping"] { padding-top: 8px; }
+/* Legend List gives each item `contain: paint`; the hovered or focused row lifts it so its hover wash (8 px outside) and its bar
+   (20 px over the top edge) are not clipped, and a row with an open picker or popover lifts it the same way. */
+.thread-content > * > *:hover,
+.thread-content > * > *:focus-within { contain: layout style !important; z-index: 5 !important; }
+/* The screenshot script marks a row hovered (hover cannot be scripted); never in the app itself. */
+html[data-shots] .thread-content > * > *:has([data-demo-hover]) { contain: layout style !important; z-index: 5 !important; }
+.thread-content > * > *.has-overlay { contain: layout style !important; z-index: 6 !important; }
+
+.row { position: relative; }
+[data-thread-group="true"]:focus-visible { outline: 2px solid var(--v6-color-line-focus); outline-offset: 2px; border-radius: 8px; }
+
+/* ---------- An agent's message (6.2) ---------- */
+.row-agent { z-index: 0; }
+.row-agent::before {
+  content: ""; position: absolute; inset: -8px -12px; border-radius: 8px;
+  background: transparent; pointer-events: none; z-index: -1;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.row-agent:hover::before,
+html[data-shots] .row-agent[data-demo-hover]::before { background: var(--hover); } /* data-demo-hover: shots only (hover cannot be scripted) */
+.row-floor::before { display: none; }
+
+.msg-head { display: flex; align-items: center; gap: 8px; height: 18px; margin-bottom: 2px; min-width: 0; }
+.msg-name { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0; color: var(--ink-1); white-space: nowrap; }
+.msg-time, .floor-note { font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.msg-item { position: relative; }
+.msg-block + .msg-block { margin-top: 6px; }
+.msg-text.is-agent {
+  position: relative; margin-left: 15px;
+  font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-body);
+  overflow-wrap: anywhere; text-wrap: pretty;
+}
+.msg-text.is-agent::before {
+  content: ""; position: absolute; inset: -4px -8px; border-radius: 8px; z-index: -1; pointer-events: none;
+  background: transparent; transition: background-color var(--dur-base) var(--ease-out);
+}
+.msg-text.is-agent.is-flash::before { background: var(--selected); }
+.agent-text.plain { margin: 0; white-space: pre-wrap; }
+.msg-text.is-clamped .msg-body { max-height: calc(18 * 21px); overflow: hidden; }
+.show-all { display: block; margin-top: 4px; }
+
+/* Streaming (6.2, 3.8): a 2 x 16 caret in ink 2 after the last word, blinking at 1200 ms; solid under Reduce Motion. */
+.msg-text.is-streaming .md > :last-child::after,
+.msg-text.is-streaming .md > :last-child > :is(p, li, h1, h2, h3, h4):last-child::after {
+  content: ""; display: inline-block; width: 2px; height: 16px; margin-left: 2px; vertical-align: -3px;
+  background: var(--ink-2); border-radius: 1px;
+  animation: caret-blink var(--v6-motion-duration-pulse, 1200ms) steps(1, end) infinite;
+}
+.msg-text.is-streaming .md > :last-child:has(> :is(p, li, h1, h2, h3, h4):last-child)::after { content: none; }
+@keyframes caret-blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+
+/* ---------- The owner's message: the one bubble (6.1) ---------- */
+.row-owner { display: flex; flex-direction: column; align-items: flex-end; }
+.msg-group.is-owner { display: flex; flex-direction: column; align-items: flex-end; width: 100%; }
+.msg-group.is-owner .msg-block { display: flex; flex-direction: column; align-items: flex-end; width: 100%; }
+.msg-item.is-owner { display: flex; flex-direction: column; align-items: flex-end; width: 100%; }
+.msg-wrap.is-owner { position: relative; width: fit-content; max-width: min(520px, 100%); }
+.msg-text.is-owner {
+  background: var(--s2); box-shadow: inset 0 0 0 1px var(--hair);
+  border-radius: 12px 12px 4px 12px; padding: 6px 12px;
+  font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-1);
+  overflow-wrap: anywhere; transition: opacity var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+.msg-text.is-owner .msg-body { white-space: pre-wrap; }
+.msg-text.is-owner.is-flash { background-image: linear-gradient(var(--selected), var(--selected)); }
+.msg-text.is-owner .show-all { margin-left: auto; }
+
+/* Delivery: sending and queued at 0.6; failed at full strength with the line under it. */
+.bubble.is-sending, .bubble.is-queued { opacity: 0.6; }
+.send-state {
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 6px;
+  font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3);
+}
+.send-state-alert { display: inline-flex; align-items: center; gap: 6px; color: var(--danger); }
+.send-state .link-btn { font-size: 11px; line-height: 14px; }
+
+/* ---------- Hover bar (9.5) ---------- */
+.row-actions, .row-actions-slot {
+  position: absolute; top: -20px; right: -4px; z-index: 5;
+}
+.row-actions {
+  display: flex; gap: 2px; padding: 2px; border-radius: 8px;
+  background: var(--overlay); box-shadow: var(--elev-overlay);
+  opacity: 0; pointer-events: none; transform: translateY(2px) scale(0.98); transform-origin: top right;
+  /* Hidden at rest: out of the Tab order and the VoiceOver tree. The keyboard path is the message group, E, R and the menu. */
+  visibility: hidden;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast);
+}
+.msg-item.is-lead .row-actions, .msg-item.is-lead .row-actions-slot { top: -40px; }
+/* The owner's bar sits on the bubble's top-left corner, overlapping only the rounded corner, so it never covers the owner's first words. */
+.msg-wrap.is-owner .row-actions, .msg-wrap.is-owner .row-actions-slot { top: -20px; right: calc(100% - 8px); left: auto; transform-origin: top right; }
+.row-actions-slot.is-card { top: -20px; right: -4px; left: auto; }
+.msg-item:hover .row-actions,
+.msg-item:focus-within .row-actions,
+.row-agent:hover:not(:has(.msg-item:hover)) .msg-item.is-lead .row-actions,
+[data-thread-group="true"]:focus-visible .msg-item.is-lead .row-actions,
+html[data-shots] .row-agent[data-demo-hover] .msg-item.is-lead .row-actions {
+  opacity: 1; pointer-events: auto; transform: none; visibility: visible; transition-delay: 0s;
+}
+.row-action {
+  position: relative; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; color: var(--ink-2);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast), transform var(--dur-fast) var(--ease-out);
+}
+.row-action:hover { background: var(--hover); color: var(--ink-1); }
+.row-action:active { background: var(--pressed); transform: scale(0.94); }
+.row-action:focus-visible { outline: 2px solid var(--v6-color-line-focus); outline-offset: 2px; }
+.row-action[data-tip]:hover::after, .row-action[data-tip]:focus-visible::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  padding: 4px 8px; border-radius: 8px; white-space: nowrap; pointer-events: none;
+  background: var(--overlay); box-shadow: var(--elev-overlay); color: var(--ink-1);
+  font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0;
+}
+
+/* The time on hover: the owner's bubble shows it to the bar's left; a grouped agent message shows it at the bar's left too. */
+.hover-time {
+  position: absolute; top: -12px; z-index: 5; opacity: 0; pointer-events: none;
+  font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.msg-wrap.is-owner .hover-time { right: calc(100% + 86px); } /* to the left of the owner's three-button bar */
+.msg-wrap.is-agent .hover-time { right: 146px; }
+.hover-time::before { content: attr(data-time); }
+.msg-item:hover .hover-time { opacity: 1; }
+
+/* ---------- Mentions, inline code, links (6.4) ---------- */
+.mention-token { font-weight: 600; color: var(--ink-1); }
+.mention-token:hover { text-decoration: underline; text-underline-offset: 3px; }
+.inline-code, .md :not(pre) > code {
+  font-family: var(--font-mono); font-size: 12px; line-height: 19px; font-weight: 500; letter-spacing: 0;
+  background: var(--s2); box-shadow: inset 0 0 0 1px var(--hair); border-radius: 6px; padding: 1px 5px;
+  color: var(--ink-1);
+}
+.msg-text.is-owner .inline-code { background: var(--s3); }
+.md-link {
+  color: var(--ink-1); text-decoration: underline; text-decoration-color: var(--ink-3); text-decoration-thickness: 1px;
+  text-underline-offset: 3px; cursor: pointer;
+}
+.md-link:hover { text-decoration-color: var(--ink-1); }
+.md-img-off { color: var(--ink-3); font-size: 13px; line-height: 19px; }
+
+/* ---------- Markdown prose (Inter body, monochrome code) ---------- */
+.md { min-width: 0; }
+.md > * { margin: 0; }
+.md > * + * { margin-top: 6px; }
+.md p { margin: 0; }
+.md strong, .md b { font-weight: 600; color: var(--ink-1); }
+.md em, .md i { font-style: normal; font-weight: 500; }
+.md ul, .md ol { margin: 0; padding-left: 18px; }
+.md li + li { margin-top: 2px; }
+.md li::marker { color: var(--ink-3); }
+.md h1, .md h2, .md h3, .md h4 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.15px; color: var(--ink-1); }
+.md > :is(h1, h2, h3, h4):not(:first-child) { margin-top: 12px; }
+.md blockquote { margin: 0; padding-left: 10px; box-shadow: inset 2px 0 0 var(--strong); color: var(--ink-2); }
+.md hr { border: 0; height: 1px; background: var(--hair); margin: 12px 0; }
+
+/* A fenced block is the code card's body: surface 1, hairline, radius 12, a 32 px header with the language and Copy. */
+.md [data-streamdown="code-block"] {
+  margin-top: 8px; overflow: hidden;
+  background: var(--s1); box-shadow: var(--elev-card); border-radius: 12px;
+}
+.md [data-streamdown="code-block-header"] {
+  display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 4px 0 12px; box-shadow: 0 1px 0 var(--hair);
+  font-size: 11px; line-height: 14px; color: var(--ink-3);
+}
+.md [data-streamdown="code-block-header"] > span:first-child { font-family: var(--font-mono); font-weight: 500; }
+/* The code card's kind icon (Lucide file-code, 16 px, ink 3), drawn as a mask so it takes the ink token. */
+.md [data-streamdown="code-block-header"]::before {
+  content: ""; flex: none; width: 16px; height: 16px; background: var(--ink-3);
+  -webkit-mask: var(--icon-file-code) center / 16px 16px no-repeat; mask: var(--icon-file-code) center / 16px 16px no-repeat;
+}
+.md {
+  --icon-file-code: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/%3E%3Cpath d='M14 2v5a1 1 0 0 0 1 1h5'/%3E%3Cpath d='M10 12.5 8 15l2 2.5'/%3E%3Cpath d='m14 12.5 2 2.5-2 2.5'/%3E%3C/svg%3E");
+}
+.md [data-streamdown="code-block-actions"] { display: flex; margin-left: auto; }
+.md [data-streamdown="code-block-copy-button"] {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; color: var(--ink-2);
+}
+.md [data-streamdown="code-block-copy-button"]:hover { background: var(--hover); color: var(--ink-1); }
+.md [data-streamdown="code-block-copy-button"] svg { width: 14px; height: 14px; }
+.md [data-streamdown="code-block"] { position: relative; }
+.md [data-streamdown="code-block"] > div:has(> [data-streamdown="code-block-actions"]) { position: absolute; top: 4px; right: 4px; }
+.md [data-streamdown="code-block-body"], .md pre {
+  margin: 0; padding: 0; overflow-x: auto; background: transparent;
+  font-family: var(--font-mono); font-size: 12px; line-height: 19px; letter-spacing: 0; color: var(--v6-color-code-dim);
+}
+.md [data-streamdown="code-block-body"] { padding: 8px 0; max-height: none !important; }
+.md pre code { display: block; font: inherit; background: none; box-shadow: none; padding: 0; color: inherit; counter-reset: line; }
+/* Lines with numbers in a 34 px gutter, ink 3, right-aligned (6.7). */
+.md pre code > span { display: block; padding-right: 12px; white-space: pre; }
+.md pre code > span::before {
+  counter-increment: line; content: counter(line); display: inline-block; width: 34px; padding-right: 12px;
+  text-align: right; color: var(--ink-3); user-select: none; -webkit-user-select: none;
+}
+.md [data-streamdown="code-block"] code span { color: var(--v6-color-code-dim); }
+
+/* Tables (6.7 look): header caption 500 ink 3, cells callout tabular, first column ink 1 500, hairlines between rows. */
+.md [data-streamdown="table-wrapper"] { margin-top: 8px; overflow-x: auto; }
+/* In the thread a code fence or a table is a card at most 560 wide (6.6); in viewers it takes the column. */
+.msg-text .md [data-streamdown="code-block"], .msg-text .md [data-streamdown="table-wrapper"] { max-width: 560px; }
+.md [data-streamdown="table-wrapper"] > div:not(:has(table)) { display: none; }
+.md table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 19px; font-variant-numeric: tabular-nums; }
+.md th, .md td { padding: 6px 12px 6px 0; text-align: left; border-bottom: 1px solid var(--hair); color: var(--ink-body); }
+.md th { font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ink-3); }
+.md td:first-child { color: var(--ink-1); font-weight: 500; }
+.md tr:last-child td { border-bottom: 0; }
+
+/* ---------- Quotes (6.8, web ruling): a 2 px rule in the quoted speaker's colour, ink 2 text, no box ---------- */
+.msg-quote {
+  display: flex; flex-direction: column; gap: 1px; max-width: 100%; margin: 2px 0 6px; padding: 1px 0 1px 10px;
+  text-align: left; box-shadow: inset 2px 0 0 var(--strong); cursor: pointer;
+}
+.msg-quote.is-coloured { box-shadow: inset 2px 0 0 var(--c); }
+.msg-quote-name { font-size: 11px; line-height: 14px; letter-spacing: 0.05px; font-weight: 500; color: var(--ink-3); }
+.msg-quote-line {
+  font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-2);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.msg-quote:hover .msg-quote-line { color: var(--ink-1); }
+.msg-quote:focus-visible { outline: 2px solid var(--v6-color-line-focus); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- Cards hang at the text indent, 8 under the text (6.6) ---------- */
+.card-wrap { position: relative; margin: 8px 0 0 15px; max-width: 560px; }
+.card-wrap.is-wordless { margin-top: 4px; }
+.card-wrap.is-owner { margin-left: 0; width: min(560px, 100%); }
+.card-wrap > .reaction-row { margin-left: 0; }
+
+/* ---------- Reactions (6.14) ---------- */
+.reaction-row { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.reaction-row.is-agent { margin-left: 15px; }
+.reaction-row.is-owner { justify-content: flex-end; }
+.reaction-cap {
+  display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink-2);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.reaction-cap .icon { margin-right: 1px; }
+.reaction-cap.is-mine { background: var(--s2); color: var(--ink-1); }
+.reaction-cap:hover, .reaction-cap.is-open { background-image: linear-gradient(var(--hover), var(--hover)); }
+.reaction-cap:focus-visible { outline: 2px solid var(--v6-color-line-focus); outline-offset: 2px; }
+
+.reaction-pop {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 30;
+  min-width: 200px; max-width: 320px; padding: 12px; border-radius: 12px;
+  background: var(--overlay); box-shadow: var(--elev-overlay); color: var(--ink-1);
+  user-select: text; -webkit-user-select: text;
+}
+.reaction-pop:focus { outline: none; }
+.reaction-pop.is-above { top: auto; bottom: calc(100% + 6px); }
+.reaction-row.is-owner .reaction-pop { left: auto; right: 0; }
+.reaction-pop-row + .reaction-pop-row { margin-top: 10px; }
+.reaction-pop-who { display: flex; align-items: center; gap: 8px; }
+.reaction-pop-name { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-1); }
+.reaction-pop-word { font-size: 11px; line-height: 14px; color: var(--ink-3); }
+.reaction-pop-note { margin: 2px 0 0 15px; font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* The picker: one overlay row of five 52 x 46 cells, icon over its word. */
+.reaction-picker {
+  display: flex; gap: 2px; padding: 4px; border-radius: 12px;
+  background: var(--overlay); box-shadow: var(--elev-overlay);
+}
+.reaction-picker:focus { outline: none; }
+.reaction-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  width: 52px; height: 46px; border-radius: 8px; color: var(--ink-2);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast);
+}
+.reaction-cell-word { font-size: 10px; line-height: 12px; font-weight: 500; letter-spacing: 0.1px; }
+.reaction-cell:hover:not(:disabled) { background: var(--hover); color: var(--ink-1); }
+.reaction-cell.is-on { background: var(--selected); color: var(--ink-1); }
+.reaction-cell:active:not(:disabled) { background: var(--pressed); }
+.reaction-cell:disabled { color: var(--ink-4); }
+.reaction-cell:focus-visible { outline: 2px solid var(--v6-color-line-focus); outline-offset: -2px; }
+
+/* ---------- Day divider, unread line (6.5) ---------- */
+.day-divider { display: flex; justify-content: center; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.05px; color: var(--ink-3); }
+.unread-divider {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.05px; color: var(--ink-2); white-space: nowrap;
+}
+.unread-divider::before, .unread-divider::after { content: ""; flex: 1; height: 1px; background: var(--strong); }
+
+/* ---------- Read line under the owner's latest message (6.1 Read) ----------
+   Scoped under the row host so the older read-line rules still in presence.css (loaded later) do not win. */
+.row-host .row.readline-row { display: flex; flex-direction: column; align-items: flex-end; margin-top: 0; position: relative; }
+.row-host .readline-row .read-line {
+  margin: 0; max-width: 440px; text-align: right; text-wrap: pretty;
+  font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 400; letter-spacing: 0.05px; color: var(--ink-3);
+}
+.row-host .readline-row .read-line-name {
+  display: inline; min-height: 0; padding: 0; margin: 0; border-radius: 2px;
+  font: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--strong); text-underline-offset: 2px;
+}
+.row-host .readline-row .read-line-name:hover { color: var(--ink-1); }
+.row-host .readline-row .read-line-withdraw {
+  display: inline; min-height: 0; padding: 0; margin: 0 0 0 2px;
+  font-size: 11px; line-height: 14px; font-weight: 600; color: var(--ink-1);
+}
+.row-host .readline-row .read-line-note { right: 0; top: calc(100% + 6px); left: auto; text-align: left; }
+
+/* ---------- Outcome lines (6.3): caption ink 3 at the text indent, the actor's dot first ---------- */
+.outcome-line {
+  display: flex; align-items: center; gap: 6px; margin: 0 0 0 15px;
+  font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3);
+}
+.outcome-line .link-btn { font-size: 11px; line-height: 14px; margin-left: 4px; }
+.row-notice.is-error .outcome-line { color: var(--danger); }
+.row-notice.is-error .outcome-line .link-btn { color: var(--ink-1); }
+
+/* ---------- Ping row: the dot and the sentence, the fixed line as a quote, text buttons ---------- */
+.ping-prompt { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-body); }
+.ping-prompt .dot { margin: 0 0.5px; }
+.ping-quote {
+  margin: 6px 0 0 15px; padding: 1px 0 1px 10px; box-shadow: inset 2px 0 0 var(--strong);
+  font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-2);
+}
+.ping-actions { display: flex; align-items: center; gap: 16px; margin: 8px 0 0 15px; }
+
+/* ---------- Roll call: one dot per asked agent, the tally, Compare ---------- */
+.rollcall-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin-left: 15px; }
+.rollcall-seats { display: flex; align-items: center; gap: 12px; }
+.rollcall-seat { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ink-2); }
+.rollcall-seat.is-answered { color: var(--ink-1); }
+.rollcall-seat-btn { border-radius: 4px; }
+.rollcall-seat-btn:hover .rollcall-name { text-decoration: underline; text-underline-offset: 2px; }
+.rollcall-tally, .rollcall-offline { font-size: 11px; line-height: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rollcall-tally .count { margin-right: 4px; }
+
+/* ---------- States: loading, empty, error (6.15, 8.2) ---------- */
+.thread-state { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 20px; }
+.thread-state.is-loading { justify-content: flex-start; padding-top: 32px; }
+.thread-col { width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+.empty-body { display: flex; flex-direction: column; align-items: flex-start; }
+.state-title { margin: 0; font-size: 14px; line-height: 21px; font-weight: 600; letter-spacing: -0.1px; color: var(--ink-1); }
+.state-sub { margin: 4px 0 0; max-width: 400px; font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-3); }
+.empty-body > button { margin-top: 16px; }
+.skeleton-row { display: flex; flex-direction: column; gap: 8px; padding-left: 15px; }
+.skeleton-row + .skeleton-row { margin-top: 28px; }
+.skeleton-row .skeleton-head { width: 120px; margin-left: -15px; }
+.skeleton-row .skeleton:nth-child(3) { width: 100%; }
+.skeleton-row .skeleton:nth-child(4) { width: 92%; }
+.skeleton-row .skeleton:nth-child(5) { width: 60%; }
+
+/* ---------- Scroll to bottom (6.13): a 32 px overlay circle 12 above the composer at the column's right edge ---------- */
+.jump-latest {
+  position: absolute; bottom: 12px; right: max(var(--gutter), calc((100% - var(--measure)) / 2)); z-index: 10;
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--overlay); box-shadow: var(--elev-overlay); color: var(--ink-1);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.jump-latest:hover { background-image: linear-gradient(var(--hover), var(--hover)); }
+.jump-latest:active { transform: scale(0.94); }
+.jump-count { position: absolute; top: -5px; right: -5px; }
+
+/* ---------- Reduce Motion: the caret stays solid, the floor dot does not pulse (base.css), the bar does not move ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .msg-text.is-streaming .md > :last-child::after,
+  .msg-text.is-streaming .md > :last-child > :is(p, li, h1, h2, h3, h4):last-child::after { animation: none; opacity: 1; }
+  .row-actions { transform: none; }
+}
+
+/* ---------- Asides, blind asks, the basis and the verdict ---------- */
+/* An aside is hollow: the ground shows through, a 1 px ink-2 line edge, 6 px corners, a lock and the word. Never a bubble, never a status colour. */
+.aside-note {
+  background: transparent; box-shadow: inset 0 0 0 1px var(--ink-2); border-radius: 6px; padding: 6px 12px 7px; color: var(--ink-1);
+  font-size: 14px; line-height: 21px; letter-spacing: -0.08px; overflow-wrap: anywhere;
+}
+.aside-note .msg-body { white-space: pre-wrap; }
+.aside-note.is-flash { background-image: linear-gradient(var(--selected), var(--selected)); }
+.aside-label { display: flex; align-items: center; gap: 6px; margin: 0 0 2px; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; font-weight: 600; color: var(--ink-2); }
+.aside-label .icon { flex: none; }
+.aside-line { margin: 4px 0 0; text-align: right; font-size: 11px; line-height: 14px; color: var(--ink-3); }
+.aside-note.is-queued, .aside-note.is-sending { opacity: 0.6; }
+.msg-quote.is-aside-quote .msg-quote-name { display: flex; align-items: center; gap: 4px; color: var(--ink-2); }
+.msg-quote.is-aside-quote .msg-quote-name .icon { flex: none; }
+
+/* In an answer's head: "sealed" with a lock, "Answer 1 of 2", "The basis" with a check. Words and a glyph, never a colour alone. */
+.answer-mark, .answer-basis { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; font-weight: 500; color: var(--ink-3); }
+.answer-basis { color: var(--ink-1); font-weight: 600; }
+.answer-actions, .answer-basis-line { display: flex; align-items: center; gap: 12px; margin: 4px 0 0; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.link-btn.quiet { color: var(--ink-2); }
+
+/* "Open to the room since 9:52": a hairline and a caption. */
+.opened-divider { display: flex; align-items: center; gap: 12px; margin: 14px 0 10px 15px; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+.opened-divider::before { content: ""; flex: none; width: 24px; height: 1px; background: var(--strong); }
+.opened-divider::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
+
+/* The blind roll-call and the verdict card: flat on the ground, the ink-2 line. Agent words are never inside a filled card. */
+.blind-card, .verdict-card {
+  display: flex; flex-direction: column; gap: 8px; margin: 8px 0 8px 15px; padding: 10px 12px 12px; max-width: 560px; background: transparent;
+  box-shadow: inset 0 0 0 1px var(--hair); border-radius: 8px; font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-2);
+}
+.blind-head, .verdict-head { display: flex; align-items: center; gap: 8px; color: var(--ink-1); }
+.blind-square { width: 7px; height: 7px; box-shadow: inset 0 0 0 1px var(--ink-2); border-radius: 1px; }
+.blind-title, .verdict-head b { font-weight: 600; }
+.blind-tally, .verdict-by { margin-left: auto; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.blind-seats { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.blind-seat { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 24px; color: var(--ink-2); }
+.blind-seat-name { font-weight: 600; color: var(--ink-1); }
+.blind-seat.is-absent .blind-seat-name, .blind-seat.is-out .blind-seat-name { color: var(--ink-2); }
+.blind-seat-words { font-size: 12px; color: var(--ink-3); }
+.seat-dash { color: var(--ink-3); }
+.blind-seal, .blind-open { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.blind-open { color: var(--ink-2); }
+.blind-close { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.blind-close-note { font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.blind-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.verdict-ask { display: flex; flex-direction: column; gap: 4px; }
+.verdict-wait, .verdict-missing, .verdict-credit, .verdict-absent { margin: 0; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.verdict-refusal { margin: 0; font-size: 12px; line-height: 16px; color: var(--ink-1); }
+.verdict-label { margin: 6px 0 0; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; font-weight: 600; color: var(--ink-2); }
+.verdict-positions { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.verdict-position { display: grid; grid-template-columns: 16px auto 1fr; align-items: baseline; gap: 2px 8px; }
+.verdict-n { color: var(--ink-3); font-size: 12px; }
+.verdict-position .answer-basis { margin-left: 0; }
+.verdict-flat { color: var(--ink-1); font-size: 13px; line-height: 19px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.verdict-position .verdict-flat { grid-column: 2 / -1; }
+.verdict-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.verdict-prose { margin: 0; }
+.verdict-actions { margin-top: 4px; }
+.blind-answer-mark { background: transparent; }
+
+/* QUIET: "Instinct hasn't answered in 18 min." One line in ink 2, no alarm colour, its text buttons after it. */
+.rollcall-quiet { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0 15px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.blind-card .rollcall-quiet { margin: 2px 0 0; }
+.rollcall-quiet-actions { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; }
+.rollcall-closed { font-size: 11px; line-height: 14px; color: var(--ink-3); }
