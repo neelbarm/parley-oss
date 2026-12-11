@@ -24,6 +24,7 @@ import { proposalItems, type ProposalItem } from "../live/words";
 import { clampDiffText, ledgerDateline, ledgerProposalHead, ledgerSwitchLine, waitingWords } from "../suggest/model";
 import { useTheme } from "../theme/ThemeProvider";
 import { hueFor, radius, type } from "../theme/theme";
+import { Avatar } from "../components/ui/Avatar";
 
 const DASH = 1.25;
 const web = Platform.OS === "web" ? ({ outlineStyle: "none" } as object) : {};
@@ -32,7 +33,7 @@ type Proposal = ReturnType<typeof useLiveController>["view"] extends infer V ? (
 function Mark({ who }: { who: ParticipantHandle }) {
   const t = useTheme();
   if (who === "owner") return <View accessibilityLabel="You" style={{ width: 7, height: 7, borderRadius: 4, borderWidth: 1.5, borderColor: t.c.ink2 }} />;
-  return <Dot color={hueFor(t, who)} px={7} />;
+  return <Avatar handle={who} px={18} />;
 }
 
 /** The agent's own words in one op (an add's row, a reword's new text), or null for a move, a removal or a change of details. */

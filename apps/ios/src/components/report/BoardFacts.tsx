@@ -5,10 +5,10 @@ import { TASK_COPY } from "@parley/core";
 import { View } from "react-native";
 import { type ResultSections, nameOf } from "../../room/taskWords";
 import { useTheme } from "../../theme/ThemeProvider";
-import { hueFor } from "../../theme/theme";
 import { Card } from "../ui/Card";
 import { Dot } from "../ui/Dot";
 import { Txt } from "../ui/Txt";
+import { Avatar } from "../ui/Avatar";
 
 export function BoardFacts({ sections, children }: { sections: ResultSections; children?: React.ReactNode }) {
   const t = useTheme();
@@ -33,7 +33,7 @@ export function BoardFacts({ sections, children }: { sections: ResultSections; c
             {d.note ? <Txt variant="caption" tone="ink2">{`${nameOf(d.noteBy)}: ${d.note}`}</Txt> : null}
           </View>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-            {d.owner && d.owner !== "owner" ? <Dot color={hueFor(t, d.owner)} px={7} /> : <Dot color={t.c.ink3} px={7} />}
+            {d.owner && d.owner !== "owner" ? <Avatar handle={d.owner} px={18} /> : <Dot color={t.c.ink3} px={7} />}
             <Txt variant="label" tone="ink2">{d.owner ? nameOf(d.owner) : "Nobody"}</Txt>
           </View>
         </View>

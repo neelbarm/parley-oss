@@ -27,6 +27,7 @@ import { InviteSheet } from "../settings/InviteAgents";
 import { SettingsSheet } from "../settings/Settings";
 import { PasteReplySheet } from "../share/PasteReplySheet";
 import { ShareInSheet } from "../share/ShareInSheet";
+import { StatusBar } from "./StatusBar";
 import { draftFromFile, draftFromUrl } from "../share/fileDraft";
 import { carriesFileOrLink } from "../../platform/dropGuard";
 import { onAttentionChange } from "../../platform/native";
@@ -278,6 +279,7 @@ export function AppShell() {
             </div>
           )}
         </div>
+        <StatusBar />
         {dragOver ? (
           <div className="drop-overlay" aria-hidden="true">
             <span>{COPY.composer.dropHint}</span>

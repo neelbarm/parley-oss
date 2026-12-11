@@ -228,7 +228,7 @@ describe("24: the clock and the clamp cap", () => {
 
   it("a clamped message is capped at 18 lines by layout too (no 19th line)", () => {
     const decls = declsFor(cssRoot("../../styles/thread.css"), ".msg-text.is-clamped .msg-body");
-    expect(decls).toContainEqual(expect.objectContaining({ prop: "max-height", value: "calc(18 * 21px)" }));
+    expect(decls).toContainEqual(expect.objectContaining({ prop: "max-height", value: "calc(18 * 20px)" }));
     expect(decls).toContainEqual(expect.objectContaining({ prop: "overflow", value: "hidden" }));
   });
 });

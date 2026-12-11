@@ -1,6 +1,6 @@
-// Ownership: Composer dock: a field of 44 minimum, radius 12, surface 1, a 1 px `line.strong` edge; a 36 px plus on
-// the left (attach, Make, Mention, Ping, Invite), the text in `body`, Send on the right at 30 px, radius 8 (surface 3 with an ink 4
-// arrow while empty, `primary.fill` once there is text). One strip above the field, 32 px, one thing at a time (reply, a hint,
+// Ownership: Composer dock (v7 Graphite+): one field, radius 16, `bg.2`, a real 1 px `line.2` edge (indigo while
+// focused), in two rows: the text in `body`, then the tool row — the plus (attach, Make, Mention, Ping, Invite), the Aside mode chip
+// (a pill; on, indigo text on an indigo tint), and a round 30 px indigo Send at the right (`bg.3` with an ink 4 arrow while empty). One strip above the field, 32 px, one thing at a time (reply, a hint,
 // the offline sentence, or a file being shared); mention suggestions are an overlay menu above the field. Send: light haptic, press scale.
 import {
   applyMentionCompletion,
@@ -58,6 +58,8 @@ type Props = {
 };
 
 const FIELD_TYPE = type.body;
+/** The composer's second row: plus, the Aside chip and Send. */
+const TOOL_ROW = 40;
 const LINE = 22;
 /** v4 grows the field to five lines (§9.8). */
 export const COMPOSER_LINES = 5;
@@ -355,7 +357,7 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer({ re
   const askNames = !aside && hasEveryoneMention(text) ? askStripNames(state.members) : null;
 
   return (
-    <View style={{ paddingHorizontal: 12, paddingTop: 8 }}>
+    <View style={{ paddingHorizontal: 10, paddingTop: 8 }}>
       {active && candidates.length ? (
         <View style={{ position: "absolute", left: 12, bottom: "100%", marginBottom: 8, width: 280 }}>
           <MentionPicker
@@ -405,12 +407,14 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer({ re
         testID={aside ? "composer-aside" : "composer-box"}
         style={{
           minHeight: 44,
-          borderRadius: radius.card,
+          borderRadius: radius.composer,
           // Armed (14.1): hollow, on the ground, with a 1 px ink 2 edge: three cues at once, so no single missed one can cause a wrong send.
           backgroundColor: aside ? t.c.ground : t.c.s1,
           borderWidth: 1,
-          borderColor: aside ? t.c.ink2 : focused ? t.c.ink2 : t.c.line2,
+          borderColor: aside ? t.c.ink2 : focused ? t.c.accentLine : t.c.line2,
           overflow: "hidden",
+          // Dark web: a soft lift under the dock (decoration; light mode has the border and no shadow, V7 fix 7).
+          ...(Platform.OS === "web" && t.isDark && !aside ? ({ boxShadow: "0 8px 24px rgba(0, 0, 0, 0.25)" } as object) : null),
         }}
       >
         {aside ? (
@@ -453,7 +457,7 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer({ re
                 accessible={false}
                 pointerEvents="none"
                 value={blind}
-                trackColor={{ true: t.c.ink1, false: t.c.s3 }}
+                trackColor={{ true: t.c.primary, false: t.c.s3 }}
                 thumbColor={t.isDark && blind ? t.c.ground : undefined}
                 ios_backgroundColor={t.c.s3}
                 style={{ transform: [{ scale: 0.8 }] }}
@@ -461,20 +465,20 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer({ re
             </Pressable>
           </View>
         ) : null}
-        <View style={{ flexDirection: "row", alignItems: "flex-end", paddingLeft: 3, paddingRight: 6, paddingBottom: 6, gap: 2, minHeight: 44 }}>
+        <View style={{ position: "relative" }}>
+        <View style={{ position: "absolute", left: 6, bottom: 7, height: 30, flexDirection: "row", alignItems: "center", gap: 6, zIndex: 1 }}>
         <View ref={plusRef} collapsable={false}>
           <IconButton
             icon="plus"
             label={aside ? ASIDE_COPY.plusOff : "More: make a document, ask everyone, mention, ping, invite"}
             active={menuOpen}
             disabled={aside}
-            iconSize={22}
-            box={36}
+            iconSize={20}
+            box={32}
             onPress={openPlus}
-            style={{ marginBottom: -1 }}
           />
         </View>
-        {/* The aside toggle (14.1): directly right of plus, at the far end from Send. A lock; on, it sits in a well with a line edge. */}
+        {/* The aside toggle (14.1): directly right of plus, at the far end from Send. A mode chip with the lock; on, indigo on an indigo tint. */}
         <PressableScale
           testID="aside-toggle"
           accessibilityRole="switch"
@@ -483,11 +487,12 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer({ re
           accessibilityState={{ checked: aside }}
           onPress={() => toggleAside(!aside)}
           minHit={44}
-          visualSize={{ width: 36, height: 36 }}
-          style={{ width: 36, height: 36, borderRadius: radius.small, alignItems: "center", justifyContent: "center", marginBottom: -1, backgroundColor: aside ? t.c.s2 : "transparent", borderWidth: aside ? 1 : 0, borderColor: t.c.line2 }}
+          visualSize={{ width: 36, height: 26 }}
+          style={{ width: 36, height: 26, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: aside ? t.c.accentTint : "transparent", borderWidth: 1, borderColor: aside ? t.c.accentLine : t.c.line2 }}
         >
-          <Icon name="lock" size={18} color={aside ? t.c.ink1 : t.c.ink2} />
+          <Icon name="lock" size={14} color={aside ? t.c.accent : t.c.ink3} />
         </PressableScale>
+        </View>
         <TextInput
           ref={input}
           value={text}
@@ -527,14 +532,15 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer({ re
             }
           }}
           style={{
-            flex: 1,
+            alignSelf: "stretch",
             minHeight: 36,
             ...(Platform.OS === "web" ? ({ fieldSizing: "content" } as object) : { height: Math.max(36, height + 14) }),
             maxHeight: maxHeight + 14,
-            paddingTop: 7,
-            paddingBottom: 7,
-            paddingHorizontal: 0,
-            marginBottom: 1,
+            paddingTop: 11,
+            paddingBottom: 3,
+            paddingHorizontal: 14,
+            // The tool row sits under the text (two rows); the plus, the chip and Send keep their order before and after the field.
+            marginBottom: TOOL_ROW,
             fontFamily: FIELD_TYPE.fontFamily,
             fontSize: FIELD_TYPE.fontSize,
             lineHeight: LINE,
@@ -551,7 +557,7 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer({ re
             accessibilityState={{ disabled: !send.canSend }}
             disabled={!send.canSend}
             onPress={doSend}
-            style={{ height: size.send, paddingHorizontal: 12, borderRadius: radius.small, backgroundColor: send.canSend ? t.c.primary : t.c.s3, alignItems: "center", justifyContent: "center", marginLeft: 4 }}
+            style={{ height: size.send, paddingHorizontal: 12, borderRadius: radius.button, backgroundColor: send.canSend ? t.c.primary : t.c.s2, alignItems: "center", justifyContent: "center", position: "absolute", right: 7, bottom: 7 }}
             minHit={44}
             visualSize={{ height: size.send }}
             dimWhenDisabled={false}
@@ -567,12 +573,12 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer({ re
             accessibilityState={{ disabled: !send.canSend }}
             disabled={!send.canSend}
             onPress={doSend}
-            style={{ width: size.send, height: size.send, borderRadius: radius.small, backgroundColor: send.canSend ? t.c.primary : t.c.s3, alignItems: "center", justifyContent: "center", marginLeft: 4 }}
+            style={{ width: size.send, height: size.send, borderRadius: size.send / 2, backgroundColor: send.canSend ? t.c.primary : t.c.s2, alignItems: "center", justifyContent: "center", position: "absolute", right: 7, bottom: 7 }}
             minHit={44}
             visualSize={{ width: size.send, height: size.send }}
             dimWhenDisabled={false}
           >
-            <Icon name="arrow-up" size={18} color={send.canSend ? t.c.onPrimary : t.c.ink4} />
+            <Icon name="arrow-up" size={17} color={send.canSend ? t.c.onPrimary : t.c.ink4} />
           </PressableScale>
         )}
         </View>

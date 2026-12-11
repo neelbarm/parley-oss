@@ -20,6 +20,7 @@ import { PressableScale } from "../ui/PressableScale";
 import { Txt } from "../ui/Txt";
 import { hueFor } from "../../theme/theme";
 import { Mark, NewLine, UndoSentence } from "./LiveParts";
+import { Avatar } from "../ui/Avatar";
 
 // ---------------------------------------------------------------------------------------------- Loose
 
@@ -237,7 +238,7 @@ function ProposalCard({ c, p, ops, items, onDone }: { c: LiveController; p: Live
   return (
     <View testID={`proposal-${p.author}`} style={{ borderWidth: 1, borderStyle: "dashed", borderColor: t.c.ink4, borderRadius: radius.card, padding: 12, gap: 10 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Dot color={hueFor(t, p.author)} px={7} />
+        <Avatar handle={p.author} px={18} />
         <Txt variant="labelStrong">{liveName(p.author)} suggests</Txt>
         <Txt variant="caption" tone="ink3" style={{ marginLeft: "auto" }}>
           {items.length === 1 ? "1 change" : `${items.length} changes`}
@@ -364,8 +365,8 @@ export function ChangesSheet({ c, onClose, onReview }: { c: LiveController; onCl
         ? null
         : open.map((r) => (
             <View key={r.requestId} testID="change-request" style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, paddingVertical: 10, paddingHorizontal: 8 }}>
-              <View style={{ paddingTop: 7, width: 8 }}>
-                <Dot color={hueFor(t, r.target)} px={7} />
+              <View style={{ paddingTop: 2, width: 18 }}>
+                <Avatar handle={r.target} px={18} />
               </View>
               <View style={{ flex: 1 }}>
                 <Txt variant="body" tone="ink2">

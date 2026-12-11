@@ -3,7 +3,6 @@
 import { PARTICIPANT_DEFAULTS } from "@parley/core";
 import { View } from "react-native";
 import { WellAction } from "../src/components/identity/SeatRow";
-import { Dot } from "../src/components/ui/Dot";
 import { Panel, Sheet } from "../src/components/ui/Sheet";
 import { Txt } from "../src/components/ui/Txt";
 import { useUi } from "../src/components/ui/UiProvider";
@@ -11,7 +10,7 @@ import { RequireRoom } from "../src/components/RequireRoom";
 import { useRooms } from "../src/data/RoomsContext";
 import { roomPreview } from "../src/data/rooms";
 import { useTheme } from "../src/theme/ThemeProvider";
-import { hueFor } from "../src/theme/theme";
+import { Avatar } from "../src/components/ui/Avatar";
 export { RouteError as ErrorBoundary } from "../src/components/RoomBoundary";
 
 export default function ArchivedRoute() {
@@ -45,7 +44,7 @@ function Archived() {
                     {r.name}
                   </Txt>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                    {p.author && p.author !== "owner" ? <Dot color={hueFor(t, p.author)} px={6} /> : null}
+                    {p.author && p.author !== "owner" ? <Avatar handle={p.author} px={16} /> : null}
                     <Txt variant="body" tone="ink2" numberOfLines={1} style={{ flex: 1, fontSize: 14, lineHeight: 19 }}>
                       {p.text}
                     </Txt>

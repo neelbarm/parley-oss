@@ -13,6 +13,7 @@ import { hueFor, radius } from "../../theme/theme";
 import { Dot } from "../ui/Dot";
 import { PressableScale } from "../ui/PressableScale";
 import { Txt } from "../ui/Txt";
+import { Avatar } from "../ui/Avatar";
 
 /** The items on the table: changed by someone else since the owner looked, newest first, at most two. Under an agent's filter only that agent's changes count. */
 export function tableItems(items: readonly ShelfItem[], agent: ParticipantHandle | null): ShelfItem[] {
@@ -95,7 +96,7 @@ function Sheet({ item, agent, onOpen }: { item: ShelfItem; agent: ParticipantHan
     >
       {line ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          {by ? <Dot color={hueFor(t, by)} px={7} /> : null}
+          {by ? <Avatar handle={by} px={18} /> : null}
           <Txt testID={`table-${item.key}-line`} variant="label" tone="ink2" style={{ flex: 1 }} numberOfLines={2}>
             {line}
           </Txt>

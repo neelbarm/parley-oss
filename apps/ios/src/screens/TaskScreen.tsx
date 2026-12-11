@@ -50,6 +50,7 @@ import { closeSentence } from "../room/councilWords";
 import { useOwnerActionBusy, useOwnerActionRunner, useTaskActs } from "../room/useTaskActs";
 import { useTheme } from "../theme/ThemeProvider";
 import { hueFor, radius, type } from "../theme/theme";
+import { Avatar } from "../components/ui/Avatar";
 
 type Tab = "board" | "thread" | "log";
 type Overlay = { kind: "ping"; participant: string } | { kind: "hand"; stepId: string | null } | null;
@@ -676,7 +677,7 @@ function ResultSheet({ task, page, open, sendBack, note, onNote, onSendBack, onA
                 </Txt>
                 {page.releaseOnAccept!.map((r) => (
                   <View key={r.artifactId} testID={`release-${r.artifactId}`} accessible accessibilityLabel={`${r.title}, ${r.kind}, by ${nameOf(r.author)}`} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 32 }}>
-                    <Dot color={hueFor(t, r.author)} px={7} />
+                    <Avatar handle={r.author} px={18} />
                     <Txt variant="body" style={{ flex: 1 }} numberOfLines={1}>
                       {r.title}
                     </Txt>
@@ -755,7 +756,7 @@ function Slip({ row, open }: { row: TaskThreadRow; open: (u: string) => void }) 
             <Txt variant="caption" tone="ink2">
               to
             </Txt>
-            <Dot color={hueFor(t, row.to)} px={6} />
+            <Avatar handle={row.to} px={16} />
             <Txt variant="caption" weight={500} tone="ink2">
               {nameOf(row.to)}
             </Txt>
@@ -938,7 +939,7 @@ function HandOverlay({ task, stepId, isPaused, reach, busy, onPick, onClose }: {
               onPress={() => onPick(m.participant)}
               style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 54, borderBottomWidth: i === task.members.length - 1 ? 0 : 1, borderBottomColor: t.c.hairline, opacity: paused ? 0.5 : 1 }}
             >
-              <Dot color={hueFor(t, m.participant)} />
+              <Avatar handle={m.participant} px={18} />
               <View style={{ flex: 1 }}>
                 <Txt variant="bodyStrong">{nameOf(m.participant)}</Txt>
                 <Txt variant="label" weight={400} tone="ink2">

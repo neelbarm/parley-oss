@@ -20,6 +20,7 @@ import { haptics } from "../src/lib/haptics";
 import { HOSTED_WEB } from "../src/lib/webStore";
 import { PARTICIPANT_DEFAULTS } from "@parley/core";
 import { useThemeContext, type AppearancePref } from "../src/theme/ThemeProvider";
+import { radius } from "../src/theme/theme";
 export { RouteError as ErrorBoundary } from "../src/components/RoomBoundary";
 
 /** Stored values stay system / dark / light so saved preferences survive; the words are v4's. */
@@ -170,9 +171,9 @@ function Settings() {
                     haptics.selection();
                     setAppearance(o.id);
                   }}
-                  style={{ flex: 1, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: on ? t.c.ink1 : t.c.s2 }}
+                  style={{ flex: 1, height: 34, borderRadius: radius.button, alignItems: "center", justifyContent: "center", backgroundColor: on ? t.c.accentTint : t.c.s2, borderWidth: 1, borderColor: on ? t.c.accentLine : t.c.line2 }}
                 >
-                  <Txt variant="button" style={{ fontSize: 14, lineHeight: 18 }} color={on ? t.c.ground : t.c.ink1}>
+                  <Txt variant="button" style={{ fontSize: 14, lineHeight: 18 }} color={on ? t.c.accent : t.c.ink1}>
                     {o.label}
                   </Txt>
                 </PressableScale>

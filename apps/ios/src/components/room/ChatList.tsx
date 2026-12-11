@@ -9,8 +9,8 @@ import type { RoomItem } from "../../room/timeline";
 import { space } from "../../theme/theme";
 import { Bar } from "../ui/Bar";
 
-/** Air between the last row and the dock, and between the bar and the first row. */
-export const THREAD_GAP = 12;
+/** Air between the last row and the dock, and between the bar and the first row (v7: 16). */
+export const THREAD_GAP = 16;
 
 export type ChatListProps = {
   items: RoomItem[];

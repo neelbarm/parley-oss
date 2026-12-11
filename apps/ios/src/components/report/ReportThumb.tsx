@@ -6,6 +6,7 @@ import type { Preview } from "@parley/core";
 import { View } from "react-native";
 import { useState } from "react";
 import { useTheme } from "../../theme/ThemeProvider";
+import { radius } from "../../theme/theme";
 import { Hero, type HeroModel } from "./Hero";
 import { Tile } from "./Points";
 import { Txt } from "../ui/Txt";
@@ -32,9 +33,12 @@ export function ReportThumb({ preview, by, meta, fallbackTitle }: { preview: Pre
           <View style={{ paddingHorizontal: 20, paddingTop: 18, paddingBottom: 20 }}>
             <Txt style={[serif(28, 32, -0.4), { color: t.c.ink1 }]}>{preview.first.heading}</Txt>
             <View style={{ marginTop: 14 }}>
-              <Tile label={preview.first.point.label ?? preview.first.heading}>
-                {preview.first.point.text ? <Txt variant="body" tone="body" style={{ marginTop: 4 }}>{capFirst(preview.first.point.text)}</Txt> : null}
-              </Tile>
+              {/* The outline row in its box, as the page draws it (v7: one row is the first and has no top line). */}
+              <View style={{ borderWidth: 1, borderColor: t.c.line2, borderRadius: radius.card, overflow: "hidden", backgroundColor: t.c.s1 }}>
+                <Tile first label={preview.first.point.label ?? preview.first.heading}>
+                  {preview.first.point.text ? <Txt variant="body" tone="body" style={{ marginTop: 4 }}>{capFirst(preview.first.point.text)}</Txt> : null}
+                </Tile>
+              </View>
             </View>
           </View>
         ) : null}

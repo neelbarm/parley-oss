@@ -1,14 +1,14 @@
-// Ownership: The hero: one dark surface in both themes (surface 3 fading to surface 1, top to bottom, a `line.strong`
-// hairline under it; no image, nothing from the network). The byline (the lead's dot and name, then what and where), the title in the
-// serif 40/42, the lede the lead wrote (never one Parley made), the headline figure and the fact chips. The room card draws a miniature
-// of this same component, so a card and the page cannot drift apart.
+// Ownership: The hero (v7 Graphite+): the hero gradient (`#1A1B20` to `#121316` dark, `#F4F5F8` to `#FBFBFC` light),
+// a 1 px line under it; no image, nothing from the network. The byline (the lead's avatar and name, then what and where), the title in the
+// serif 34/36, the lede the lead wrote (never one Parley made), the headline figure in the serif, then the stat
+// grid. The room card draws a miniature of this same component, so a card and the page cannot drift apart.
 import { Platform, View } from "react-native";
-import { ThemeScope, useTheme } from "../../theme/ThemeProvider";
-import { balanceWrap, hueFor } from "../../theme/theme";
-import { Dot } from "../ui/Dot";
+import { useTheme } from "../../theme/ThemeProvider";
+import { balanceWrap } from "../../theme/theme";
 import { Txt } from "../ui/Txt";
 import { FactChips, HeadlineFigure, type BandFigure } from "./FigureBand";
 import { serif } from "./serif";
+import { Avatar } from "../ui/Avatar";
 
 export type HeroModel = {
   /** The lead's handle and shown name. */
@@ -29,17 +29,17 @@ function HeroInner({ hero, children }: { hero: HeroModel; children?: React.React
   const [headline, ...more] = hero.figures ?? [];
   const rest = [...more, ...(hero.chips ?? [])];
   return (
-    <View testID="hero" style={{ paddingTop: 26 + (hero.extraTop ?? 0), paddingHorizontal: 20, paddingBottom: 22, borderBottomWidth: 1, borderBottomColor: t.c.line2, backgroundColor: Platform.OS === "web" ? t.c.s2 : t.c.s2, ...(Platform.OS === "web" ? ({ backgroundImage: `linear-gradient(180deg, ${t.c.s3}, ${t.c.s1})` } as object) : null) }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }} accessibilityLabel={`${hero.by.name}. ${hero.meta}`} accessible>
-        <Dot color={hueFor(t, hero.by.handle)} px={7} />
-        <Txt variant="label" weight={500} tone="ink2">{hero.by.name}</Txt>
-        <Txt variant="label" tone="ink3" numberOfLines={1} style={{ flexShrink: 1 }}>{hero.meta}</Txt>
+    <View testID="hero" style={{ paddingTop: 20 + (hero.extraTop ?? 0), paddingHorizontal: 16, paddingBottom: 20, borderBottomWidth: 1, borderBottomColor: t.c.hairline, backgroundColor: t.c.hero[1], ...(Platform.OS === "web" ? ({ backgroundImage: `linear-gradient(180deg, ${t.c.hero[0]} 0%, ${t.c.hero[1]} 100%)` } as object) : null) }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }} accessibilityLabel={`${hero.by.name}. ${hero.meta}`} accessible>
+        <Avatar handle={hero.by.handle} px={18} />
+        <Txt variant="label" weight={600} tone="ink1">{hero.by.name}</Txt>
+        <Txt variant="label" weight={400} tone="ink3" numberOfLines={1} style={{ flexShrink: 1 }}>{hero.meta}</Txt>
       </View>
-      <Txt accessibilityRole="header" testID="hero-title" style={[serif(40, 42, -0.8), balanceWrap, { color: t.c.ink1, marginTop: 14 }]}>{hero.title}</Txt>
-      {hero.lede ? <Txt variant="lede" tone="body" testID="hero-lede" style={{ marginTop: 12, maxWidth: 620 }}>{hero.lede}</Txt> : null}
+      <Txt accessibilityRole="header" testID="hero-title" style={[serif(34, 37, -0.75), balanceWrap, { color: t.c.ink1, marginTop: 12 }]}>{hero.title}</Txt>
+      {hero.lede ? <Txt variant="body" testID="hero-lede" style={{ marginTop: 10, maxWidth: 620, lineHeight: 23, color: t.c.inkBody }}>{hero.lede}</Txt> : null}
       {headline ? (
-        <View style={{ marginTop: 22 }}>
-          <HeadlineFigure figure={headline} />
+        <View style={{ marginTop: 18 }}>
+          <HeadlineFigure figure={headline} size={40} />
         </View>
       ) : null}
       {rest.length ? (
@@ -52,10 +52,7 @@ function HeroInner({ hero, children }: { hero: HeroModel; children?: React.React
   );
 }
 
+/** v7: the hero follows the app's theme (the light hero is a pale gradient), no longer dark in both. */
 export function Hero({ hero, children }: { hero: HeroModel; children?: React.ReactNode }) {
-  return (
-    <ThemeScope mode="dark">
-      <HeroInner hero={hero}>{children}</HeroInner>
-    </ThemeScope>
-  );
+  return <HeroInner hero={hero}>{children}</HeroInner>;
 }

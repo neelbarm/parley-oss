@@ -23,7 +23,9 @@ export function FinishLine({ doneWhen, checks, byName, collapsible }: { doneWhen
   if (!doneWhen || doneWhen.length === 0) return null;
   const rows = taskFinishRows(doneWhen, checks);
   const any = (checks ?? []).length > 0;
-  const tone = (s: TaskFinishState) => (s === "met" ? t.c.ink1 : s === "unmet" ? t.c.ink2 : t.c.ink3);
+  // v7 status colour carries meaning (A 1): Met green, Not met red, Not checked grey; the word is always there too.
+  const tone = (s: TaskFinishState) => (s === "met" ? t.c.success : s === "unmet" ? t.c.danger : t.c.ink3);
+  const tint = (s: TaskFinishState) => (s === "met" ? t.c.successTint : s === "unmet" ? t.c.dangerTint : t.c.s2);
   const summary = taskFinishSummary(doneWhen.map(plain), checks);
   const head = collapsible ? (
     <PressableScale
@@ -69,20 +71,22 @@ export function FinishLine({ doneWhen, checks, byName, collapsible }: { doneWhen
       {rows.map((r) => {
         const text = plain(r.text);
         return (
-          <View key={r.n} style={{ gap: 1 }}>
-            <View testID={`finish-row-${r.n}`} accessible accessibilityLabel={`${WORD[r.state]}: ${text}`} style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
-              <View testID="finish-icon" style={{ flexDirection: "row", alignItems: "center", gap: 5, width: 108, minHeight: 20 }}>
-                <Icon name={ICON[r.state]} size={14} color={tone(r.state)} />
-                <Txt variant="label" weight={500} color={tone(r.state)}>
+          <View key={r.n} style={{ gap: 2, paddingVertical: 4 }}>
+            <View testID={`finish-row-${r.n}`} accessible accessibilityLabel={`${WORD[r.state]}: ${text}`} style={{ flexDirection: "row", alignItems: "flex-start", gap: 10 }}>
+              <View testID="finish-icon" style={{ paddingTop: 2 }}>
+                <Icon name={ICON[r.state]} size={16} color={tone(r.state)} />
+              </View>
+              <Txt variant="callout" weight={500} {...(collapsible ? {} : { numberOfLines: 2 })} style={{ flex: 1 }}>
+                {text}
+              </Txt>
+              <View style={{ height: 20, paddingHorizontal: 7, borderRadius: 10, justifyContent: "center", backgroundColor: tint(r.state) }}>
+                <Txt variant="micro" color={r.state === "unchecked" ? t.c.ink2 : tone(r.state)} numberOfLines={1}>
                   {WORD[r.state]}
                 </Txt>
               </View>
-              <Txt variant="callout" {...(collapsible ? {} : { numberOfLines: 2 })} style={{ flex: 1 }}>
-                {text}
-              </Txt>
             </View>
             {r.note ? (
-              <Txt testID="finish-note" variant="caption" tone="ink2" numberOfLines={2} style={{ marginLeft: 116 }}>
+              <Txt testID="finish-note" variant="caption" tone="ink3" numberOfLines={2} style={{ marginLeft: 26 }}>
                 <Txt variant="caption" tone="ink3">
                   {taskFill(TASK_COPY.finish.noteBy, { name: byName })}
                 </Txt>

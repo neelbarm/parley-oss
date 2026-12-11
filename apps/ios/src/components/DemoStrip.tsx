@@ -26,13 +26,13 @@ export function DemoStrip({ topInset }: { topInset: number }) {
   return (
     <View
       testID="demo-strip"
-      // The warning hue is a rule and a glyph on an opaque bar, never a fill, and the words are ink 1.
-      style={{ paddingTop: topInset, backgroundColor: t.c.barSolid, borderBottomWidth: 2, borderBottomColor: t.c.warning }}
+      // v7: an amber-tinted strip (the warning hue as a glyph and a 13% ground) over the opaque ground, one real 1 px line below; words in ink 1.
+      style={{ paddingTop: topInset, backgroundColor: t.c.barSolid, borderBottomWidth: 1, borderBottomColor: t.c.hairline }}
     >
-      <View style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, paddingLeft: 16, paddingRight: 8 }}>
+      <View style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, paddingLeft: 16, paddingRight: 8, backgroundColor: t.c.warningTint }}>
         <View accessible accessibilityRole="text" accessibilityLabel={DEMO_STRIP_TEXT} style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 8 }}>
           <Icon name="alert" size={16} color={t.c.warning} />
-          <Txt testID="demo-strip-text" variant="label" weight={600} tone="ink1" style={{ flex: 1 }}>
+          <Txt testID="demo-strip-text" variant="label" tone="ink1" style={{ flex: 1 }}>
             {DEMO_STRIP_TEXT}
           </Txt>
         </View>
@@ -46,7 +46,7 @@ export function DemoStrip({ topInset }: { topInset: number }) {
           pressedStyle={{ opacity: 0.6 }}
           style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 8 }}
         >
-          <Txt variant="labelStrong" tone="ink1" numberOfLines={1}>
+          <Txt variant="labelStrong" color={t.c.warning} numberOfLines={1}>
             Pair this device
           </Txt>
         </PressableScale>

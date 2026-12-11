@@ -59,7 +59,7 @@ export function AgentsScreen() {
           <Txt variant="callout" tone="ink3" style={{ marginBottom: 4 }}>
             Who is in your rooms, and when each one last came by.
           </Txt>
-          <SectionLabel title="People" first />
+          <SectionLabel title="People" />
           <PeoplePanel />
           <Txt variant="caption" tone="ink3" style={{ marginTop: 10 }}>
             {state.hostEnabled ? "A dot shows only what Parley has seen. A dim one is not a broken one." : "Host is off. Another agent makes documents now."}

@@ -19,9 +19,10 @@ import { useTheme } from "../../theme/ThemeProvider";
 import { hueFor, space } from "../../theme/theme";
 import type { LightState } from "../../room/agentStatus";
 import { Dot } from "../ui/Dot";
-import { TextButton } from "../ui/Buttons";
+import { Button, TextButton } from "../ui/Buttons";
 import { Enter } from "../ui/Enter";
 import { Txt } from "../ui/Txt";
+import { Avatar } from "../ui/Avatar";
 
 /** Only an agent that cannot hear the room gets the ping-only ring; a connected agent that has not answered is simply waiting. */
 export function lightFor(cell: AskRollCallCell, mode: ParticipantMode | undefined): LightState {
@@ -55,15 +56,14 @@ function CellSeat({ cell, mode }: { cell: AskRollCallCell; mode: ParticipantMode
 
 /** Ping for one agent that is not in the room (§9.10). */
 export function PingLine({ handle, askId }: { handle: AgentHandle; askId?: string }) {
-  const t = useTheme();
   const [phase, setPhase] = useState<"pending" | "opened" | "done">("pending");
   const name = PARTICIPANT_DEFAULTS[handle].displayName;
   const pasteReply = usePasteReply(handle, askId);
   if (phase === "done") {
     return (
       <Enter kind="fade" style={{ gap: 6 }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <Dot color={hueFor(t, handle)} />
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+          <Avatar handle={handle} />
           <Txt variant="callout" tone="ink2" style={{ flex: 1 }}>{`You pinged ${name}. Paste its reply here when it answers.`}</Txt>
         </View>
         <View style={{ paddingLeft: space.textIndent }}>
@@ -74,8 +74,8 @@ export function PingLine({ handle, askId }: { handle: AgentHandle; askId?: strin
   }
   return (
     <View style={{ gap: 6 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Dot color={hueFor(t, handle)} />
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+        <Avatar handle={handle} />
         <Txt variant="callout" tone="ink2" style={{ flex: 1 }}>
           {phase === "opened" ? "Messages is open. Tap Done once you've sent it." : `${name} isn't in the room. Send it a ping from Messages?`}
         </Txt>
@@ -83,13 +83,13 @@ export function PingLine({ handle, askId }: { handle: AgentHandle; askId?: strin
       <Txt variant="callout" tone="ink1" style={{ paddingLeft: space.textIndent }} accessibilityLabel={`The message: ${COPY.ping.fixedText}`}>
         {COPY.ping.fixedText}
       </Txt>
-      <View style={{ flexDirection: "row", gap: 16, paddingLeft: space.textIndent, marginTop: 2 }}>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 8, rowGap: 16, paddingLeft: space.textIndent, marginTop: 4 }}>
         {phase === "opened" ? (
-          <TextButton label="Done" accessibilityLabel="Done, I sent it" onPress={() => setPhase("done")} />
+          <Button small label="Done" accessibilityLabel="Done, I sent it" onPress={() => setPhase("done")} />
         ) : (
-          <TextButton label="Open Messages" accessibilityLabel={`Ping ${name} via Messages`} onPress={() => void openPing(handle).then((ok) => ok && setPhase("opened"))} />
+          <Button small label="Open Messages" accessibilityLabel={`Ping ${name} via Messages`} onPress={() => void openPing(handle).then((ok) => ok && setPhase("opened"))} />
         )}
-        <TextButton quiet label="Paste a reply" accessibilityLabel={`Paste ${possessive(name)} reply`} onPress={() => void pasteReply()} />
+        <Button small label="Paste a reply" accessibilityLabel={`Paste ${possessive(name)} reply`} onPress={() => void pasteReply()} />
       </View>
     </View>
   );

@@ -1,4 +1,4 @@
-// Ownership: The key cap: 20 px, radius 4, surface 3, `micro`, ink 2. `outline` is the cap beside "Or say it in
+// Ownership: The key cap (v7: 18 px, radius 6, `bg.4`, `micro`, ink 2). `outline` is the cap beside "Or say it in
 // your own words" (a plus, no fill, a strong edge); `primary` is the chosen answer.
 import { View } from "react-native";
 import { useTheme } from "../../theme/ThemeProvider";

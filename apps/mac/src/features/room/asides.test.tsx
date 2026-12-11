@@ -99,7 +99,7 @@ describe("an aside in the thread", () => {
     const body = rule("thread.css", ".aside-note") + rule("thread.css", ".aside-line");
     expect(body).not.toMatch(/--(danger|warning|success)/);
     expect(body).toMatch(/background:\s*transparent|background:\s*none|background:\s*var\(--ground\)/);
-    expect(body).toMatch(/border-radius:\s*6px/);
+    expect(body).toMatch(/border-radius:\s*12px/);
   });
 
   it("is quoted for the owner only, and the inset says so", async () => {

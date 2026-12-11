@@ -13,9 +13,9 @@ import { fontFamily } from "../../theme/fonts";
 import { useTheme } from "../../theme/ThemeProvider";
 import { hueFor, radius } from "../../theme/theme";
 import { formatStamp } from "../../lib/format";
-import { Dot } from "../ui/Dot";
 import { PressableScale } from "../ui/PressableScale";
 import { Txt } from "../ui/Txt";
+import { Avatar } from "../ui/Avatar";
 
 type Render = "doc" | "table" | "code" | "page" | "pdf" | "image" | "video" | "map" | "board" | "audio";
 
@@ -271,7 +271,7 @@ export function ShelfRow({ item, last, onOpen }: { item: ShelfItem; last: boolea
             {kind}
             {newWords(item)}
           </Txt>
-          <Dot color={hueFor(t, item.author)} px={6} />
+          <Avatar handle={item.author} px={16} />
           <Txt variant="label" weight={400} tone="ink3" numberOfLines={1}>
             {item.resultCard ? "Parley" : item.author === "owner" ? "You" : PARTICIPANT_DEFAULTS[item.author].displayName}
           </Txt>

@@ -3,13 +3,13 @@
 import type { MentionCandidate } from "@parley/core";
 import { View } from "react-native";
 import { useTheme } from "../../theme/ThemeProvider";
-import { hueFor, radius } from "../../theme/theme";
+import { radius } from "../../theme/theme";
 import { Icon } from "../icons/Icon";
-import { Dot } from "../ui/Dot";
 import { Enter } from "../ui/Enter";
 import { PressableScale } from "../ui/PressableScale";
 import { Txt } from "../ui/Txt";
 import { elev } from "../ui/UiProvider";
+import { Avatar } from "../ui/Avatar";
 
 const MODE_LABEL = { connected: "connected", ping: "Ping only", paste: "paste" } as const;
 
@@ -27,7 +27,7 @@ export function MentionPicker({ candidates, onPick }: { candidates: MentionCandi
           style={{ flexDirection: "row", alignItems: "center", gap: 10, height: 44, paddingHorizontal: 10, borderRadius: radius.small }}
           pressedStyle={{ backgroundColor: t.c.pressed }}
         >
-          <View style={{ width: 18, alignItems: "center" }}>{c.handle === "everyone" ? <Icon name="at" size={16} color={t.c.ink2} /> : <Dot color={hueFor(t, c.handle)} />}</View>
+          <View style={{ width: 18, alignItems: "center" }}>{c.handle === "everyone" ? <Icon name="at" size={16} color={t.c.ink2} /> : <Avatar handle={c.handle} px={18} />}</View>
           <Txt variant="body">{c.label}</Txt>
           <View style={{ flex: 1 }} />
           <Txt variant="caption" tone="ink3">

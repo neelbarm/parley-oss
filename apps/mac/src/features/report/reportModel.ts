@@ -1,10 +1,9 @@
 // Ownership: the pure side of the result reader — arranges a text with core's `presentReport` (never rewriting it), checks nothing was
-// lost, and gives the dark hero its colours. Lead text is data: nothing here builds markup from it.
+// lost. Lead text is data: nothing here builds markup from it.
 import {
   lettersOf,
   presentReport,
   reportLetters,
-  v6Colors,
   type Amount,
   type Block,
   type Figure,
@@ -12,7 +11,6 @@ import {
   type RBlock,
   type Section,
 } from "@parley/core";
-import type { CSSProperties } from "react";
 
 export type Credited = readonly { handle: string; name: string }[];
 export type Arranged = { report: Report; /** False when the text could not be arranged (plain, or the nothing-lost check failed). */ arranged: boolean };
@@ -97,28 +95,6 @@ export function countWords(section: Section): string | null {
 export function creditName(handle: string, words: string, credited: Credited): string {
   return credited.find((c) => c.handle === handle)?.name ?? words.replace(/^from\s+/i, "");
 }
-
-/** The dark set's colours under the short aliases the reader's CSS reads, so the hero stays dark in the light theme. */
-export function darkHeroVars(): CSSProperties {
-  const c = v6Colors("dark");
-  const agent = c.agent as Record<string, string>;
-  const vars: Record<string, string> = {
-    "--ground": c.ground,
-    "--s1": c.surface["1"],
-    "--s2": c.surface["2"],
-    "--s3": c.surface["3"],
-    "--hair": c.line.hairline,
-    "--strong": c.line.strong,
-    "--ink-1": c.ink["1"],
-    "--ink-body": c.ink.body,
-    "--ink-2": c.ink["2"],
-    "--ink-3": c.ink["3"],
-    "--ink-4": c.ink["4"],
-  };
-  for (const [name, value] of Object.entries(agent)) vars[`--v6-color-agent-${name}`] = value;
-  return vars as CSSProperties;
-}
-
 /** The report blocks of a card joined with a newline, and the credit list Parley stored on the first. */
 export function joinReportBlocks(blocks: readonly Block[]): { text: string; credited: Credited } | null {
   const reports = blocks.filter((b): b is Extract<Block, { type: "report" }> => b.type === "report");

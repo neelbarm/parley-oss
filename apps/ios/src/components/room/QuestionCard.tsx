@@ -16,14 +16,14 @@ import { QUESTION_COPY } from "../../room/questionCopy";
 import { useFlash } from "../../room/threadNav";
 import { fontFamily } from "../../theme/fonts";
 import { useTheme } from "../../theme/ThemeProvider";
-import { balanceWrap, hueFor, radius, size, type } from "../../theme/theme";
+import { balanceWrap, radius, size, type } from "../../theme/theme";
 import { Icon } from "../icons/Icon";
 import { Card } from "../ui/Card";
-import { Dot } from "../ui/Dot";
 import { Enter } from "../ui/Enter";
 import { KeyCap } from "../ui/KeyCap";
 import { PressableScale } from "../ui/PressableScale";
 import { Txt } from "../ui/Txt";
+import { Avatar } from "../ui/Avatar";
 
 const isWeb = typeof document !== "undefined";
 const ROW = 44;
@@ -70,7 +70,7 @@ export function QuestionCard({ messageId, question }: { messageId: string; quest
       {/* Open: the label and the question are one element ("Question from Muse. Which night…? Four options."); the options stay buttons. */}
       <View testID="question-head" accessible={open} accessibilityLabel={open ? label : undefined} style={{ padding: 12, gap: 4 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <Dot color={hueFor(t, question.agent)} px={6} />
+          <Avatar handle={question.agent} px={16} />
           <Txt testID="question-label" variant="caption" tone="ink3">
             {cardLabel(question)}
           </Txt>

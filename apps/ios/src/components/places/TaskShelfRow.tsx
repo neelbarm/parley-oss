@@ -7,10 +7,10 @@ import type { TaskListItem } from "../../data/tasks/types";
 import { formatStamp } from "../../lib/format";
 import { doneCount, nameOf } from "../../room/taskWords";
 import { useTheme } from "../../theme/ThemeProvider";
-import { hueFor, radius } from "../../theme/theme";
-import { Dot } from "../ui/Dot";
+import { radius } from "../../theme/theme";
 import { PressableScale } from "../ui/PressableScale";
 import { Txt } from "../ui/Txt";
+import { Avatar } from "../ui/Avatar";
 
 /** A council has no board: its caps name the round ("Council, round 2 of 3") from `tasks.list`'s `council`, or just "Council" on an older server. */
 function councilCaps(item: Pick<TaskListItem, "status" | "council">): string {
@@ -104,7 +104,7 @@ export function TaskShelfRow({ item, roomName, last, onOpen }: { item: TaskListI
           <Txt variant="label" weight={400} tone="ink3" numberOfLines={1} style={{ flexShrink: 1 }}>
             {caps}
           </Txt>
-          <Dot color={hueFor(t, item.lead)} px={6} />
+          <Avatar handle={item.lead} px={16} />
           <Txt variant="label" weight={400} tone="ink3" numberOfLines={1}>
             {nameOf(item.lead)}
           </Txt>

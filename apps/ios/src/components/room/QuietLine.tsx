@@ -1,13 +1,16 @@
 // Ownership: QUIET on iPhone and web — the one line a roll-call shows when an asked agent has not answered 15 minutes after the ask
 // ("Instinct hasn't answered in 18 min."), with its actions in the same group: Ping where Ping reaches that agent, and the ask's one close
 // ("Close without Instinct"). Every word is core's (`askQuietSentence`, `askQuietCloseLabel`), built from roster names; agent text never
-// reaches it. No alarm colour: ink 2. An ask a week old says no line and offers no Ping; its close stays.
+// reaches it. v7: amber means "waiting on an agent gone quiet" (A status rules), so the line carries an amber clock; the words stay ink 2.
+// An ask a week old says no line and offers no Ping; its close stays.
 import { ASK_QUIET_AFTER_MS, ASK_QUIET_STALE_MS, askQuietCloseLabel, askQuietSentence, PARTICIPANT_DEFAULTS, type AgentHandle, type AskQuietSeat } from "@parley/core";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { haptics } from "../../lib/haptics";
 import { openPing } from "../../lib/ping";
-import { TextButton } from "../ui/Buttons";
+import { useTheme } from "../../theme/ThemeProvider";
+import { Icon } from "../icons/Icon";
+import { Button } from "../ui/Buttons";
 import { Txt } from "../ui/Txt";
 
 /** How often the roll-call re-reads the clock while a seat is quiet. Minutes are all the line shows. */
@@ -61,6 +64,7 @@ export function QuietLine({
   closing?: boolean;
   offline: boolean;
 }) {
+  const t = useTheme();
   const sentence = askQuietSentence(quiet);
   const closeLabel = askQuietCloseLabel(quiet);
   // A week-old ask: no line and no Ping, but the close stays (it still names who will be absent).
@@ -68,17 +72,23 @@ export function QuietLine({
   const close = onClose && closeLabel ? onClose : null;
   if (!sentence && !close) return null;
   return (
-    <View testID="quiet-line" style={{ gap: 6 }}>
+    <View testID="quiet-line" style={{ gap: 10, marginHorizontal: -12, marginVertical: -2, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: t.c.warningTint }}>
       {sentence ? (
-        <Txt variant="callout" tone="ink2">
-          {sentence}
-        </Txt>
+        <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
+          <View style={{ paddingTop: 3 }}>
+            <Icon name="clock" size={14} color={t.c.warning} />
+          </View>
+          <Txt variant="callout" tone="ink2" style={{ flex: 1 }}>
+            {sentence}
+          </Txt>
+        </View>
       ) : null}
       {shownPings.length > 0 || close ? (
-        // Row gap 16: two wrapped 20 pt rows keep most of each 44 pt hit area to themselves.
-        <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 24, rowGap: 16 }}>
+        // One button style per row (V7 fix 6): small secondaries, 8 apart, wrapping with room for each 44 pt hit area.
+        <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 8, rowGap: 16, paddingLeft: 22 }}>
           {shownPings.map((h) => (
-            <TextButton
+            <Button
+              small
               key={h}
               label={`Ping ${PARTICIPANT_DEFAULTS[h].displayName}`}
               disabled={offline}
@@ -90,7 +100,7 @@ export function QuietLine({
             />
           ))}
           {close && closeLabel ? (
-            <TextButton {...(closeTestID ? { testID: closeTestID } : {})} quiet label={closeLabel} disabled={offline || closing} onPress={close} />
+            <Button small {...(closeTestID ? { testID: closeTestID } : {})} label={closeLabel} disabled={offline || closing} onPress={close} />
           ) : null}
         </View>
       ) : null}

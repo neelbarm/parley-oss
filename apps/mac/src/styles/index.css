@@ -1,7 +1,8 @@
-/* Ownership: stylesheet entry — local fonts, design tokens v6 only, base, shell, thread, composer, artifacts, sheets, places, presence, hit areas. */
+/* Ownership: stylesheet entry — local fonts, design tokens v6 re-pointed by the v7 "Graphite+" colours, base, shell, thread, composer, artifacts, sheets, places, presence, hit areas. */
 @import "./fonts.css";
 @import "streamdown/styles.css";
 @import "../../../../design/tokens-v6.css";
+@import "./tokens-v7.css";
 @import "./base.css";
 @import "./shell.css";
 @import "./thread.css";

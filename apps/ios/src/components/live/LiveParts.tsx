@@ -15,6 +15,7 @@ import { useTheme } from "../../theme/ThemeProvider";
 import { hueFor, radius } from "../../theme/theme";
 import type { LiveRequestRow } from "../../data/live/types";
 import { waitingSentence } from "../../live/words";
+import { Avatar } from "../ui/Avatar";
 
 /** The author's bare dot; yours is no dot at all, but the slot is kept so rows line up. */
 export function Mark({ author, px = 7 }: { author: ParticipantHandle; px?: number }) {
@@ -109,7 +110,7 @@ export function ProposalInline({ proposer, line, note, hisWords, onAccept, onRej
   return (
     <View testID="proposal-inline" accessible accessibilityLabel={`${liveName(proposer)} suggests: ${line}`} accessibilityActions={[{ name: "accept", label: "Accept" }, { name: "reject", label: hisWords ? "Keep mine" : "Reject" }]} onAccessibilityAction={(e) => (e.nativeEvent.actionName === "accept" ? onAccept() : onReject())} style={{ marginLeft: indent, marginRight: 16, marginTop: 4, marginBottom: 6, padding: 12, gap: 6, borderWidth: 1, borderStyle: "dashed", borderColor: t.c.ink4, borderRadius: radius.card }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Dot color={hueFor(t, proposer)} px={7} />
+        <Avatar handle={proposer} px={18} />
         <Txt variant="label" tone="ink2">
           {liveName(proposer)} suggests
         </Txt>
@@ -138,7 +139,7 @@ export function WaitingLine({ req, nodeText, onCancel, busy, indent = 16 }: { re
     <View testID="waiting-line" style={{ marginLeft: indent, marginRight: 16, marginTop: 4, marginBottom: 8, gap: 8 }}>
       <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
         <View style={{ paddingTop: 6 }}>
-          <Dot color={hueFor(t, req.target)} px={7} />
+          <Avatar handle={req.target} px={18} />
         </View>
         <Txt variant="callout" tone="ink2" style={{ flex: 1 }}>
           {waitingSentence(req, nodeText)}

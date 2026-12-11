@@ -31,6 +31,10 @@ export function Sidebar() {
   // The agents' dots across rooms: facts plus the shared clock, re-rendered only when a seat changes (a streamed token changes none).
   const allSeats = useSeats("agent");
   const seats = useMemo(() => new Map(allSeats.map((s) => [s.handle, s])), [allSeats]);
+  // Every avatar stack runs in the same order: the participants' own (the top bar and the Agents row use it as is).
+  const seatRank = useMemo(() => new Map(allSeats.map((s, i) => [s.handle as string, i])), [allSeats]);
+  const inSeatOrder = <H extends string>(members: readonly H[]): H[] =>
+    [...members].sort((a, b) => (seatRank.get(a) ?? Number.MAX_SAFE_INTEGER) - (seatRank.get(b) ?? Number.MAX_SAFE_INTEGER));
   const footerSeats = allSeats.filter((s) => s.handle !== "host").slice(0, 4);
   const activePlace = useUi((u) => u.activePlace);
   const todayDesk = useUi((u) => u.todayDesk);
@@ -220,7 +224,7 @@ export function Sidebar() {
                   >
                     <span className="room-row-name">{r.name}</span>
                     <span className="room-dots" aria-hidden="true">
-                      {r.members.map((h) => (
+                      {inSeatOrder(r.members).map((h) => (
                         <Dot key={h} handle={h} small shape={memberShape(h, seats.get(h))} />
                       ))}
                     </span>

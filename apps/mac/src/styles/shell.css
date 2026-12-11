@@ -1,5 +1,6 @@
-/* Ownership: the Mac window — three panes (240 sidebar over native vibrancy, main on the ground, optional 380 side
-   pane), the sidebar's rows, the 52 px room header with its presence row, the People popover (9.1), the command palette, pairing. */
+/* Ownership: the Mac window (v7 "Graphite+") — the 236 sidebar on the window ground (bg.0, native vibrancy in the
+   app), the content panel inset 8 px with radius 10 (bg.1), the optional side pane inside it, the 28 px status bar across the
+   bottom, the sidebar's rows, the 44 px room header with its avatar stack, the People popover (9.1), the command palette, pairing. */
 
 html[data-native="true"] body { background: transparent; }
 
@@ -8,12 +9,13 @@ html[data-native="true"] body { background: transparent; }
   height: 100%;
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 28px;
   overflow: hidden;
-  background: var(--ground);
-  transition: grid-template-columns var(--v6-motion-duration-slow) var(--v6-motion-easing-out);
+  background: var(--bg0);
+  transition: grid-template-columns var(--dur-panel) var(--ease-panel);
 }
-/* In the app the window is transparent: the sidebar region shows the native sidebar material; every other pane paints the ground. */
+
+/* In the app the window is transparent: the sidebar region shows the native sidebar material; the panel paints bg.1. */
 html[data-native="true"] .app { background: transparent; }
 .app[data-rail="collapsed"] { grid-template-columns: 0px minmax(0, 1fr); }
 @media (max-width: 600px) {
@@ -24,16 +26,15 @@ html[data-native="true"] .app { background: transparent; }
 .app { --lights-inset: 0px; }
 html[data-native="true"] .app[data-rail="collapsed"] { --lights-inset: 72px; }
 
-/* ---------- Sidebar (7.2): 240 wide, `chrome.sidebar` over the native material, a hairline on its right edge ---------- */
+/* ---------- Sidebar (v7): 236 wide on bg.0, no edge of its own (the panel's edge divides them) ---------- */
 .sidebar-slot { min-width: 0; overflow: hidden; }
 .sidebar {
   width: var(--sidebar-w);
   height: 100%;
   display: flex; flex-direction: column;
-  padding: 0 8px 8px;
+  padding: 0 10px 6px;
   overflow: hidden;
   background: var(--v6-color-chrome-sidebar);
-  box-shadow: inset -1px 0 0 var(--hair);
   transition: opacity var(--dur-fast) var(--ease-out);
 }
 /* Window inactive, or Reduce Transparency: the solid sidebar colour. */
@@ -41,55 +42,57 @@ html[data-window="inactive"] .sidebar { background: var(--v6-color-chrome-sideba
 @media (prefers-reduced-transparency: reduce) {
   .sidebar { background: var(--v6-color-chrome-sidebar-solid); }
 }
-/* The browser preview has no vibrancy behind the sidebar: the tint sits on the ground, a step lighter than the main pane. */
-html:not([data-native="true"]) .sidebar { background: var(--v6-color-chrome-sidebar-solid); }
+/* The browser preview has no vibrancy behind the sidebar: it sits straight on the window ground. */
+html:not([data-native="true"]) .sidebar { background: transparent; }
 .app[data-rail="collapsed"] .sidebar { opacity: 0; }
 
-/* The lights row: 52 high, the traffic lights at x 20 (native), Hide sidebar at its right end. The row drags the window. */
+/* The lights row: 48 high, the traffic lights at x 20 (native), Hide sidebar at its right end. The row drags the window. */
 .sidebar-lights {
-  height: 52px; flex: none;
+  height: 48px; flex: none;
   display: flex; align-items: center; justify-content: flex-end;
-  padding: 0 4px 0 12px;
+  padding: 0 0 0 12px;
 }
 
-/* Search (5.2 at 28): opens the palette. */
+/* Search: 30 high, bg.2 with a line.2 edge, ⌘K in a key cap. Opens the palette. */
 .sidebar-search {
   flex: none;
   display: flex; align-items: center; gap: 8px;
-  width: 100%; height: 28px; padding: 0 6px 0 8px; margin-bottom: 8px;
-  border-radius: 8px;
-  background: var(--hover);
-  box-shadow: inset 0 0 0 1px var(--hair);
-  font-size: 13px; line-height: 19px; font-weight: 400; letter-spacing: -0.05px;
-  color: var(--ink-2); text-align: left;
+  width: 100%; height: 30px; padding: 0 6px 0 9px; margin-bottom: 14px;
+  border-radius: var(--r-btn);
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--strong);
+  font-size: 13px; line-height: 19px; font-weight: 400; letter-spacing: -0.006em;
+  color: var(--ink-3); text-align: left;
   transition: background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
-.sidebar-search > .icon { color: var(--ink-2); }
-.sidebar-search:hover { background: var(--selected); box-shadow: inset 0 0 0 1px var(--strong); }
+.sidebar-search > .icon { color: var(--ink-3); }
+.sidebar-search:hover { background-color: color-mix(in srgb, var(--ink-1) 4%, var(--s1)); }
 .sidebar-search-label { flex: 1; min-width: 0; }
 .sidebar-kbd {
-  margin-left: auto; padding: 0 4px; flex: none;
-  font-family: inherit; font-size: 10px; line-height: 12px; font-weight: 500; letter-spacing: 0.1px;
-  color: var(--ink-2);
+  margin-left: auto; flex: none;
+  display: inline-grid; place-items: center; min-width: 20px; height: 18px; padding: 0 5px; border-radius: var(--r-chip);
+  background: var(--s1); box-shadow: inset 0 0 0 1px var(--hair);
+  font-family: var(--font-sans); font-size: 11px; line-height: 12px; font-weight: 500; letter-spacing: 0.02em;
+  color: var(--ink-3);
 }
 
 .sidebar-scroll {
   flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
   display: flex; flex-direction: column;
-  margin: 0 -8px; padding: 0 8px;
+  margin: 0 -10px; padding: 0 10px;
 }
-.side-top-nav, .side-section { display: flex; flex-direction: column; }
+.side-top-nav, .side-section { display: flex; flex-direction: column; gap: 1px; }
 
-/* Rows (7.2): 32 high, radius 8, 8 px padding, a 16 px icon in ink 2, callout 500 in ink 2. Selected: state.selected and ink 1. */
+/* Rows (v7): 28 high, radius 7, a 16 px icon in ink 3, 13/500. Selected: the selected fill, ink 1. */
 .srow, .room-row {
   flex: none;
-  display: flex; align-items: center; gap: 8px;
-  width: 100%; height: 32px; padding: 0 8px;
-  border-radius: 8px;
-  font-size: 13px; line-height: 19px; font-weight: 500; letter-spacing: -0.05px;
-  color: var(--ink-2); text-align: left;
+  display: flex; align-items: center; gap: 9px;
+  width: 100%; height: 28px; padding: 0 8px;
+  border-radius: 7px;
+  font-size: 13px; line-height: 19px; font-weight: 500; letter-spacing: -0.006em;
+  color: var(--ink-body); text-align: left;
 }
-.srow > .icon { color: var(--ink-2); flex: none; }
+.srow > .icon { color: var(--ink-3); flex: none; }
 .srow-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .srow[aria-current], .room-row[aria-current="true"] { background: var(--selected); color: var(--ink-1); }
 .srow[aria-current] > .icon { color: var(--ink-1); }
@@ -98,41 +101,74 @@ html:not([data-native="true"]) .sidebar { background: var(--v6-color-chrome-side
 }
 .srow:active:not([aria-current]), .room-row:active:not([aria-current="true"]) { background: var(--pressed); }
 .srow:focus-visible, .room-row:focus-visible, .sidebar-search:focus-visible { outline-offset: -2px; }
-/* Today's count: caption, ink 2, tabular. */
-.srow-n { margin-left: auto; flex: none; font-size: 11px; line-height: 14px; font-weight: 400; letter-spacing: 0.05px; color: var(--ink-2); }
+/* Today's count: meta, ink 3, tabular. */
+.srow-n { margin-left: auto; flex: none; font-size: 11.5px; line-height: 14px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 /* Today's desks: indented under the icon, 28 high. */
-.srow.srow-sub { height: 28px; padding-left: 32px; }
+.srow.srow-sub { height: 28px; padding-left: 33px; color: var(--ink-3); }
+.srow.srow-sub[aria-current] { color: var(--ink-1); }
 
-/* "Rooms" (caption 500, ink 2) with a 24 px plus at its right. */
+/* "Rooms": 12/600 in ink 3 with a 24 px plus at its right. */
 .side-lab {
   flex: none;
   display: flex; align-items: center;
-  height: 28px; margin-top: 12px; padding: 0 2px 0 8px;
-  font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.05px;
-  color: var(--ink-2);
+  height: 28px; margin-top: 18px; padding: 0 0 0 8px;
+  font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0;
+  color: var(--ink-3);
 }
-.side-lab-add { margin-left: auto; }
+.side-lab-add { margin-left: auto; color: var(--ink-3); }
 
-.room-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.room-list li.is-drop-target { box-shadow: inset 0 2px 0 var(--ink-2); border-radius: 8px; }
-/* A room: its name, then its members as 6 px dots; unread is ink 1 with a count badge at the right. */
+.room-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.room-list li.is-drop-target { box-shadow: inset 0 2px 0 var(--accent); border-radius: 7px; }
+/* A room (v7, a "#"): the glyph in the icon column, its name, the member stack on the open room only, unread as an indigo badge. */
+.room-row::before {
+  content: "#";
+  content: "#" / ""; flex: none; width: 16px; text-align: center;
+  font-size: 15px; line-height: 19px; font-weight: 500; color: var(--ink-3);
+}
+.room-row[aria-current="true"]::before { color: var(--ink-1); }
 .room-row[data-unread] { color: var(--ink-1); }
-.room-row-name { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.room-dots { display: inline-flex; align-items: center; gap: 3px; flex: none; margin-left: 2px; }
+.room-row-name { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The member stack: 18 px tiles side by side with a 3 px gap (no overlap), at most three, then "+n" in ink 3. Every member's tile stays in the DOM; the rest are hidden. */
+.room-dots {
+  display: none; align-items: center; gap: 3px; flex: none; margin-left: auto;
+  counter-reset: more; position: relative;
+}
+.room-row[aria-current="true"] .room-dots { display: inline-flex; }
+.room-row[aria-current="true"]:has(.room-unread) .room-dots { margin-left: 4px; }
+.room-dots > .dot { --tile: 18px; --tile-font: 9.5px; border-radius: 5px; }
+.room-dots > .dot:nth-child(n + 4) { position: absolute; visibility: hidden; counter-increment: more; }
+.room-dots:has(> .dot:nth-child(4))::after {
+  content: "+" counter(more);
+  content: "+" counter(more) / ""; margin-left: 2px;
+  font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums;
+}
 .room-unread { margin-left: auto; }
+.room-dots + .room-unread { margin-left: 6px; }
 
-/* Pinned to the bottom: Agents (with its dot stack) and Settings (⌘,). */
-.sidebar-footer { flex: none; display: flex; flex-direction: column; padding-top: 8px; }
-.sidebar-agents-keys { margin-left: auto; }
+/* Pinned to the bottom: Agents (with its avatar stack) and Settings (⌘,). */
+.sidebar-footer { flex: none; display: flex; flex-direction: column; gap: 1px; padding-top: 8px; }
+.sidebar-agents-keys { margin-left: auto; display: inline-flex; align-items: center; gap: 3px; counter-reset: more; position: relative; }
+.sidebar-agents-keys > .dot:nth-child(n + 4) { position: absolute; visibility: hidden; counter-increment: more; }
+.sidebar-agents-keys:has(> .dot:nth-child(4))::after {
+  content: "+" counter(more);
+  content: "+" counter(more) / ""; margin-left: 2px;
+  font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums;
+}
+.sidebar-agents-keys > .dot { --tile: 18px; --tile-font: 9.5px; border-radius: 5px; }
 
-/* ---------- Main and side pane: solid ground ---------- */
+/* ---------- Main and side pane: the content panel (v7), inset 8 px from the window edge, radius 10, bg.1, a 1 px edge ---------- */
 .main {
   position: relative;
-  min-width: 0; min-height: 0; height: 100%;
+  min-width: 0; min-height: 0; height: calc(100% - 8px);
+  margin: 8px 8px 0 0;
   overflow: hidden;
   display: flex; flex-direction: column;
+  border-radius: 10px;
   background: var(--ground);
+  box-shadow: var(--v7-panel-edge);
 }
+.app[data-rail="collapsed"] .main { margin-left: 8px; }
+@media (max-width: 600px) { .app[data-rail="open"] .main { margin-left: 8px; } }
 .workspace { flex: 1; min-height: 0; height: 100%; position: relative; display: flex; }
 .workspace > [data-panel], .workspace > section { min-width: 0; }
 .room-column { position: relative; height: 100%; width: 100%; display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--ground); }
@@ -141,38 +177,52 @@ html:not([data-native="true"]) .sidebar { background: var(--v6-color-chrome-side
 .pane-splitter { width: 1px; flex: none; position: relative; outline: none; background: var(--hair); transition: background-color var(--dur-fast) var(--ease-out); }
 .pane-splitter::after { content: ""; position: absolute; inset: 0 -4px; }
 .pane-splitter[data-separator="hover"], .pane-splitter[data-separator="active"] { background: var(--strong); }
-.pane-splitter:focus-visible { background: var(--ink-2); }
+.pane-splitter:focus-visible { background: var(--accent); }
 .pane-motion { height: 100%; background: var(--ground); }
 .pane-overlay { position: absolute; inset: 0 0 0 auto; width: min(380px, 100%); z-index: var(--z-drawer); background: var(--ground); box-shadow: -1px 0 0 var(--hair); }
 
 .drop-overlay {
   position: absolute; inset: 12px; z-index: var(--z-modal);
   display: grid; place-items: center;
-  border-radius: 12px;
+  border-radius: var(--r-card);
   background: var(--scrim);
-  outline: 1px dashed var(--ink-3); outline-offset: -6px;
+  outline: 1px dashed var(--accent); outline-offset: -6px;
   font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink-1);
   pointer-events: none;
 }
 
-.boot { height: 100%; background: var(--ground); }
+.boot { height: 100%; background: var(--bg0); }
 
-/* ---------- Room header (6.15 Mac): solid 52, the name at the 24 gutter, presence inline, Search / side pane / More ---------- */
+/* ---------- Status bar (v7): 28 px across the bottom on the window ground, meta type, a green light when connected ---------- */
+.status-bar {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+  height: 28px; padding: 0 16px;
+  font-size: 11.5px; line-height: 14px; font-weight: 500; letter-spacing: 0;
+  color: var(--ink-3); white-space: nowrap; overflow: hidden;
+}
+.status-item { display: inline-flex; align-items: center; gap: 6px; }
+.status-sep { color: var(--ink-4); }
+.status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+.status-bar[data-conn="reconnecting"] .status-dot { background: var(--warn); }
+.status-bar[data-conn="offline"] .status-dot { background: var(--ink-4); }
+
+/* ---------- Room header (v7): 44 high, the name, the avatar stack, icon buttons at the right ---------- */
 .topbar {
   position: relative; z-index: var(--z-sticky);
   flex: none;
   display: flex; align-items: center; gap: 4px;
-  height: var(--topbar-h);
-  padding: 0 12px 0 calc(24px + var(--lights-inset));
+  height: 44px;
+  padding: 0 10px 0 calc(16px + var(--lights-inset));
   background: var(--ground);
   box-shadow: inset 0 -1px 0 var(--hair);
 }
-.app[data-rail="collapsed"] .topbar { padding-left: calc(12px + var(--lights-inset)); }
-.topbar-show-sidebar { margin-right: 8px; }
-.room-name { margin: 0 12px 0 0; min-width: 0; flex: 0 0 auto; max-width: 40%; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.15px; color: var(--ink-1); }
+.app[data-rail="collapsed"] .topbar { padding-left: calc(10px + var(--lights-inset)); }
+.topbar-show-sidebar { margin-right: 6px; }
+.room-name { margin: 0 10px 0 0; min-width: 0; flex: 0 0 auto; max-width: 40%; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.011em; color: var(--ink-1); }
 .room-name-btn {
   display: block; max-width: calc(100% + 12px);
-  padding: 4px 6px; margin: -4px -6px; border-radius: 6px;
+  padding: 4px 6px; margin: -4px -6px; border-radius: var(--r-chip);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;
   transition: background-color var(--dur-fast) var(--ease-out);
 }
@@ -181,11 +231,13 @@ html:not([data-native="true"]) .sidebar { background: var(--v6-color-chrome-side
 }
 .room-name-btn:focus-visible { outline-offset: 0; }
 
-/* The presence row: dot, 6 px, name in label (ink 2; ink 1 while reading or holding the floor), 14 apart. */
+/* The presence row is now the avatar stack: one 22 px tile per seat, side by side with a 3 px gap.
+   The names stay in the button (its accessible name) but are visually hidden; the tile's light shows the state. */
 .presence-row {
-  display: inline-flex; align-items: center; gap: 14px;
-  min-width: 0; height: 28px; padding: 0 6px; margin-left: -2px;
-  border-radius: 6px; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 3px;
+  min-width: 0; height: 28px; padding: 0 5px; margin-left: -2px;
+  border-radius: 7px;
+  isolation: isolate;
   font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0;
   transition: background-color var(--dur-fast) var(--ease-out);
 }
@@ -193,15 +245,28 @@ html:not([data-native="true"]) .sidebar { background: var(--v6-color-chrome-side
   .presence-row:hover { background: var(--hover); }
 }
 .presence-row:focus-visible { outline-offset: 0; }
-.presence-name { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--ink-2); }
-.presence-name[data-ink="1"] { color: var(--ink-1); }
+.presence-name {
+  position: relative; display: inline-flex; align-items: center; white-space: nowrap; color: transparent;
+  font-size: 0; width: 20px; height: 20px;
+}
+.presence-name { width: 22px; height: 22px; }
+.presence-name > .dot { --tile: 22px; --tile-font: 11px; border-radius: 6px; }
+/* At most three tiles, then "+n". The rest stay in the button's accessible name, out of sight. */
+.presence-row { counter-reset: more; }
+.presence-name:nth-child(n + 4) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); counter-increment: more; }
+.presence-row:has(> .presence-name:nth-child(4))::after {
+  content: "+" counter(more);
+  content: "+" counter(more) / ""; margin-left: 3px;
+  font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums;
+}
+.presence-name[data-ink="1"] { color: transparent; }
 .topbar-notes {
   flex: 1; min-width: 0;
   display: inline-flex; align-items: center; gap: 10px; padding-left: 8px; align-self: stretch;
   white-space: nowrap; overflow: hidden;
 }
-.conn-note { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-2); }
-.topbar-right { display: flex; align-items: center; gap: 4px; flex: none; }
+.conn-note { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-3); }
+.topbar-right { display: flex; align-items: center; gap: 2px; flex: none; }
 
 /* ---------- People popover (9.1): the overlay surface with 12 px padding ---------- */
 /* Below dialogs (its Remove confirm opens over it), above the panes. */
@@ -315,7 +380,7 @@ html:not([data-native="true"]) .sidebar { background: var(--v6-color-chrome-side
 .keychain-banner > .icon { color: var(--danger); }
 
 /* ---------- Demo strip: demo mode is impossible to miss (Parley's own words, the warning hue; never on a paired session) ---------- */
-.app[data-demo] { grid-template-rows: auto minmax(0, 1fr); }
+.app[data-demo] { grid-template-rows: auto minmax(0, 1fr) 28px; }
 .demo-strip {
   grid-column: 1 / -1;
   display: flex; align-items: center; gap: 8px;

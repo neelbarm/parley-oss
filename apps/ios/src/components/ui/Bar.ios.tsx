@@ -14,7 +14,7 @@ export function Bar({ children, edge, style, testID }: Props) {
       testID={testID}
       style={[
         { backgroundColor: blur ? t.c.bar : t.c.barSolid, overflow: "hidden" },
-        edge === "top" ? { borderBottomWidth: StyleSheet.hairlineWidth * 2, borderBottomColor: t.c.hairline } : { borderTopWidth: StyleSheet.hairlineWidth * 2, borderTopColor: t.c.hairline },
+        edge === "top" ? { borderBottomWidth: 1, borderBottomColor: t.c.hairline } : { borderTopWidth: 1, borderTopColor: t.c.hairline },
         style,
       ]}
     >

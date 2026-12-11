@@ -1,6 +1,7 @@
-// Ownership: Messages in the room. An agent's message is a flat row: a 7 px dot in its colour, its name,
-// the time, then text straight on the ground, indented 15; cards hang at the same indent, 8 under the text. You are the only
-// bubble: surface 2 with a hairline, radius 16 with a 4 px tail corner, on the right. No paper, no edge, no tint, no avatar.
+// Ownership: Messages in the room (v7 Graphite+). An agent's message is a flat row: a 22 px
+// tinted square avatar, its name, the time, then text straight on the ground at the text column (avatar 22 + gap 10 = 32 from the
+// gutter); cards hang at the same indent, 10 under the text. Yours is the only filled message: `#17181C`, radius 12, no border, the
+// neutral "Y" tile and "You" in its header, its text on the same column as the agents'. No bubbles, no glass, no tinted rows.
 // Files, code and cards are cards under the text, never inside it. Long speech clamps at 14 lines behind "Show all". Unsent
 // messages go to 60% with one caption line; the floor is the header alone with a pulsing dot. VoiceOver reads a group as one element.
 import { prepareProse } from "../../lib/prepareProse";
@@ -48,7 +49,7 @@ import { OwnerInline } from "../markdown/InlineText";
 import { ProseMarkdown } from "../markdown/ProseMarkdown";
 import { StreamingText } from "../markdown/StreamingText";
 import { TextButton } from "../ui/Buttons";
-import { Dot } from "../ui/Dot";
+import { Avatar } from "../ui/Avatar";
 import { Enter } from "../ui/Enter";
 import { Txt } from "../ui/Txt";
 import { elev, useUi } from "../ui/UiProvider";
@@ -180,33 +181,48 @@ function SlipWords({ text, owner, maxWidth, scale }: WordsProps) {
   );
 }
 
-/** Widths every message in the thread shares: your bubble's max and the column. */
+/** Widths every message in the thread shares: your text's width inside the filled row (the gutters, the text column's indent, and the
+ * row's 10 px left and 12 px right insets) and the agents' column. */
 export function useThreadWidths(): { own: number; column: number; scale: number } {
   const { width, fontScale } = useWindowDimensions();
-  return useMemo(() => ({ own: Math.min(space.ownMax, width - space.gutter * 2), column: width - space.gutter * 2 - space.textIndent, scale: fontScale || 1 }), [width, fontScale]);
+  return useMemo(() => ({ own: Math.min(space.ownMax, width - space.gutter * 2 - space.textIndent - 22), column: width - space.gutter * 2 - space.textIndent, scale: fontScale || 1 }), [width, fontScale]);
 }
 
-/** Your bubble (6.1): surface 2, a hairline, radius 16 with a 4 px bottom-right corner, padding 8 / 12, `body` ink 1. */
-export function OwnBubble({ children, opacity, flash, testID }: { children: ReactNode; opacity?: number; flash?: boolean; testID?: string }) {
+/** v7 fix round: the filled row sits inside the gutters (its edges on the avatar column and the cards' right edge); its own 10 px inset. */
+const OWN_PAD = 10;
+
+/** Your message: a `#17181C` fill, radius 12, no border, the full column wide; its text on the agents' text column. */
+export function OwnBubble({ children, opacity, flash, testID, head }: { children: ReactNode; opacity?: number; flash?: boolean; testID?: string; /** The group's first message carries the "Y" tile, "You" and the time. */ head?: { time: string | null } | null }) {
   const t = useTheme();
   return (
     <View
       testID={testID ?? "slip"}
       style={{
-        alignSelf: "flex-end",
-        maxWidth: space.ownMax,
-        backgroundColor: t.c.s2,
-        borderWidth: 1,
-        borderColor: flash ? t.c.line2 : t.c.hairline,
-        borderTopLeftRadius: radius.bubble,
-        borderTopRightRadius: radius.bubble,
-        borderBottomLeftRadius: radius.bubble,
-        borderBottomRightRadius: radius.key,
-        paddingVertical: 8,
-        paddingHorizontal: 12,
+        alignSelf: "stretch",
+        backgroundColor: flash ? t.c.selected : t.c.own,
+        borderRadius: radius.bubble,
+        paddingTop: head ? 8 : 9,
+        paddingBottom: 10,
+        paddingLeft: OWN_PAD + space.textIndent,
+        paddingRight: 12,
         ...(opacity !== undefined && opacity !== 1 ? { opacity } : null),
       }}
     >
+      {head ? (
+        <View {...(isWeb ? { "aria-hidden": true as const } : null)} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flexDirection: "row", alignItems: "center", gap: 10, height: 22, marginLeft: -space.textIndent, marginBottom: space.headerToText }}>
+          <Avatar handle="owner" />
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
+            <Txt variant="labelStrong" style={{ fontSize: 14, lineHeight: 20 }}>
+              {COPY.slips.youName}
+            </Txt>
+            {head.time ? (
+              <Txt variant="caption" tone="ink4" tabularNums style={{ fontSize: 11.5 }}>
+                {head.time}
+              </Txt>
+            ) : null}
+          </View>
+        </View>
+      ) : null}
       {children}
     </View>
   );
@@ -404,7 +420,8 @@ function WithMenu({ message, onReply, onMake, children, side }: { message: FeedM
       }
     : null;
   return (
-    <View style={{ alignSelf: side === "right" ? "flex-end" : "flex-start", maxWidth: "100%" }}>
+    // Your message fills the column (v7); an aside keeps its own shape on the right.
+    <View style={{ alignSelf: side === "right" ? (message.aside ? "flex-end" : "stretch") : "flex-start", maxWidth: "100%" }}>
       {bar && hover && side === "left" ? <View pointerEvents="none" style={{ position: "absolute", top: -8, bottom: -8, left: -12, right: -12, borderRadius: radius.small, backgroundColor: t.c.hover }} /> : null}
       <Pressable
         ref={ref}
@@ -469,16 +486,17 @@ function WithMenu({ message, onReply, onMake, children, side }: { message: FeedM
 
 // ---------------------------------------------------------------- header
 
-/** The header (6.2): the dot, the name in `labelStrong` ink 1, the time in `caption` ink 3; 20 px high. */
+/** The header: the 22 px avatar, 10 apart, the name 14/600 ink 1, the time 11.5 in ink 4; 22 px high. "Has the floor" breathes the tile. */
 export function NameLine({ handle, note, time, shape = "solid" }: { handle: ParticipantHandle; note: string | null; time: string | null; shape?: "solid" | "pulse" }) {
-  const t = useTheme();
   const meta = [note, time].filter(Boolean).join(", ");
   return (
-    <View testID="name-line" style={{ flexDirection: "row", alignItems: "center", gap: 8, height: 20 }}>
-      <Dot color={hueFor(t, handle)} shape={shape} />
-      <Txt variant="labelStrong">{PARTICIPANT_DEFAULTS[handle].displayName}</Txt>
+    <View testID="name-line" style={{ flexDirection: "row", alignItems: "center", gap: 10, height: 22 }}>
+      <Avatar handle={handle} pulse={shape === "pulse"} />
+      <Txt variant="labelStrong" style={{ fontSize: 14, lineHeight: 20, marginRight: -3 }}>
+        {PARTICIPANT_DEFAULTS[handle].displayName}
+      </Txt>
       {meta ? (
-        <Txt variant="caption" tone="ink3" tabularNums numberOfLines={1} style={{ flexShrink: 1 }}>
+        <Txt variant="caption" tone="ink4" tabularNums numberOfLines={1} style={{ flexShrink: 1, fontSize: 11.5 }}>
           {meta}
         </Txt>
       ) : null}
@@ -491,7 +509,7 @@ export function NameLine({ handle, note, time, shape = "solid" }: { handle: Part
 /** A text run, a card under it, or the row's reactions (which carry their own 8). */
 type Piece = { kind: "slip" | "sheet" | "extra"; key: string; el: ReactElement };
 
-function piecesFor(row: SlipRow, side: "left" | "right", ctx: { widths: { own: number; column: number; scale: number }; onReply: (m: FeedMessage) => void; onMake?: ((m: FeedMessage) => void) | undefined }): Piece[] {
+function piecesFor(row: SlipRow, side: "left" | "right", ctx: { widths: { own: number; column: number; scale: number }; onReply: (m: FeedMessage) => void; onMake?: ((m: FeedMessage) => void) | undefined; /** Your group's first message: its header. */ ownHead?: { time: string | null } | null }): Piece[] {
   const { message } = row;
   const owner = message.author === "owner";
   const out: Piece[] = [];
@@ -536,7 +554,7 @@ function piecesFor(row: SlipRow, side: "left" | "right", ctx: { widths: { own: n
         key: `${row.key}:p:${i}`,
         el: (
           <WithMenu message={message} onReply={ctx.onReply} onMake={ctx.onMake} side={side}>
-            <MessageBody messageId={message.id} owner={owner}>
+            <MessageBody messageId={message.id} owner={owner} head={first ? (ctx.ownHead ?? null) : null}>
               {first && message.replyTo ? <QuoteInset replyTo={message.replyTo} ownerBubble={owner} /> : null}
               <SlipWords text={s.text.trim()} owner={owner} maxWidth={owner ? ctx.widths.own : ctx.widths.column} scale={ctx.widths.scale} />
             </MessageBody>
@@ -588,10 +606,10 @@ function piecesFor(row: SlipRow, side: "left" | "right", ctx: { widths: { own: n
 }
 
 /** An agent's words sit straight on the ground (indented 15); yours are the bubble. A tapped quote washes the row with `state.selected`. */
-function MessageBody({ messageId, owner, children }: { messageId: string; owner: boolean; children: ReactNode }) {
+function MessageBody({ messageId, owner, head, children }: { messageId: string; owner: boolean; head?: { time: string | null } | null; children: ReactNode }) {
   const t = useTheme();
   const flashing = useFlash(messageId);
-  if (owner) return <OwnBubble flash={flashing}>{children}</OwnBubble>;
+  if (owner) return <OwnBubble flash={flashing} head={head}>{children}</OwnBubble>;
   return (
     <View testID="slip" style={{ marginLeft: space.textIndent, borderRadius: radius.small, backgroundColor: flashing ? t.c.selected : "transparent" }}>
       {children}
@@ -675,8 +693,10 @@ export const SlipGroupView = memo(function SlipGroupView({ group, animateIn, han
   const last = group.rows[group.rows.length - 1]!.message;
 
   const pieces: { piece: Piece; row: SlipRow }[] = [];
-  for (const row of group.rows) {
-    for (const piece of piecesFor(row, side, { widths, onReply: handlers.onReply, onMake: handlers.onMake })) pieces.push({ piece, row });
+  for (const [ri, row] of group.rows.entries()) {
+    // Your group's first message carries the "Y" tile, "You" and the time (an agent's group has its name line above instead).
+    const ownHead = group.isOwner && ri === 0 && !group.continues ? { time } : null;
+    for (const piece of piecesFor(row, side, { widths, onReply: handlers.onReply, onMake: handlers.onMake, ownHead })) pieces.push({ piece, row });
     // Reactions hang under the message they react to, not after the whole group.
     if (capsulesOf(row.message).length) {
       pieces.push({ row, piece: { kind: "extra", key: `${row.key}:re`, el: <ReactionCapsules message={row.message} side={side} /> } });
@@ -809,7 +829,7 @@ export function OutboxMessage({ item, tightGap }: OutboxProps) {
         // Web: a region named for its state, the words read inside it (links and "Show all" stay reachable).
         {...(Platform.OS === "web" ? { role: "group" as const, "aria-label": outboxLabel("", failed, held, item.aside === true).replace(/: $/, "") } : { accessible: true, accessibilityLabel: outboxLabel(item.text, failed, held, item.aside === true) })}
         testID="outbox-line"
-        style={{ alignSelf: "flex-end", maxWidth: widths.own }}
+        style={{ alignSelf: item.aside ? "flex-end" : "stretch", maxWidth: item.aside ? widths.own : undefined }}
       >
         {item.aside ? (
           // A queued aside stays an aside: the hollow note at 60%, like any line waiting to go.
@@ -817,7 +837,7 @@ export function OutboxMessage({ item, tightGap }: OutboxProps) {
             <SlipWords text={item.text} owner maxWidth={widths.own} scale={widths.scale} />
           </AsideNote>
         ) : (
-          <OwnBubble testID={held ? "slip-unsent" : "slip-sending"} opacity={failed ? 1 : OUTBOX_OPACITY.sending}>
+          <OwnBubble testID={held ? "slip-unsent" : "slip-sending"} opacity={failed ? 1 : OUTBOX_OPACITY.sending} head={tightGap ? null : { time: null }}>
             <SlipWords text={item.text} owner maxWidth={widths.own} scale={widths.scale} />
           </OwnBubble>
         )}

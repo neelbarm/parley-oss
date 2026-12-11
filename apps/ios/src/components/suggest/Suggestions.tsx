@@ -20,6 +20,7 @@ import { afterSentence, clampDiffText, isCutDiffText, itemVerb, itemWord, pickCo
 import { useTheme } from "../../theme/ThemeProvider";
 import { hueFor, radius } from "../../theme/theme";
 import { haptics } from "../../lib/haptics";
+import { Avatar } from "../ui/Avatar";
 
 const DASH = 1.25;
 /** Codes after which what the owner was shown is no longer what is stored: read it again and decide again; never send it again by itself. */
@@ -164,7 +165,7 @@ export function SuggestionBanner({ proposals, onReview }: { proposals: DocPropos
       visualSize={{ height: 52 }}
       style={{ minHeight: 52, borderRadius: radius.card, borderWidth: DASH, borderStyle: "dashed", borderColor: hueFor(t, first.author), flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12, paddingVertical: 8 }}
     >
-      <Dot color={hueFor(t, first.author)} px={7} />
+      <Avatar handle={first.author} px={18} />
       <Txt variant="callout" style={{ flex: 1 }}>
         {`${name} suggested an edit.${then}`}
       </Txt>
@@ -293,7 +294,7 @@ export function SuggestionList({ review, proposal, more }: { review: Review; pro
       <View style={{ gap: 8 }}>
         <View style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
           <View style={{ paddingTop: 7 }}>
-            <Dot color={hueFor(t, proposal.author)} px={7} />
+            <Avatar handle={proposal.author} px={18} />
           </View>
           <Txt testID="suggestions-sub" variant="callout" tone="ink2" style={{ flex: 1 }}>
             <Txt variant="callout" weight={600} tone="ink1">{`${sub.name} `}</Txt>
@@ -335,7 +336,6 @@ export function SuggestionList({ review, proposal, more }: { review: Review; pro
 
 /** The dock while reviewing: the proposer's mark and "1 of 4 answered", and the one write. 44 pt targets. */
 export function SuggestionDock({ review, proposal }: { review: Review; proposal: DocProposalRow }) {
-  const t = useTheme();
   const insets = useSafeAreaInsets();
   const diff = review.diff;
   const total = diff?.items.length ?? 0;
@@ -344,7 +344,7 @@ export function SuggestionDock({ review, proposal }: { review: Review; proposal:
   return (
     <Bar edge="bottom" testID="suggestion-dock" style={{ position: "absolute", left: 0, right: 0, bottom: 0, paddingBottom: Math.max(insets.bottom, 32) + 6 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12, paddingTop: 8 }}>
-        <Dot color={hueFor(t, proposal.author)} px={7} />
+        <Avatar handle={proposal.author} px={18} />
         <Txt testID="dock-answered" variant="label" style={{ flex: 1 }} numberOfLines={1} accessibilityLiveRegion="polite">
           {ready ? `${answered} of ${total} answered` : "Reading the suggestion"}
         </Txt>
@@ -366,7 +366,7 @@ export function WrittenNotice({ w, canUndo, busy, onUndo, onClose }: { w: Writte
   return (
     <View testID="written-notice" accessibilityLiveRegion="polite" style={{ gap: 4, paddingVertical: 10, paddingHorizontal: 12, borderRadius: radius.card, borderWidth: 1, borderColor: t.c.hairline }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-        <Dot color={hueFor(t, w.author)} px={7} />
+        <Avatar handle={w.author} px={18} />
         <Txt testID="written-sentence" variant="callout" style={{ flex: 1 }}>
           {rejectedAll ? resolvedSentence(w.status, w.author) : writtenSentence(w.version!, w.author)}
         </Txt>

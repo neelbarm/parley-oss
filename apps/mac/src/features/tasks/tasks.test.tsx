@@ -202,6 +202,8 @@ describe("the room card", () => {
 
 describe("the task page", () => {
   it("shows the goal, the budget line, the steps and the dateline for a running task", async () => {
+    // Pin the clock to midday: the 24-hour deadline then always falls "tomorrow", whatever the hour the suite runs.
+    vi.useFakeTimers({ shouldAdvanceTime: true, now: new Date(2026, 11, 10, 12, 0) });
     await withTask("running", (_b, id) => <TaskPage taskId={id} full={false} intent={null} />);
     expect((await screen.findByTestId("task-goal")).textContent).toContain("Plan four days in Lisbon");
     expect(screen.getByTestId("task-budget").textContent).toMatch(/\d+ of 24 turns used, \d+ of 12 writes\. Ends tomorrow at/);

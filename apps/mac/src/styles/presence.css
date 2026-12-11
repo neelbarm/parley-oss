@@ -26,7 +26,9 @@
   border-radius: 6px; padding: 0; background: none;
 }
 .prow-open.is-static { cursor: default; }
-.prow-dot { flex: none; width: 7px; display: flex; justify-content: center; }
+.prow-dot { flex: none; width: 24px; display: flex; justify-content: center; }
+/* v7: the person's tile (the same <i class="dot">, drawn as a tile by base.css). */
+.prow-dot > .dot { --tile: 24px; --tile-font: 11px; border-radius: 6px; }
 .prow-who[data-ink="2"] b { color: var(--ink-2); }
 @media (hover: hover) and (pointer: fine) {
   button.prow-open:hover .prow-who b { text-decoration: underline; text-decoration-color: var(--ink-4); text-underline-offset: 3px; }

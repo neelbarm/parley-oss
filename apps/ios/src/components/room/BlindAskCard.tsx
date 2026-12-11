@@ -12,14 +12,14 @@ import { blindView, verdictCardOf } from "../../room/blindView";
 import { BLIND_COPY } from "../../room/blindWords";
 import { TaskNavContext } from "../../room/taskNav";
 import { useTheme } from "../../theme/ThemeProvider";
-import { hueFor, space } from "../../theme/theme";
+import { radius, space } from "../../theme/theme";
 import { Icon } from "../icons/Icon";
-import { TextButton } from "../ui/Buttons";
-import { Dot } from "../ui/Dot";
+import { Button, TextButton } from "../ui/Buttons";
 import { Txt } from "../ui/Txt";
 import { PingLine, quietPingsOf } from "./RollCall";
 import { QuietLine, useQuietClock } from "./QuietLine";
 import { useContext } from "react";
+import { Avatar } from "../ui/Avatar";
 
 /** The agent the verdict is asked of, and named on the button. Host is not an agent that writes it, so Duet stands in; sent explicitly. */
 export function verdictTarget(maker: string): AgentHandle {
@@ -36,10 +36,6 @@ export function useAskDetail(askId: string, on: boolean): AskDetail | null {
     return watch.current(askId, setDetail);
   }, [askId, on]);
   return detail;
-}
-
-function seatShape(state: "in" | "writing" | "out" | "absent") {
-  return state === "in" ? "solid" : state === "writing" ? "pulse" : state === "absent" ? "dim" : "ring";
 }
 
 export function VerdictAsk({ ask, detail, name, target }: { ask: AskView; detail: AskDetail | null; name: string; target: AgentHandle }) {
@@ -138,7 +134,7 @@ export function VerdictCard({ ask, detail }: { ask: AskView; detail: AskDetail |
           {card.positions.map((p) => (
             <View key={p.handle} testID={`position-${p.handle}`} style={{ gap: 4 }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                <Dot color={hueFor(t, p.handle)} px={7} />
+                <Avatar handle={p.handle} px={18} />
                 <Txt variant="callout" weight={600}>
                   {p.name}
                 </Txt>
@@ -220,27 +216,36 @@ export function BlindAskCard({ ask, onCompare, comparing }: { ask: AskView; onCo
   };
 
   return (
-    <View testID="blind-card" style={{ marginTop: 8, paddingLeft: space.textIndent, gap: 10 }} accessibilityLabel={`Blind ask, ${vm.head}`}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Icon name={isClosed ? "check" : "lock"} size={14} color={t.c.ink2} />
+    // v7: a card at the text column — a 36 px header (lock, "Blind ask", the count and a segmented meter), one 36 px
+    // roll-call row per agent (avatar, name, state at the right), then the sentences and actions in the body.
+    <View testID="blind-card" style={{ marginTop: 8, marginLeft: space.textIndent, backgroundColor: t.c.s1, borderRadius: radius.card, borderWidth: 1, borderColor: t.c.hairline, overflow: "hidden" }} accessibilityLabel={`Blind ask, ${vm.head}`}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 7, height: 36, paddingHorizontal: 12, borderBottomWidth: 1, borderBottomColor: t.c.hairline }}>
+        <Icon name={isClosed ? "check" : "lock"} size={14} color={t.c.ink3} />
         <Txt variant="labelStrong">{BLIND_COPY.head}</Txt>
-        <Txt variant="caption" tone="ink3" tabularNums>
+        <Txt variant="caption" tone="ink3" tabularNums numberOfLines={1} style={{ flex: 1 }}>
           {vm.head}
         </Txt>
+        <View {...{ "aria-hidden": true }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flexDirection: "row", gap: 2 }}>
+          {vm.seats.map((s) => (
+            <View key={s.handle} style={{ width: 14, height: 4, borderRadius: 2, backgroundColor: s.state === "in" ? t.c.success : t.c.s3 }} />
+          ))}
+        </View>
       </View>
-      <View style={{ gap: 2 }}>
-        {vm.seats.map((s) => (
-          <View key={s.handle} testID={`seat-${s.handle}`} accessible accessibilityLabel={s.spoken} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 28 }}>
-            <Dot color={hueFor(t, s.handle)} shape={seatShape(s.state)} />
-            <Txt variant="callout" tone={s.state === "absent" ? "ink3" : "ink1"} style={{ flex: 1 }}>
+      <View>
+        {vm.seats.map((s, i) => (
+          <View key={s.handle} testID={`seat-${s.handle}`} accessible accessibilityLabel={s.spoken} style={{ flexDirection: "row", alignItems: "center", gap: 9, minHeight: 36, paddingHorizontal: 12, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: t.c.hairline }}>
+            <Avatar handle={s.handle} px={18} pulse={s.state === "writing"} dim={s.state === "absent"} />
+            <Txt variant="callout" weight={500} tone={s.state === "absent" ? "ink3" : s.state === "in" ? "ink1" : "ink2"} style={{ flex: 1 }}>
               {s.name}
             </Txt>
-            <Txt variant="caption" tone={s.state === "in" ? "ink2" : "ink3"} tabularNums>
+            <Txt variant="caption" tone="ink3" tabularNums>
               {s.visible}
             </Txt>
+            {s.state === "in" ? <Icon name="circle-check" size={14} color={t.c.success} /> : null}
           </View>
         ))}
       </View>
+      <View style={{ gap: 10, padding: 12, borderTopWidth: 1, borderTopColor: t.c.hairline }}>
       {vm.sealedLine ? (
         <Txt variant="caption" tone="ink3">
           {vm.sealedLine}
@@ -269,7 +274,7 @@ export function BlindAskCard({ ask, onCompare, comparing }: { ask: AskView; onCo
       {/* Close the ask now needs no confirmation (14.2): its consequence is the sentence beside it, which names who will be absent. */}
       {!isClosed && vm.canClose && !closeInLine ? (
         <View style={{ alignSelf: "flex-start" }}>
-          <TextButton testID="close-ask" label={BLIND_COPY.closeNow} disabled={closing || offline} onPress={() => void doClose()} />
+          <Button small testID="close-ask" label={BLIND_COPY.closeNow} disabled={closing || offline} onPress={() => void doClose()} />
         </View>
       ) : null}
       {!isClosed && vm.closeSentence && (vm.canClose || vm.willBeAbsent.length === 0) ? (
@@ -291,7 +296,7 @@ export function BlindAskCard({ ask, onCompare, comparing }: { ask: AskView; onCo
         ? vm.seats
             .filter((s) => s.ping)
             .map((s) => (
-              <View key={s.handle} style={{ marginLeft: -space.textIndent }}>
+              <View key={s.handle}>
                 <PingLine handle={s.handle} askId={ask.id} />
               </View>
             ))
@@ -303,6 +308,7 @@ export function BlindAskCard({ ask, onCompare, comparing }: { ask: AskView; onCo
       ) : null}
       {isClosed && ask.verdictArtifactId ? <VerdictCard ask={ask} detail={detail} /> : null}
       {isClosed && vm.canVerdict ? <VerdictAsk ask={ask} detail={detail} name={name} target={verdictTarget(state.maker)} /> : null}
+      </View>
     </View>
   );
 }

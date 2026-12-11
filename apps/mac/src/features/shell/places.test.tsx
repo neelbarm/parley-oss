@@ -92,7 +92,7 @@ describe("MAC3 sidebar: only its row kinds", () => {
     expect(sidebar().querySelector("[data-sidebar-kind='desk']")).toBeNull();
   });
 
-  it("room rows carry their members as 6 px dots after the name, 3 px apart; rows are 32 px; the sidebar is 240", async () => {
+  it("room rows carry their members as tiles after the name, 3 px apart; rows are 28 px; the sidebar is 236", async () => {
     renderInRoom(<AppShell />, "full");
     await waitFor(() => expect(within(sidebar()).getByText("Main")).toBeTruthy());
     const main = within(sidebar()).getByText("Main").closest("button")!;
@@ -103,16 +103,17 @@ describe("MAC3 sidebar: only its row kinds", () => {
     expect(main.querySelector(".room-row-name")!.nextElementSibling!.classList.contains("room-dots")).toBe(true);
     const css = fs.readFileSync(path.resolve(__dirname, "../../styles/shell.css"), "utf8");
     expect(css).toMatch(/\.room-dots\s*\{[^}]*gap:\s*3px/);
-    expect(css).toMatch(/\.srow, \.room-row\s*\{[^}]*height:\s*32px/);
+    expect(css).not.toMatch(/\.room-dots > \.dot \+ \.dot\s*\{[^}]*margin-left:\s*-/);
+    expect(css).toMatch(/\.srow, \.room-row\s*\{[^}]*height:\s*28px/);
     const base = fs.readFileSync(path.resolve(__dirname, "../../styles/base.css"), "utf8");
-    expect(base).toMatch(/--sidebar-w:\s*var\(--v6-layout-sidebar-mac, 240px\)/);
+    expect(base).toMatch(/--sidebar-w:\s*236px/);
   });
 
-  it("uses no ink 3 on the sidebar (it sits on vibrancy)", () => {
+  it("uses no ink 4 on the sidebar (it sits on vibrancy; v7 allows ink 3 for labels and keys)", () => {
     const css = fs.readFileSync(path.resolve(__dirname, "../../styles/shell.css"), "utf8");
     const sidebarRules = css.slice(css.indexOf("/* ---------- Sidebar"), css.indexOf("/* ---------- Main and side pane"));
     expect(sidebarRules.length).toBeGreaterThan(0);
-    expect(sidebarRules).not.toMatch(/--ink-3|ink-3\)/);
+    expect(sidebarRules).not.toMatch(/--ink-4|ink-4\)/);
   });
 
   it("⌘\\ hides the sidebar and makes it inert; pressing it again brings it back", async () => {

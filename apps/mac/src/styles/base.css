@@ -1,4 +1,4 @@
-/* Ownership: base layer — Inter, short token aliases, type roles, focus, dot, buttons, fields, key cap, badge, skeleton, switch, segment, menu, tooltip, toast. */
+/* Ownership: base layer (v7 "Graphite+") — Inter, short token aliases, type roles, focus, dot, buttons, fields, key cap, badge, skeleton, switch, segment, menu, tooltip, toast. */
 
 :root {
   /* Short aliases over design/tokens-v6.css so feature sheets stay readable. Colours switch with the theme tokens. */
@@ -31,9 +31,26 @@
 
   --font-sans: "Inter", system-ui, -apple-system, "SF Pro Text", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --ease-out: var(--v6-motion-easing-out, cubic-bezier(0.23, 1, 0.32, 1));
-  --dur-fast: var(--v6-motion-duration-fast, 120ms);
-  --dur-base: var(--v6-motion-duration-base, 180ms);
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94); /* v7: ease-out-quad for hover and press */
+  --dur-fast: 100ms;
+  --dur-base: 150ms;
+  --dur-panel: 250ms;
+  --ease-panel: cubic-bezier(0.215, 0.61, 0.355, 1);
+  /* v7 surfaces and status (tokens-v7.css) */
+  --bg0: var(--v7-bg0);
+  --accent: var(--v7-accent);
+  --accent-text: var(--v7-accent-text);
+  --accent-tint: var(--v7-accent-tint);
+  --ok: var(--v7-ok-text);
+  --ok-tint: var(--v7-ok-tint);
+  --warn: var(--v7-warn-text);
+  --warn-tint: var(--v7-warn-tint);
+  --bad: var(--v7-bad-text);
+  --bad-tint: var(--v7-bad-tint);
+  --r-chip: 6px;
+  --r-btn: 8px;
+  --r-card: 12px;
+  --r-sheet: 16px;
 
   --z-base: 0;
   --z-sticky: 10;
@@ -43,7 +60,7 @@
   --z-palette: 50;
   --z-toast: 60;
 
-  --sidebar-w: var(--v6-layout-sidebar-mac, 240px);
+  --sidebar-w: 236px;
   --topbar-h: 52px;
   --measure: var(--v6-layout-measure-mac, 720px);
   --gutter: var(--v6-layout-gutter-mac, 24px);
@@ -64,10 +81,10 @@ body {
   height: 100%;
   font-family: var(--font-sans);
   font-optical-sizing: none;
-  font-feature-settings: normal;
-  font-size: 14px;
-  line-height: 21px;
-  letter-spacing: -0.08px;
+  font-feature-settings: "cv01", "ss03";
+  font-size: 13.5px;
+  line-height: 20px;
+  letter-spacing: -0.011em;
   color: var(--ink-1);
   background: var(--ground);
   overflow: hidden;
@@ -87,7 +104,7 @@ button, input, textarea, select { font: inherit; color: inherit; letter-spacing:
 button { background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 button:disabled { cursor: not-allowed; }
 :focus { outline: none; }
-:focus-visible { outline: 2px solid var(--v6-color-line-focus); outline-offset: 2px; }
+:focus-visible { outline: 1.5px solid var(--v6-color-line-focus); outline-offset: 2px; }
 input:focus-visible, textarea:focus-visible { outline: none; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -115,19 +132,19 @@ input:focus-visible, textarea:focus-visible { outline: none; }
 .t-code-inline { font-family: var(--font-mono); font-size: 12px; line-height: 19px; font-weight: 500; letter-spacing: 0; }
 .meta, .time, .count { font-variant-numeric: tabular-nums; }
 
-/* ---------- Agent colours: a dot or a 2 px line, never text or a fill ---------- */
-.hue-muse { --c: var(--v6-color-agent-muse); }
-.hue-instinct { --c: var(--v6-color-agent-instinct); }
-.hue-duet { --c: var(--v6-color-agent-duet); }
-.hue-dots { --c: var(--v6-color-agent-dots); }
-.hue-host { --c: var(--v6-color-agent-host); }
-.hue-claude { --c: var(--v6-color-agent-claude); }
-.hue-codex { --c: var(--v6-color-agent-codex); }
-.hue-gemini { --c: var(--v6-color-agent-gemini); }
-.hue-copilot { --c: var(--v6-color-agent-copilot); }
-.hue-owner { --c: var(--ink-1); }
+/* ---------- Agent colours (v7): the hue lives in the avatar tile and the 6 px status dot only, never in prose ---------- */
+.hue-muse { --c: var(--v6-color-agent-muse); --mono: "M"; }
+.hue-instinct { --c: var(--v6-color-agent-instinct); --mono: "I"; }
+.hue-duet { --c: var(--v6-color-agent-duet); --mono: "Du"; }
+.hue-dots { --c: var(--v6-color-agent-dots); --mono: "Do"; }
+.hue-host { --c: var(--v6-color-agent-host); --mono: "H"; }
+.hue-claude { --c: var(--v6-color-agent-claude); --mono: "C"; }
+.hue-codex { --c: var(--v6-color-agent-codex); --mono: "Cx"; }
+.hue-gemini { --c: var(--v6-color-agent-gemini); --mono: "G"; }
+.hue-copilot { --c: var(--v6-color-agent-copilot); --mono: "Cp"; }
+.hue-owner { --c: var(--ink-1); --mono: "Y"; }
 
-/* ---------- The dot (4.1, 4.2) ---------- */
+/* ---------- The dot (4.1, 4.2): the 7 px light where a light is all there is room for ---------- */
 .dot {
   --dot-size: 7px;
   display: inline-block; flex: none;
@@ -135,6 +152,7 @@ input:focus-visible, textarea:focus-visible { outline: none; }
   border-radius: 50%;
   background: var(--c, var(--v6-color-agent-host));
   vertical-align: middle;
+  font-style: normal;
   transition: opacity var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
 }
 .dot-small { --dot-size: 6px; }
@@ -146,33 +164,101 @@ input:focus-visible, textarea:focus-visible { outline: none; }
 @keyframes dot-floor { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 .dot-stack { display: inline-flex; align-items: center; gap: 3px; flex: none; }
 
-/* ---------- Step meter (6.11) ---------- */
-.meter { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
-.meter-seg { width: 13px; height: 3px; border-radius: 2px; background: var(--strong); }
-.meter-seg.is-on { background: var(--ink-1); }
+/* ---------- The agent avatar: a 22 px square, radius 6, the monogram in the hue at full strength over the hue
+   at 14%, a 1 px edge in the hue at 28%. The monogram is drawn by CSS so names and accessible text never change.
+   The same <i class="dot"> element becomes a tile wherever an agent is named beside it. Its light state still reads:
+   pulse (at work) pulses, halo (reading) gets an outer ring, ring (reached by Ping) is a dashed outline, dash (paused) and
+   dim (never set up) go grey. ---------- */
+.dot.is-tile,
+:is(.msg-head, .ap-row-head, .need-lead, .task-who-row, .suggestion-chip, .prow-dot, .presence-name, .room-dots, .rollcall-seat, .blind-seat, .verdict-position, .brief-head, .ping-prompt,
+    .sidebar-agents-keys, .prow, .reaction-pop-who, .floor-row, .task-kicker, .rt-kicker, .pres-kicker, .council-seat,
+    .mention-row, .rd-by, .chip-who, .pick-who, .result-by, .need-who, .agent-row-mark, .member-row, .doctor-head, .tile-host) > .dot {
+  --tile: 22px;
+  --tile-font: 12px;
+  display: inline-grid; place-items: center; flex: none;
+  width: var(--tile); height: var(--tile); border-radius: 6px;
+  background: color-mix(in srgb, var(--c, var(--v6-color-agent-host)) var(--v7-tile-mix), var(--ground));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--v6-color-agent-host)) var(--v7-tile-edge-mix), transparent);
+  vertical-align: middle;
+}
+.dot.is-tile::before,
+:is(.msg-head, .ap-row-head, .need-lead, .task-who-row, .suggestion-chip, .prow-dot, .presence-name, .room-dots, .rollcall-seat, .blind-seat, .verdict-position, .brief-head, .ping-prompt,
+    .sidebar-agents-keys, .prow, .reaction-pop-who, .floor-row, .task-kicker, .rt-kicker, .pres-kicker, .council-seat,
+    .mention-row, .rd-by, .chip-who, .pick-who, .result-by, .need-who, .agent-row-mark, .member-row, .doctor-head, .tile-host) > .dot::before {
+  content: var(--mono, "");
+  content: var(--mono, "") / "";
+  font-family: var(--font-sans); font-style: normal; font-size: var(--tile-font); line-height: 1; font-weight: 600;
+  letter-spacing: -0.02em; color: var(--c, var(--v6-color-agent-host));
+  font-feature-settings: "cv01", "ss03";
+}
+:is(.dot.is-tile, .tile-ctx > .dot)[data-shape="halo"],
+:is(.msg-head, .ap-row-head, .need-lead, .task-who-row, .suggestion-chip, .prow-dot, .presence-name, .room-dots, .rollcall-seat, .blind-seat, .brief-head, .sidebar-agents-keys, .prow) > .dot[data-shape="halo"] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) var(--v7-tile-edge-mix), transparent), 0 0 0 2px var(--ground), 0 0 0 3px color-mix(in srgb, var(--c) 55%, transparent);
+}
+:is(.msg-head, .ap-row-head, .need-lead, .task-who-row, .suggestion-chip, .prow-dot, .presence-name, .room-dots, .rollcall-seat, .blind-seat, .brief-head, .sidebar-agents-keys, .prow, .ping-prompt) > .dot[data-shape="ring"],
+.dot.is-tile[data-shape="ring"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent);
+  outline: 1px dashed color-mix(in srgb, var(--c) 60%, transparent); outline-offset: -1px;
+}
+:is(.msg-head, .ap-row-head, .need-lead, .task-who-row, .suggestion-chip, .prow-dot, .presence-name, .room-dots, .rollcall-seat, .blind-seat, .brief-head, .sidebar-agents-keys, .prow) > .dot[data-shape="dash"],
+.dot.is-tile[data-shape="dash"] {
+  width: var(--tile); height: var(--tile); border-radius: 6px;
+  background: var(--v7-tile); box-shadow: inset 0 0 0 1px var(--hair);
+}
+:is(.msg-head, .ap-row-head, .need-lead, .task-who-row, .suggestion-chip, .prow-dot, .presence-name, .room-dots, .rollcall-seat, .blind-seat, .brief-head, .sidebar-agents-keys, .prow) > .dot[data-shape="dash"]::before,
+.dot.is-tile[data-shape="dash"]::before { color: var(--ink-3); }
+/* Dim (never set up) on a tile: a solid, quieter tile rather than see-through, so a stack never shows one tile through another. */
+:is(.dot.is-tile, :is(.msg-head, .ap-row-head, .need-lead, .task-who-row, .suggestion-chip, .prow-dot, .presence-name, .room-dots, .rollcall-seat, .blind-seat, .brief-head, .sidebar-agents-keys, .prow) > .dot)[data-shape="dim"] {
+  opacity: 1; background: color-mix(in srgb, var(--c, var(--v6-color-agent-host)) 6%, var(--ground));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--v6-color-agent-host)) 16%, transparent);
+}
+:is(.dot.is-tile, :is(.msg-head, .ap-row-head, .need-lead, .task-who-row, .suggestion-chip, .prow-dot, .presence-name, .room-dots, .rollcall-seat, .blind-seat, .brief-head, .sidebar-agents-keys, .prow) > .dot)[data-shape="dim"]::before { color: color-mix(in srgb, var(--c, var(--v6-color-agent-host)) 50%, var(--ground)); }
+/* A stack (the sidebar's room rows and Agents row, the room header): tiles side by side with a 3 px gap, no overlap. Every tile
+   keeps one 1 px edge at 28% of its hue, whatever its state, so no tile wears an extra ring (the halo, the dashed Ping outline)
+   that would read as a selection. The state still shows in the fill and the glyph (dim, paused). */
+.tile-stack { display: inline-flex; align-items: center; flex: none; gap: 3px; }
+:is(.room-dots, .sidebar-agents-keys, .presence-name, .tile-stack) > .dot,
+:is(.room-dots, .sidebar-agents-keys, .presence-name, .tile-stack) > .dot:is([data-shape="halo"], [data-shape="dim"], [data-shape="dash"]) {
+  outline: none; padding: 0;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--v6-color-agent-host)) 28%, transparent);
+}
+/* Who holds the floor ("reading") keeps a visible cue in a stack: a solid edge at full hue instead of the outer halo.
+   The dashed Ping outline (data-shape="ring") is left to its own rule so "reached by Ping" still shows. */
+:is(.room-dots, .sidebar-agents-keys, .presence-name, .tile-stack) > .dot[data-shape="halo"] {
+  box-shadow: inset 0 0 0 1.5px var(--c, var(--v6-color-agent-host));
+}
 
-/* ---------- Buttons (5.1): 28 px, radius 8 on Mac ---------- */
+/* ---------- Step meter (6.11; v7 segments 14 x 4, green when on) ---------- */
+.meter { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+.meter-seg { width: 14px; height: 4px; border-radius: 2px; background: var(--v7-meter-empty); }
+.meter-seg.is-on { background: var(--ok); }
+
+/* ---------- Buttons (v7): 28 px, radius 8, one style per row. Primary is indigo with a top highlight; the well is bg.3 with a
+   line.2 edge; ghost is an outlined button on the surface. ---------- */
 .btn-primary, .btn-well, .btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  height: 28px; padding: 0 12px; border-radius: 8px;
-  font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: -0.05px; white-space: nowrap;
-  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast);
+  height: 28px; padding: 0 12px; border-radius: var(--r-btn);
+  font-size: 12.5px; line-height: 16px; font-weight: 500; letter-spacing: 0; white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast), box-shadow var(--dur-fast);
 }
-.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); }
 .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
 .btn-primary:active:not(:disabled) { background: var(--primary-pressed); transform: scale(0.97); }
-.btn-well { background: var(--s3); color: var(--ink-1); }
+.btn-well { background: var(--s3); color: var(--ink-1); box-shadow: inset 0 0 0 1px var(--strong); }
 .btn-well:hover:not(:disabled) { background-image: linear-gradient(var(--hover), var(--hover)); }
 .btn-well:active:not(:disabled) { background-image: linear-gradient(var(--pressed), var(--pressed)); transform: scale(0.97); }
-.btn-ghost { box-shadow: inset 0 0 0 1px var(--strong); color: var(--ink-1); }
-.btn-ghost:hover:not(:disabled) { background: var(--hover); }
-.btn-ghost:active:not(:disabled) { background: var(--pressed); }
-.btn-primary:disabled, .btn-well:disabled { background: var(--s3); color: var(--ink-4); }
+.btn-ghost { background: var(--s3); box-shadow: inset 0 0 0 1px var(--strong); color: var(--ink-1); }
+.btn-ghost:hover:not(:disabled) { background-image: linear-gradient(var(--hover), var(--hover)); }
+.btn-ghost:active:not(:disabled) { background-image: linear-gradient(var(--pressed), var(--pressed)); }
+.btn-primary:disabled, .btn-well:disabled { background: var(--s2); color: var(--ink-4); box-shadow: inset 0 0 0 1px var(--hair); }
 .btn-ghost:disabled { color: var(--ink-4); box-shadow: inset 0 0 0 1px var(--hair); }
-.btn-compact { height: 24px; padding: 0 10px; font-size: 12px; line-height: 16px; border-radius: 6px; }
-.btn-large { height: 32px; padding: 0 14px; }
+.btn-compact { height: 24px; padding: 0 9px; font-size: 12px; line-height: 16px; border-radius: var(--r-chip); }
+.btn-large { height: 32px; padding: 0 14px; font-size: 13px; }
 .btn-destructive { color: var(--danger); }
-.btn-hint { font-size: 11px; color: var(--on-primary); opacity: 0.7; }
+.btn-hint { font-size: 11px; color: var(--on-primary); opacity: 0.8; }
+/* A key cap inside the primary button: white 18%, 11 px. */
+.btn-primary .keycap, .btn-primary .kbd { background: var(--v7-kbd-on-primary); color: var(--on-primary); box-shadow: none; font-size: 11px; }
 
 .link-btn { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-1); padding: 0; border-radius: 4px; }
 .link-btn.quiet { font-weight: 500; color: var(--ink-2); }
@@ -182,7 +268,7 @@ input:focus-visible, textarea:focus-visible { outline: none; }
 
 .icon-btn {
   display: inline-grid; place-items: center; flex: none;
-  width: 28px; height: 28px; border-radius: 8px; color: var(--ink-2);
+  width: 28px; height: 28px; border-radius: 7px; color: var(--ink-3);
   transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), color var(--dur-fast);
 }
 .icon-btn:hover:not(:disabled) { background: var(--hover); color: var(--ink-1); }
@@ -193,7 +279,7 @@ input:focus-visible, textarea:focus-visible { outline: none; }
 
 /* ---------- Fields (5.2): fill and a 1 px strong edge, no glow ---------- */
 .text-field, .select {
-  width: 100%; min-height: 32px; padding: 6px 10px; border-radius: 10px;
+  width: 100%; min-height: 32px; padding: 6px 10px; border-radius: var(--r-btn);
   background: var(--s1); border: 1px solid var(--strong);
   font-size: 13px; line-height: 19px; color: var(--ink-1); user-select: text;
   transition: border-color var(--dur-fast);
@@ -201,27 +287,27 @@ input:focus-visible, textarea:focus-visible { outline: none; }
 .select { width: auto; border-radius: 8px; }
 .text-field::placeholder { color: var(--ink-3); }
 .text-field:hover, .select:hover { border-color: var(--ink-4); }
-.text-field:focus, .select:focus-visible { outline: none; border-color: var(--ink-2); }
+.text-field:focus, .select:focus-visible { outline: none; border-color: var(--accent); box-shadow: inset 0 0 0 0.5px var(--accent); }
 .text-field:disabled { color: var(--ink-4); border-color: var(--hair); }
 .field-error { font-size: 11px; line-height: 14px; color: var(--danger); margin-top: 4px; }
 
 /* ---------- Key cap, shortcut hint, count badge, skeleton ---------- */
 .keycap {
-  display: inline-grid; place-items: center; flex: none; min-width: 20px; height: 20px; padding: 0 4px;
-  border-radius: 4px; background: var(--s3); color: var(--ink-2);
-  font-size: 10px; line-height: 12px; font-weight: 600; letter-spacing: 0.1px; font-variant-numeric: tabular-nums;
+  display: inline-grid; place-items: center; flex: none; min-width: 18px; height: 18px; padding: 0 4px;
+  border-radius: var(--r-chip); background: var(--s1); color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--hair);
+  font-size: 11px; line-height: 12px; font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums;
 }
 .keycap.is-chosen { background: var(--primary); color: var(--on-primary); }
 .keycap.is-outline { background: none; box-shadow: inset 0 0 0 1px var(--strong); }
 .kbd {
-  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 4px;
-  box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink-3);
-  font-size: 10px; line-height: 12px; font-weight: 600; letter-spacing: 0.1px;
+  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: var(--r-chip);
+  background: var(--s1); box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink-3);
+  font-family: var(--font-sans); font-size: 11px; line-height: 12px; font-weight: 500; letter-spacing: 0;
 }
 .badge {
-  display: inline-grid; place-items: center; flex: none; min-width: 16px; height: 16px; padding: 0 5px; border-radius: 999px;
+  display: inline-grid; place-items: center; flex: none; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
   background: var(--primary); color: var(--on-primary);
-  font-size: 10px; line-height: 12px; font-weight: 600; letter-spacing: 0.1px; font-variant-numeric: tabular-nums;
+  font-family: var(--font-sans); font-size: 11px; line-height: 12px; font-weight: 600; letter-spacing: 0; font-variant-numeric: tabular-nums;
 }
 .skeleton { display: block; height: 8px; border-radius: 4px; background: var(--s2); }
 .skeleton:nth-child(2) { width: 92%; }
@@ -245,11 +331,11 @@ input:focus-visible, textarea:focus-visible { outline: none; }
   font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap;
 }
 .seg-btn:hover { color: var(--ink-1); }
-.seg-btn[aria-checked="true"] { background: var(--s2); box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink-1); }
+.seg-btn[aria-checked="true"] { background: var(--accent-tint); color: var(--accent-text); }
 
 /* ---------- Menus and popovers (9.1): overlay surface, 12 radius, 4 padding, 32 px rows ---------- */
 .menu-surface {
-  min-width: 200px; max-width: 320px; padding: 4px; border-radius: 12px;
+  min-width: 200px; max-width: 320px; padding: 4px; border-radius: var(--r-card);
   background: var(--overlay); box-shadow: var(--elev-overlay); color: var(--ink-1);
   outline: none;
   transform-origin: var(--transform-origin, top left);
@@ -258,11 +344,11 @@ input:focus-visible, textarea:focus-visible { outline: none; }
 .menu-surface[data-starting-style] { opacity: 0; transform: scale(0.98); }
 .menu-surface[data-ending-style] { opacity: 0; transform: scale(0.98); transition-duration: var(--dur-fast); }
 .menu-row {
-  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0 10px; border-radius: 8px;
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 30px; padding: 0 10px; border-radius: 7px;
   font-size: 13px; line-height: 19px; font-weight: 400; letter-spacing: -0.05px; text-align: left; color: var(--ink-1);
   outline: none; cursor: default;
 }
-.menu-row .icon { color: var(--ink-2); flex: none; }
+.menu-row .icon { color: var(--ink-3); flex: none; }
 .menu-row-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .menu-row:hover, .menu-row[data-highlighted], .menu-row[aria-selected="true"], .menu-row:focus-visible { background: var(--selected); }
 .menu-row:active { background: var(--pressed); }

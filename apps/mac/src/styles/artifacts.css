@@ -1,5 +1,5 @@
-/* Ownership: cards, the side pane and viewers. One card anatomy: surface 1, the card elevation,
-   radius 12, a 32 px header, 12 px body, 32 px footer, Details. Monochrome code. No blur, no shadows on cards. */
+/* Ownership: cards, the side pane and viewers (v7 "Graphite+"). One card anatomy: bg.2, the
+   card edge, radius 12, a 36 px header, 14 px body, 32 px footer, Details. Monochrome code. No blur. */
 
 /* ---------- The card (6.6) ---------- */
 .c-card {
@@ -11,8 +11,8 @@
 }
 .c-card:focus-visible { outline: 2px solid var(--v6-color-line-focus); outline-offset: 2px; }
 .c-head {
-  display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 4px 0 12px;
-  font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0;
+  display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 6px 0 14px;
+  font-size: 12.5px; line-height: 16px; font-weight: 500; letter-spacing: 0;
   box-shadow: 0 1px 0 var(--hair);
 }
 .c-kind { color: var(--ink-3); flex: none; }
@@ -27,11 +27,11 @@
 .c-action .icon-btn { width: 24px; height: 24px; border-radius: 6px; }
 .c-hover-action { opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
 .c-card:hover .c-hover-action, .c-hover-action:focus-visible { opacity: 1; }
-.c-body { padding: 12px; }
+.c-body { padding: 12px 14px 14px; }
 .c-body.is-flush { padding: 0; }
 .c-foot {
-  display: flex; align-items: center; gap: 12px; min-height: 32px; padding: 0 12px;
-  font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3);
+  display: flex; align-items: center; gap: 12px; min-height: 34px; padding: 0 14px;
+  font-size: 11.5px; line-height: 14px; letter-spacing: 0; color: var(--ink-3);
 }
 .c-foot-text { display: inline-flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
 .c-foot .dot-stack { margin-left: auto; }
@@ -45,14 +45,14 @@
 /* Details: a 32 px row over a hairline; the chevron turns 180° */
 .c-details { box-shadow: 0 -1px 0 var(--hair); }
 .c-details-row {
-  display: flex; align-items: center; justify-content: space-between; width: 100%; height: 32px; padding: 0 12px;
+  display: flex; align-items: center; justify-content: space-between; width: 100%; height: 34px; padding: 0 14px;
   font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-2); text-align: left;
 }
 .c-details-row:hover { color: var(--ink-1); }
 .c-details-row:focus-visible { outline-offset: -2px; border-radius: 0 0 12px 12px; }
 .c-chevron { color: var(--ink-3); transition: transform var(--dur-base) var(--ease-out); }
 .c-details[data-open="true"] .c-chevron { transform: rotate(180deg); }
-.c-kv { margin: 0; padding: 0 12px 8px; animation: c-open var(--dur-base) var(--ease-out); }
+.c-kv { margin: 0; padding: 0 14px 10px; animation: c-open var(--dur-base) var(--ease-out); }
 .c-kv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 5px 0; font-size: 12px; line-height: 16px; }
 .c-kv-row + .c-kv-row { box-shadow: 0 -1px 0 var(--hair); }
 .c-kv dt { color: var(--ink-3); flex: none; }
@@ -184,19 +184,19 @@
 
 /* ---------- Approval (6.9) ---------- */
 .approval-card:focus-visible { outline: 2px solid var(--v6-color-line-focus); outline-offset: 2px; }
-.ap-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ap-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
 .ap-sentence {
   display: flex; gap: 8px; margin: 0;
-  font-size: 14px; line-height: 21px; font-weight: 600; letter-spacing: -0.1px; color: var(--ink-1); text-wrap: balance;
+  font-size: 13.5px; line-height: 20px; font-weight: 600; letter-spacing: -0.011em; color: var(--ink-1); text-wrap: balance;
 }
-.ap-shield { margin-top: 2.5px; color: var(--ink-2); }
+.ap-shield { margin-top: 2px; color: var(--warn); }
 .approval-card.is-denied .ap-sentence, .approval-card.is-expired .ap-sentence { color: var(--ink-2); }
 .ap-quote {
-  display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--s2);
+  display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 8px; background: var(--s2); box-shadow: inset 0 0 0 1px var(--hair);
   font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere;
 }
 .ap-quote-label { display: flex; align-items: center; gap: 6px; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
-.args-sheet { max-height: 260px; overflow-y: auto; padding: 2px 10px; border-radius: 8px; background: var(--s2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.args-sheet { max-height: 260px; overflow-y: auto; padding: 2px 12px; border-radius: 8px; background: var(--s2); box-shadow: inset 0 0 0 1px var(--hair); white-space: pre-wrap; overflow-wrap: anywhere; }
 .args-sheet:focus-visible { outline-offset: 0; }
 .arg-lines { margin: 0; }
 .arg-line { display: flex; gap: 12px; padding: 5px 0; font-size: 12px; line-height: 16px; }
@@ -204,7 +204,7 @@
 .arg-line dt { flex: none; width: 96px; color: var(--ink-3); }
 .arg-line dd { margin: 0; flex: 1; min-width: 0; color: var(--ink-1); white-space: pre-wrap; overflow-wrap: anywhere; }
 .arg-line dd.is-mono { font-family: var(--font-mono); font-weight: 500; }
-.ap-fine { margin: 0; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+.ap-fine { margin: 0; font-size: 11.5px; line-height: 14px; letter-spacing: 0; color: var(--ink-3); }
 .ap-acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 2px; }
 .ap-acts .btn-hint { margin-right: -4px; color: inherit; opacity: 0.55; font-size: 12px; }
 .ap-foot { gap: 6px; box-shadow: 0 -1px 0 var(--hair); }
@@ -474,12 +474,14 @@
   .board-card.is-lifted { transform: none; }
 }
 
-/* The approval row: the proposer's header (dot, name, time, 18 px), then the card at the 15 px text indent, 8 below */
+/* The approval row (v7): the proposer's header as an agent message's (the tile in the 32 px gutter, name, time), then the card at the
+   32 px text indent, 8 below */
 .ap-row { display: flex; flex-direction: column; }
-.ap-row-head { display: flex; align-items: center; gap: 8px; height: 18px; }
-.ap-row-name { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-1); }
-.ap-row-time { font-size: 11px; line-height: 14px; color: var(--ink-3); }
-.ap-row-card { margin: 8px 0 0 15px; }
+.ap-row-head { position: relative; display: flex; align-items: center; gap: 8px; height: 20px; padding-left: 32px; }
+.ap-row-head > .dot { position: absolute; left: 0; top: -1px; }
+.ap-row-name { font-size: 13px; line-height: 20px; font-weight: 600; color: var(--ink-1); }
+.ap-row-time { font-size: 11.5px; line-height: 14px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
+.ap-row-card { margin: 8px 0 0 32px; }
 
 /* ---------- Demo gallery (CardGallery.tsx, screenshots only) ---------- */
 .card-gallery { background: var(--ground); overflow: auto; color: var(--ink-1); }

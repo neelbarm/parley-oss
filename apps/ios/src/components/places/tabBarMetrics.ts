@@ -1,7 +1,7 @@
 // Ownership: The tab bar's measurements, shared by the bar and by every page that clears it. The bar is flat:
-// 9 px above the icons, a 22 px icon, 3 px, a 12 px `tab` label, then 2 px plus the home-indicator inset (never less than 32).
-export const TAB_BAR_TOP = 9;
-export const TAB_BAR_CONTENT = 9 + 22 + 3 + 12;
+// 8 px above the icons, a 22 px icon, 3 px, a 14 px `tab` label line, then 2 px plus the home-indicator inset (never less than 32).
+export const TAB_BAR_TOP = 8;
+export const TAB_BAR_CONTENT = 8 + 22 + 3 + 14;
 export const TAB_BAR_BOTTOM_MIN = 32;
 
 /** Bottom padding under the labels: the safe-area inset (a desktop browser keeps 32) plus 2. */

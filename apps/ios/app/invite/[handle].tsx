@@ -29,6 +29,7 @@ import { INVITE_COPY } from "../../src/room/inviteCopy";
 import { useTheme } from "../../src/theme/ThemeProvider";
 import { hueFor, space } from "../../src/theme/theme";
 import { Enter } from "../../src/components/ui/Enter";
+import { Avatar } from "../../src/components/ui/Avatar";
 export { RouteError as ErrorBoundary } from "../../src/components/RoomBoundary";
 
 export default function InviteAgentRoute() {
@@ -153,7 +154,7 @@ function InviteAgent({ handle }: { handle: AgentHandle }) {
         <Enter kind="fade">
           <Panel padded>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
-              <Dot color={hueFor(t, handle)} />
+              <Avatar handle={handle} px={18} />
               <Txt variant="labelStrong">{name}</Txt>
               <Txt variant="caption" tone="ink3" tabularNums>
                 {formatClock(helloMsg.createdAt)}

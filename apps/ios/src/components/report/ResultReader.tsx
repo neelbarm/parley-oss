@@ -11,18 +11,18 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { TaskReleaseItem } from "../../data/tasks/types";
 import { nameOf, type ResultSections } from "../../room/taskWords";
 import { useTheme } from "../../theme/ThemeProvider";
-import { hueFor, radius, type } from "../../theme/theme";
+import { radius, type } from "../../theme/theme";
 import { Icon } from "../icons/Icon";
 import { AppMenu } from "../ui/AppMenu";
 import { Bar } from "../ui/Bar";
 import { Button, IconButton, TextButton } from "../ui/Buttons";
-import { Dot } from "../ui/Dot";
 import { Txt } from "../ui/Txt";
 import type { MenuItem } from "../ui/UiProvider";
 import { BoardFacts } from "./BoardFacts";
 import { FinishLine } from "./FinishLine";
 import { Hero } from "./Hero";
 import { ReportView, type Credited } from "./ReportView";
+import { Avatar } from "../ui/Avatar";
 
 export type ResultReaderProps = {
   title: string;
@@ -57,14 +57,13 @@ export type ResultReaderProps = {
 };
 
 function Release({ releases }: { releases: TaskReleaseItem[] }) {
-  const t = useTheme();
   if (!releases.length) return null;
   return (
     <View testID="release-list" style={{ gap: 6, marginTop: 14 }}>
       <Txt variant="caption" tone="ink2">Accepting also shares these with the room:</Txt>
       {releases.map((r) => (
         <View key={r.artifactId} testID={`release-${r.artifactId}`} accessible accessibilityLabel={`${r.title}, ${r.kind}, by ${nameOf(r.author)}`} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 28 }}>
-          <Dot color={hueFor(t, r.author)} px={7} />
+          <Avatar handle={r.author} px={18} />
           <Txt variant="body" style={{ flex: 1 }} numberOfLines={1}>{r.title}</Txt>
           <Txt variant="caption" tone="ink3">{r.kind}</Txt>
         </View>
@@ -91,7 +90,7 @@ export function ResultReader(p: ResultReaderProps) {
   return (
     <View testID="task-result" style={{ flex: 1, backgroundColor: t.c.ground }}>
       <Bar edge="top" style={{ paddingTop: top, zIndex: 2 }}>
-        <View style={{ height: 44, flexDirection: "row", alignItems: "center", paddingHorizontal: 8, gap: 2 }}>
+        <View style={{ height: 48, flexDirection: "row", alignItems: "center", paddingHorizontal: 6, gap: 2 }}>
           <IconButton icon="chevron-left" label="Back" iconSize={20} onPress={p.onClose} />
           <Txt variant="headline" numberOfLines={1} accessibilityRole="header" style={{ flex: 1, paddingLeft: 4 }}>{p.title}</Txt>
           <AppMenu items={p.menu} onSelect={p.onMenu} accessibilityLabel="More">
@@ -128,20 +127,20 @@ export function ResultReader(p: ResultReaderProps) {
               onBlur={() => setFocus(false)}
               selectionColor={t.c.ink1}
               keyboardAppearance={t.isDark ? "dark" : "light"}
-              style={{ ...type.body, color: t.c.ink1, minHeight: 72, height: noteH, paddingHorizontal: 12, paddingVertical: 10, borderRadius: radius.card, borderWidth: 1, borderColor: focus ? t.c.focus : t.c.line2, backgroundColor: t.c.s1, textAlignVertical: "top", ...(Platform.OS === "web" ? ({ outlineStyle: "none" } as object) : null) }}
+              style={{ ...type.body, color: t.c.ink1, minHeight: 72, height: noteH, paddingHorizontal: 12, paddingVertical: 10, borderRadius: radius.card, borderWidth: 1, borderColor: focus ? t.c.accentLine : t.c.line2, backgroundColor: t.c.s1, textAlignVertical: "top", ...(Platform.OS === "web" ? ({ outlineStyle: "none" } as object) : null) }}
             />
           </View>
         ) : null}
         <View style={{ flexDirection: "row", gap: 8 }}>
           {p.sendBackOpen ? (
             <>
-              <Button label="Cancel" align="grow" onPress={() => p.onSendBackOpen(false)} />
-              <Button label={p.sendBackLabel} kind="primary" align="grow" busy={p.sendBusy} onPress={p.onSend} />
+              <Button large label="Cancel" align="grow" onPress={() => p.onSendBackOpen(false)} />
+              <Button large label={p.sendBackLabel} kind="primary" align="grow" busy={p.sendBusy} onPress={p.onSend} />
             </>
           ) : (
             <>
-              <Button label={p.sendBackLabel} align="grow" onPress={() => p.onSendBackOpen(true)} />
-              <Button label={p.acceptLabel} kind="primary" align="grow" disabled={p.text === null} busy={p.acceptBusy} onPress={p.onAccept} />
+              <Button large label={p.sendBackLabel} align="grow" onPress={() => p.onSendBackOpen(true)} />
+              <Button large label={p.acceptLabel} kind="primary" align="grow" disabled={p.text === null} busy={p.acceptBusy} onPress={p.onAccept} />
             </>
           )}
         </View>

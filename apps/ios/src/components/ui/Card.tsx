@@ -1,6 +1,6 @@
-// Ownership: The one card: surface 1, one hairline, radius 12, overflow hidden; a 36 px header row (kind icon in
-// ink 3, title `label` 600, meta right in `caption` ink 3, at most one 30 px icon button) over a hairline; a body with 12 px
-// padding; a 32 px footer; and Details (a 36 px row that opens to key and value lines). A card never nests a card.
+// Ownership: The one card (v7 Graphite+): `bg.2`, one real 1 px line, radius 12, overflow hidden; a 36 px header row (a
+// 14 px kind icon in ink 3, the title in `labelStrong`, grey meta at the right, at most one 30 px icon button) over a line; a body
+// with 12 px padding; a 32 px footer; and Details (a 36 px row that opens to key and value lines). A card never nests a card.
 import { useState, type ReactNode } from "react";
 import { Platform, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import { useTheme } from "../../theme/ThemeProvider";
@@ -28,14 +28,23 @@ export function Card({ children, style, ...rest }: CardProps) {
           borderWidth: 1,
           borderColor: t.c.hairline,
           overflow: "hidden",
-          // The 1 px top light of level 1 (dark only; the token draws it inside the edge).
-          ...(Platform.OS === "web" && t.isDark ? ({ boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.05)" } as object) : null),
+          // A 1 px lift under the card on the dark web build (decoration only; the edge is the real 1 px line).
+          ...(Platform.OS === "web" && t.isDark ? ({ boxShadow: "0 1px 2px rgba(0, 0, 0, 0.18)" } as object) : null),
         },
         style,
       ]}
     >
       {children}
     </View>
+  );
+}
+
+/** A grouped list on a card: rows keep their own 1 px line below; the last one tucks under the card's edge. */
+export function ListCard({ children, style, testID }: { children: ReactNode; style?: StyleProp<ViewStyle>; testID?: string }) {
+  return (
+    <Card testID={testID} style={style}>
+      <View style={{ marginBottom: -1 }}>{children}</View>
+    </Card>
   );
 }
 
@@ -64,8 +73,8 @@ export function CardHeader({ icon, title, meta, right, bare, textHidden }: Heade
   const hidden = textHidden ? ({ "aria-hidden": true } as const) : null;
   return (
     <View style={{ height: size.cardHeader, flexDirection: "row", alignItems: "center", gap: 8, paddingLeft: space.cardPad, paddingRight: right ? 3 : space.cardPad, borderBottomWidth: bare ? 0 : 1, borderBottomColor: t.c.hairline }}>
-      <Icon name={icon} size={16} color={t.c.ink3} />
-      <Txt variant="label" weight={600} numberOfLines={1} style={{ flexShrink: 1 }} {...hidden}>
+      <Icon name={icon} size={14} color={t.c.ink3} />
+      <Txt variant="labelStrong" numberOfLines={1} style={{ flexShrink: 1 }} {...hidden}>
         {title}
       </Txt>
       {meta ? (

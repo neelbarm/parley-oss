@@ -1,6 +1,6 @@
-// Ownership: Points: a point with a lead-in label is a tile (a `line.strong` outline, radius 12, no fill, no shadow,
-// 14/16 padding: the number in `caption` ink 3, the label in the serif 20/24, the rest in `body`); points with no label stay a numbered
-// list in `read`. A tile has no header row, no button, no chevron and no pressed state.
+// Ownership: Points (v7): points with a lead-in label are numbered table rows inside
+// one outer 1 px line — the ordinal in JetBrains Mono ink 4 ("01"), the label in the serif 18/24, the rest in `callout` ink 2 under it, a
+// 1 px line between rows, every point shown. Points with no label stay a numbered list in `read`. A row has no button and no pressed state.
 import type { RBlock } from "@parley/core";
 import { View } from "react-native";
 import { useTheme } from "../../theme/ThemeProvider";
@@ -11,13 +11,19 @@ import { serif } from "./serif";
 
 type PointsBlock = Extract<RBlock, { type: "points" }>;
 
-export function Tile({ number, label, children }: { number?: string; label: string; children?: React.ReactNode }) {
+export function Tile({ number, label, children, first }: { number?: string; label: string; children?: React.ReactNode; first?: boolean }) {
   const t = useTheme();
   return (
-    <View testID="tile" style={{ borderRadius: radius.card, borderWidth: 1, borderColor: t.c.line2, paddingTop: 14, paddingBottom: 16, paddingHorizontal: 16 }}>
-      {number ? <Txt variant="caption" tone="ink3" tabularNums>{number}</Txt> : null}
-      <Txt accessibilityRole="header" style={[serif(20, 24, -0.2), { color: t.c.ink1, marginTop: 2 }]}>{label}</Txt>
-      {children}
+    <View testID="tile" style={{ flexDirection: "row", gap: 12, paddingVertical: 13, paddingHorizontal: 14, borderTopWidth: first ? 0 : 1, borderTopColor: t.c.hairline }}>
+      {number ? (
+        <Txt variant="code" tone="ink4" tabularNums style={{ width: 20, fontSize: 12, lineHeight: 24 }} importantForAccessibility="no">
+          {number.padStart(2, "0")}
+        </Txt>
+      ) : null}
+      <View style={{ flex: 1 }}>
+        <Txt accessibilityRole="header" style={[serif(18, 24, -0.15), { color: t.c.ink1 }]}>{label}</Txt>
+        {children}
+      </View>
     </View>
   );
 }
@@ -27,10 +33,10 @@ export function Points({ block }: { block: PointsBlock }) {
   const tiles = block.items.every((i) => i.label !== undefined);
   if (tiles) {
     return (
-      <View style={{ gap: 10 }}>
+      <View style={{ borderWidth: 1, borderColor: t.c.line2, borderRadius: radius.card, overflow: "hidden", backgroundColor: t.c.s1 }}>
         {block.items.map((it, i) => (
-          <Tile key={i} label={it.label!} {...(block.ordered ? { number: String(i + 1) } : {})}>
-            <SpanText spans={it.spans} capital style={{ marginTop: 4 }} />
+          <Tile key={i} first={i === 0} label={it.label!} {...(block.ordered ? { number: String(i + 1) } : {})}>
+            <SpanText spans={it.spans} capital variant="callout" style={{ marginTop: 2, color: t.c.inkBody }} />
           </Tile>
         ))}
       </View>

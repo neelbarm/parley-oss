@@ -14,8 +14,7 @@ import { ArgumentLines, argumentLinesOf, CUT_SHORT_SENTENCE, requestIsWhole } fr
 import { groupTime } from "../components/room/Messages";
 import { dateline } from "../components/room/TopBar";
 import { Button, TextButton } from "../components/ui/Buttons";
-import { Card } from "../components/ui/Card";
-import { Dot } from "../components/ui/Dot";
+import { Card, ListCard } from "../components/ui/Card";
 import { PressableScale } from "../components/ui/PressableScale";
 import { Txt } from "../components/ui/Txt";
 import { useRoom } from "../data/RoomContext";
@@ -32,7 +31,7 @@ import { questionState } from "../room/questions";
 import { clampSentences, RUNDOWN_MAX_SENTENCES } from "../places/today";
 import { haptics } from "../lib/haptics";
 import { useTheme } from "../theme/ThemeProvider";
-import { hueFor, space } from "../theme/theme";
+import { Avatar } from "../components/ui/Avatar";
 
 /** Opens Main with words in its composer (the owner sends them): the way to ask Instinct for the rundown. */
 export function useAskInMain() {
@@ -51,14 +50,22 @@ export function useAskInMain() {
   );
 }
 
-/** A section label (8.2): `labelStrong` ink 2, a right-aligned `caption` ink 3 note, 6 px above a hairline, 24 above it. */
-export function SectionLabel({ title, note, noteLabel, first, testID }: { title: string; note?: string; noteLabel?: string; first?: boolean; testID?: string }) {
+/** A section label (v7): `labelStrong` ink 3, a right-aligned `caption` ink 3 note, 8 above the grouped card under it, 22 below the last. */
+export function SectionLabel({ title, note, noteLabel, first, count, testID }: { title: string; note?: string; noteLabel?: string; first?: boolean; count?: number; testID?: string }) {
   const t = useTheme();
   return (
-    <View testID={testID} style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", marginTop: first ? 0 : space.sectionGap, paddingBottom: 6, borderBottomWidth: 1, borderBottomColor: t.c.hairline }}>
-      <Txt variant="labelStrong" tone="ink2" accessibilityRole="header">
-        {title}
-      </Txt>
+    <View testID={testID} style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: first ? 0 : 22, marginBottom: 8, paddingHorizontal: 2 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        <Txt variant="labelStrong" tone="ink3" accessibilityRole="header">
+          {title}
+        </Txt>
+        {count ? (
+          // The count pill (indigo tint); the rows themselves are the count a screen reader hears.
+          <View aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ minWidth: 18, height: 18, paddingHorizontal: 5, borderRadius: 9, alignItems: "center", justifyContent: "center", backgroundColor: t.c.accentTint }}>
+            <Txt variant="micro" color={t.c.accent} tabularNums>{String(count)}</Txt>
+          </View>
+        ) : null}
+      </View>
       {note ? (
         <Txt variant="caption" tone="ink3" tabularNums accessibilityLabel={noteLabel}>
           {note}
@@ -80,30 +87,30 @@ function Rundown() {
   const lead = parts.slice(0, 2).join("");
   const rest = parts.slice(2).join("");
   return (
-    <View testID="rundown" style={{ marginTop: 18 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20 }}>
-        <Dot color={hueFor(t, "instinct")} />
-        <Txt variant="label" weight={600}>
-          Instinct
-        </Txt>
-        <Txt variant="label" weight={400} tone="ink3">
+    <Card testID="rundown" style={{ marginTop: 16 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 7, height: 36, paddingHorizontal: 12, borderBottomWidth: 1, borderBottomColor: t.c.hairline }}>
+        <Avatar handle={"instinct"} px={18} />
+        <Txt variant="labelStrong">Instinct</Txt>
+        <Txt variant="caption" tone="ink3" numberOfLines={1} style={{ flex: 1 }}>
           {`the rundown, ${groupTime(rundown.createdAt)}`}
         </Txt>
       </View>
-      <Txt testID="rundown-slip" variant="lede" accessibilityLabel={text} style={{ marginTop: 6 }}>
-        {lead}
-        {rest ? (
-          <Txt variant="lede" tone="ink2">
-            {rest}
-          </Txt>
+      <View style={{ padding: 12, paddingTop: 11 }}>
+        <Txt testID="rundown-slip" variant="lede" accessibilityLabel={text} style={{ letterSpacing: -0.24 }}>
+          {lead}
+          {rest ? (
+            <Txt variant="lede" tone="ink3">
+              {rest}
+            </Txt>
+          ) : null}
+        </Txt>
+        {today.hasBrief && today.briefId ? (
+          <View style={{ marginTop: 12 }}>
+            <Button small icon="arrow-up-right" label="Open the brief" onPress={() => router.push({ pathname: "/artifact/[id]", params: { id: today.briefId! } })} />
+          </View>
         ) : null}
-      </Txt>
-      {today.hasBrief && today.briefId ? (
-        <View style={{ marginTop: 10 }}>
-          <Button small kind="ghost" icon="arrow-up-right" label="Open the brief" onPress={() => router.push({ pathname: "/artifact/[id]", params: { id: today.briefId! } })} />
-        </View>
-      ) : null}
-    </View>
+      </View>
+    </Card>
   );
 }
 
@@ -165,9 +172,9 @@ function NeedItem({ row, open, onToggle }: { row: NeedRow; open: boolean; onTogg
   return (
     <View testID={`need-${row.id}`} style={{ borderBottomWidth: 1, borderBottomColor: t.c.hairline }}>
       {/* The whole row is the target (8.4): it opens in place and the chevron turns. */}
-      <PressableScale accessibilityRole="button" accessibilityLabel={row.sentence} accessibilityState={{ expanded: open }} onPress={onToggle} minHit={44} pressedStyle={{ backgroundColor: t.c.pressed }} style={{ flexDirection: "row", gap: 10, paddingVertical: 10 }}>
-        <View style={{ marginTop: 8 }}>
-          <Dot color={hueFor(t, row.agent)} />
+      <PressableScale accessibilityRole="button" accessibilityLabel={row.sentence} accessibilityState={{ expanded: open }} onPress={onToggle} minHit={44} pressedStyle={{ backgroundColor: t.c.pressed }} style={{ flexDirection: "row", gap: 10, paddingVertical: 11, paddingHorizontal: 12 }}>
+        <View style={{ marginTop: 0 }}>
+          <Avatar handle={row.agent} />
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
           <Sentence text={row.sentence} agent={row.agent} />
@@ -180,7 +187,7 @@ function NeedItem({ row, open, onToggle }: { row: NeedRow; open: boolean; onTogg
         </View>
       </PressableScale>
       {open ? (
-        <View style={{ paddingLeft: 17, paddingBottom: 12, gap: 8 }}>
+        <View style={{ paddingLeft: 44, paddingRight: 12, paddingBottom: 12, gap: 8 }}>
           {row.kind === "tool" ? (
             <>
               <Card style={{ borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 }}>
@@ -242,8 +249,8 @@ function TaskNeedItem({ row, open, onToggle }: { row: TaskNeedingRow; open: bool
               : [{ label: "Continue", primary: true, busy: busyOf("continue"), run: () => doAct("continue") }, { label: "Open the task", run: () => go() }];
   return (
     <View testID={`need-task-${row.taskId}`} style={{ borderBottomWidth: 1, borderBottomColor: t.c.hairline }}>
-      <PressableScale accessibilityRole="button" accessibilityLabel={row.sentence} accessibilityState={{ expanded: open }} onPress={onToggle} minHit={44} pressedStyle={{ backgroundColor: t.c.pressed }} style={{ flexDirection: "row", alignItems: "flex-start", gap: 10, paddingVertical: 12 }}>
-        <View style={{ marginTop: lead ? 8 : 3, width: 7, alignItems: "center" }}>{lead ? <Dot color={hueFor(t, lead)} /> : <Icon name="task" size={16} color={t.c.ink3} />}</View>
+      <PressableScale accessibilityRole="button" accessibilityLabel={row.sentence} accessibilityState={{ expanded: open }} onPress={onToggle} minHit={44} pressedStyle={{ backgroundColor: t.c.pressed }} style={{ flexDirection: "row", alignItems: "flex-start", gap: 10, paddingVertical: 11, paddingHorizontal: 12 }}>
+        <View style={{ width: 22, alignItems: "center" }}>{lead ? <Avatar handle={lead} /> : <Icon name="task" size={16} color={t.c.ink3} />}</View>
         <View style={{ flex: 1, minWidth: 0 }}>
           <Sentence text={row.sentence} agent={lead ?? ""} />
           <Txt variant="label" weight={400} tone="ink3">
@@ -255,7 +262,7 @@ function TaskNeedItem({ row, open, onToggle }: { row: TaskNeedingRow; open: bool
         </View>
       </PressableScale>
       {open ? (
-        <View style={{ paddingLeft: 17, paddingBottom: 12, flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+        <View style={{ paddingLeft: 44, paddingRight: 12, paddingBottom: 12, flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           {buttons.map((b) => (
             <Button key={b.label} small kind={b.primary ? "primary" : "secondary"} label={b.label} busy={Boolean(b.busy)} onPress={b.run} />
           ))}
@@ -277,7 +284,8 @@ function NeedsYou() {
   const shown = all ? rows : rows.slice(0, NEEDS_SHOWN);
   return (
     <View testID="needs-you">
-      <SectionLabel title="Needs you" note="waiting on your word" />
+      <SectionLabel title="Needs you" note="waiting on your word" count={rows.length} />
+      <ListCard>
       {shown.map((r) =>
         r.task ? (
           <TaskNeedItem key={r.key} row={r.task} open={openId === r.key} onToggle={() => setOpenId((o) => (o === r.key ? null : r.key))} />
@@ -286,10 +294,11 @@ function NeedsYou() {
         ),
       )}
       {rows.length > NEEDS_SHOWN && !all ? (
-        <View style={{ height: 44, justifyContent: "center", paddingLeft: 17 }}>
+        <View style={{ height: 44, justifyContent: "center", paddingLeft: 44 }}>
           <TextButton quiet label={`Show all ${rows.length}`} onPress={() => setAll(true)} />
         </View>
       ) : null}
+      </ListCard>
     </View>
   );
 }
@@ -303,8 +312,8 @@ function Box({ done, label, onPress }: { done: boolean; label: string; onPress: 
       accessibilityState={{ checked: done }}
       onPress={onPress}
       minHit={44}
-      visualSize={{ width: 20, height: 20 }}
-      style={{ width: 20, height: 20, borderRadius: 10, alignItems: "center", justifyContent: "center", ...(done ? { backgroundColor: t.c.ink3 } : { borderWidth: 1.5, borderColor: t.c.line2 }) }}
+      visualSize={{ width: 18, height: 18 }}
+      style={{ width: 18, height: 18, borderRadius: 6, alignItems: "center", justifyContent: "center", ...(done ? { backgroundColor: t.c.ink3 } : { borderWidth: 1.5, borderColor: t.c.line3 }) }}
     >
       {done ? <Icon name="check" size={12} color={t.c.ground} stroke={2.2} /> : null}
     </PressableScale>
@@ -320,25 +329,27 @@ function DueToday() {
   return (
     <View testID="due-today">
       <SectionLabel title="Due today" note={total > 0 ? `${total - open} of ${total}` : undefined} noteLabel={total > 0 ? `${total - open} of ${total} done` : undefined} />
+      <ListCard>
       <View accessibilityRole="list">
         {total === 0 ? (
-          <Txt testID="nothing-due" variant="callout" tone="ink3" style={{ paddingTop: 10 }}>
+          <Txt testID="nothing-due" variant="callout" tone="ink3" style={{ paddingVertical: 12, paddingHorizontal: 12, borderBottomWidth: 1, borderBottomColor: t.c.hairline }}>
             {COPY.places.empty.todayNothingDue}
           </Txt>
         ) : (
           today.due.map((row) => (
-            <View key={row.id} testID={`due-${row.id}`} style={{ height: 44, flexDirection: "row", alignItems: "center", gap: 12, borderBottomWidth: 1, borderBottomColor: t.c.hairline }}>
+            <View key={row.id} testID={`due-${row.id}`} style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 12, borderBottomWidth: 1, borderBottomColor: t.c.hairline }}>
               <Box done={row.done} label={row.text} onPress={() => { haptics.selection(); today.tick(row.id, !row.done); }} />
               <Txt variant="body" tone={row.done ? "ink3" : "ink1"} numberOfLines={1} style={{ flex: 1 }}>
                 {row.text}
               </Txt>
-              <Txt variant="caption" tone="ink3" tabularNums>
+              <Txt variant="caption" tone="ink4" tabularNums>
                 {row.done ? "done" : "today"}
               </Txt>
             </View>
           ))
         )}
       </View>
+      </ListCard>
     </View>
   );
 }
@@ -371,12 +382,14 @@ export function TodayScreen() {
       {/* No desk has a keeper yet: one quiet line instead of three "Nobody keeps…" rows (8.4). */}
       <View testID="desks">
         <SectionLabel title="Desks" />
-        <PressableScale accessibilityRole="button" accessibilityLabel="Desks are off. Set them up in Agents." onPress={() => router.navigate("/agents")} minHit={44} style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 10 }}>
-          <Txt variant="callout" tone="ink3" style={{ flex: 1 }}>
-            Desks are off. Set them up in Agents.
-          </Txt>
-          <Icon name="chevron-right" size={16} color={t.c.ink3} />
-        </PressableScale>
+        <Card>
+          <PressableScale accessibilityRole="button" accessibilityLabel="Desks are off. Set them up in Agents." onPress={() => router.navigate("/agents")} minHit={44} pressedStyle={{ backgroundColor: t.c.pressed }} style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12 }}>
+            <Txt variant="callout" tone="ink3" style={{ flex: 1 }}>
+              Desks are off. Set them up in Agents.
+            </Txt>
+            <Icon name="chevron-right" size={16} color={t.c.ink3} />
+          </PressableScale>
+        </Card>
       </View>
     </PlacePage>
   );

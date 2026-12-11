@@ -16,7 +16,6 @@ import { useTodayBriefId } from "../data/todayData";
 import { useTaskList, useTasksEnabled } from "../data/tasks/TasksContext";
 import { newTaskHref, taskHref } from "../room/taskHref";
 import { AppMenu } from "../components/ui/AppMenu";
-import { Dot } from "../components/ui/Dot";
 import { PressableScale } from "../components/ui/PressableScale";
 import { Segments } from "../components/ui/Segment";
 import { TextButton } from "../components/ui/Buttons";
@@ -27,9 +26,10 @@ import { useRooms } from "../data/RoomsContext";
 import { roomStamp, applyShelfFilter, KIND_SEGMENTS, NO_FILTER, type KindSegment, type ShelfFilter, type ShelfItem } from "../places/shelf";
 import { haptics } from "../lib/haptics";
 import { useTheme } from "../theme/ThemeProvider";
-import { hueFor, radius, type } from "../theme/theme";
+import { radius, type } from "../theme/theme";
 import { fontFamily } from "../theme/fonts";
 import { useAskInMain } from "./TodayScreen";
+import { Avatar } from "../components/ui/Avatar";
 
 const AGENTS: readonly ParticipantHandle[] = ["muse", "instinct", "duet", "dots", "host"];
 
@@ -52,7 +52,7 @@ function AgentFilter({ agent, onPick }: { agent: ParticipantHandle | null; onPic
           visualSize={{ width: 32, height: 32 }}
           style={{ width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: agent === k ? t.c.selected : "transparent", opacity: agent === null || agent === k ? 1 : 0.4 }}
         >
-          <Dot color={hueFor(t, k)} />
+          <Avatar handle={k} px={18} />
         </PressableScale>
       ))}
     </View>

@@ -174,10 +174,10 @@ describe("reaction capsules", () => {
     expect(wordsUnder(screen.getByTestId("reaction-capsules") as unknown as Node).filter((w) => /\d/.test(w))).toEqual([]);
   });
 
-  it("hang 8 below the message, indented 15 for an agent, a 26 high chip inside a 44 hit area", async () => {
+  it("hang 8 below the message, indented 32 for an agent (v7 text column), a 26 high chip inside a 44 hit area", async () => {
     await renderGroups([msg({ id: "a", author: "instinct", text: "Fly Tuesday.", glyphs: [glyphs[1]!] }), msg({ id: "o", seq: 2, author: "owner", text: "Good.", glyphs: [glyphs[2]!], createdAt: NOW + 600_000 })]);
     const rows = screen.getAllByTestId("reaction-capsules").map((r) => StyleSheet.flatten(r.props.style));
-    expect(rows[0]).toMatchObject({ marginTop: 8, marginLeft: 15, alignSelf: "flex-start" });
+    expect(rows[0]).toMatchObject({ marginTop: 8, marginLeft: 32, alignSelf: "flex-start" });
     expect(rows[1]).toMatchObject({ marginTop: 8, alignSelf: "flex-end" });
     const cap = screen.getByTestId("capsule-yes");
     expect(StyleSheet.flatten(cap.props.style).height).toBe(26);

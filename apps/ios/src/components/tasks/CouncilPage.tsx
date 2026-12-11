@@ -34,6 +34,7 @@ import { Button, TextButton } from "../ui/Buttons";
 import { Dot } from "../ui/Dot";
 import { Txt } from "../ui/Txt";
 import { BudgetMeter } from "./TaskParts";
+import { Avatar } from "../ui/Avatar";
 
 const ROUND_WHAT: Record<TaskCouncilPhase, string> = {
   1: "Each answers alone, without seeing the others' answers.",
@@ -131,7 +132,7 @@ function AnswerBlock({ answer, basis, canMark, busy, onMark }: { answer: Answer;
   return (
     <View testID={`answer-${answer.n}`} style={{ gap: 6, paddingTop: 10 }}>
       <View testID={`answer-head-${answer.n}`} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Dot color={hueFor(t, answer.actor)} px={7} />
+        <Avatar handle={answer.actor} px={18} />
         <Txt variant="labelStrong">{name}</Txt>
         <Txt variant="caption" tone="ink3" tabularNums>
           {formatClock(answer.at)}
@@ -336,7 +337,7 @@ export function CouncilPicks({ task, log, thread, onBasis, canMark, busy }: { ta
       {picks.filter((x) => !x.absent).map((x: RoundPick) => (
         <View key={x.handle} testID={`pick-${x.handle}`} style={{ gap: 4, paddingTop: 10 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            <Dot color={hueFor(t, x.handle)} px={7} />
+            <Avatar handle={x.handle} px={18} />
             <Txt variant="labelStrong">{nameOf(x.handle)}</Txt>
             {x.at ? (
               <Txt variant="caption" tone="ink3" tabularNums>

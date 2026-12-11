@@ -9,7 +9,7 @@ import { FactChips, FigureBand, type BandFigure } from "./FigureBand";
 import { Ledger } from "./Ledger";
 import { Points } from "./Points";
 import { Spans } from "./Spans";
-import { arrange, countWords, creditName, darkHeroVars, headedSections, sectionId, type Credited } from "./reportModel";
+import { arrange, countWords, creditName, headedSections, sectionId, type Credited } from "./reportModel";
 
 export type ReportLayout = "narrow" | "panel" | "full";
 export type ByLine = { handle: string; name: string };
@@ -17,7 +17,7 @@ export type ByLine = { handle: string; name: string };
 const P = TASK_COPY.present;
 const QUOTED = TASK_COPY.result.quotedLine;
 
-/** The hero: one dark surface in both themes. `mini` is the thumbnail's copy of it (no heading level, no live regions). */
+/** The hero: the v7 graphite gradient in dark, a soft grey-to-white wash in light. `mini` is the thumbnail's copy of it (no heading level, no live regions). */
 export function ReportHero({
   by,
   status,
@@ -38,7 +38,7 @@ export function ReportHero({
 }) {
   const Title = mini ? "p" : "h1";
   return (
-    <header className="rd-hero" style={darkHeroVars()}>
+    <header className="rd-hero">
       <p className="rd-by">
         <Dot handle={by.handle} />
         <b>{by.name}</b>

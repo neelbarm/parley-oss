@@ -15,7 +15,6 @@ import { Icon } from "../components/icons/Icon";
 import { EmptyState } from "../components/places/EmptyState";
 import { PlacePage, RoundButton } from "../components/places/PlacePage";
 import { Badge } from "../components/ui/Badge";
-import { Dot } from "../components/ui/Dot";
 import { IconButton } from "../components/ui/Buttons";
 import { PressableScale } from "../components/ui/PressableScale";
 import { Txt } from "../components/ui/Txt";
@@ -30,27 +29,26 @@ import { formatStamp } from "../lib/format";
 import { haptics } from "../lib/haptics";
 import { fontFamily } from "../theme/fonts";
 import { useTheme } from "../theme/ThemeProvider";
-import { hueFor, radius, type } from "../theme/theme";
+import { radius, size, type } from "../theme/theme";
 
-function MemberDots({ room }: { room: RoomSummary }) {
+/** The room's tile: a neutral 38 px square with a `#` glyph, never an agent's letter. */
+function RoomTile() {
   const t = useTheme();
-  const keys = room.members;
-  const more = 0;
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      {keys.map((k) => (
-        <Dot key={k} color={hueFor(t, k)} px={6} />
-      ))}
-      {more ? (
-        <Txt variant="caption" tone="ink3" tabularNums>
-          {`+${more}`}
-        </Txt>
-      ) : null}
+    <View
+      {...{ "aria-hidden": true }}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={{ width: size.roomTile, height: size.roomTile, borderRadius: 10, backgroundColor: t.c.s2, borderWidth: 1, borderColor: t.c.hairline, alignItems: "center", justifyContent: "center" }}
+    >
+      <Txt variant="headline" weight={500} color={t.c.ink3} maxFontSizeMultiplier={1} style={{ fontSize: 17, lineHeight: 20 }}>
+        #
+      </Txt>
     </View>
   );
 }
 
-function RoomRow({ room, editing, first, last, onOpen, onMove }: { room: RoomSummary; editing: boolean; first: boolean; last: boolean; onOpen: () => void; onMove: (d: -1 | 1) => void }) {
+function RoomRow({ room, editing, first, last, lastRow, onOpen, onMove }: { room: RoomSummary; editing: boolean; first: boolean; last: boolean; /** The card's last row draws no line under it. */ lastRow: boolean; onOpen: () => void; onMove: (d: -1 | 1) => void }) {
   const t = useTheme();
   const p = roomPreview(room);
   const unread = unreadText(room);
@@ -58,61 +56,61 @@ function RoomRow({ room, editing, first, last, onOpen, onMove }: { room: RoomSum
   const members = room.members.map((m) => PARTICIPANT_DEFAULTS[m].displayName).join(", ");
   const label = [room.name, unreadA11y(room), p.aside ? `Aside: ${p.text}` : who ? `${who}: ${p.text}` : p.text, `With ${members}`].filter(Boolean).join(". ");
   const body = (
-    <View style={{ flex: 1, minWidth: 0 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Txt variant="bodyStrong" numberOfLines={1} style={{ flexShrink: 1 }}>
-          {room.name}
-        </Txt>
-        <MemberDots room={room} />
-        {room.lastMessage ? (
-          <Txt variant="caption" tone={unread ? "ink1" : "ink3"} tabularNums style={{ marginLeft: "auto" }}>
-            {formatStamp(room.lastMessage.createdAt)}
+    <View style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 12 }}>
+      <RoomTile />
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <Txt variant="bodyStrong" numberOfLines={1} style={{ flexShrink: 1, letterSpacing: -0.2 }}>
+            {room.name}
           </Txt>
-        ) : null}
-      </View>
-      <View style={{ flexDirection: "row", gap: 12, marginTop: 2, alignItems: "flex-start" }}>
-        {p.aside ? (
-          // An aside marks itself in the preview (14.1): the lock, the word and then the text on one line. It never raises the unread count.
-          <View style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 6 }} testID="preview-aside">
-            <Icon name="lock" size={14} color={t.c.ink2} />
-            <Txt variant="callout" weight={600} tone="ink2">
-              Aside
-            </Txt>
-            <Txt variant="callout" tone="ink2" numberOfLines={1} style={{ flex: 1 }}>
-              {p.text}
-            </Txt>
-          </View>
-        ) : (
-        <Txt variant="callout" tone={p.paused ? "ink3" : "ink2"} numberOfLines={2} style={{ flex: 1 }}>
-          {who && !p.paused ? (
-            <Txt variant="callout" weight={500} tone="body">
-              {`${who} `}
+          {room.lastMessage ? (
+            <Txt variant="caption" tone={unread ? "ink2" : "ink4"} tabularNums style={{ marginLeft: "auto", fontSize: 11.5 }}>
+              {formatStamp(room.lastMessage.createdAt)}
             </Txt>
           ) : null}
-          <Txt variant="callout" tone={p.paused ? "ink3" : "ink2"}>{p.text}</Txt>
-        </Txt>
-        )}
-        {unread ? (
-          <View style={{ marginTop: 1 }}>
-            <Badge count={room.unreadCount} label={`${unread} unread`} testID="unread-count" />
-          </View>
-        ) : null}
+        </View>
+        <View style={{ flexDirection: "row", gap: 10, marginTop: 2, alignItems: "center" }}>
+          {p.aside ? (
+            // An aside marks itself in the preview (14.1): the lock, the word and then the text on one line. It never raises the unread count.
+            <View style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 6 }} testID="preview-aside">
+              <Icon name="lock" size={13} color={t.c.ink3} />
+              <Txt variant="callout" weight={500} tone="ink2" style={{ fontSize: 13.5 }}>
+                Aside
+              </Txt>
+              <Txt variant="callout" tone="ink3" numberOfLines={1} style={{ flex: 1, fontSize: 13.5 }}>
+                {p.text}
+              </Txt>
+            </View>
+          ) : (
+            <Txt variant="callout" tone="ink3" numberOfLines={1} style={{ flex: 1, fontSize: 13.5 }}>
+              {who && !p.paused ? (
+                <Txt variant="callout" weight={500} tone="ink2" style={{ fontSize: 13.5 }}>
+                  {`${who} `}
+                </Txt>
+              ) : null}
+              <Txt variant="callout" tone={p.paused ? "ink4" : "ink3"} style={{ fontSize: 13.5 }}>
+                {p.text}
+              </Txt>
+            </Txt>
+          )}
+          {unread ? <Badge count={room.unreadCount} label={`${unread} unread`} testID="unread-count" /> : null}
+        </View>
       </View>
     </View>
   );
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 10, borderBottomWidth: last ? 0 : 1, borderBottomColor: t.c.hairline }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 10, borderBottomWidth: lastRow ? 0 : 1, borderBottomColor: t.c.hairline }}>
       {editing ? (
-        <View accessible accessibilityLabel={label} style={{ flex: 1, paddingVertical: 12 }}>
+        <View accessible accessibilityLabel={label} style={{ flex: 1, minHeight: 62, paddingVertical: 11, paddingLeft: 12, paddingRight: 12, justifyContent: "center" }}>
           {body}
         </View>
       ) : (
-        <PressableScale accessibilityRole="button" accessibilityLabel={label} accessibilityHint="Opens the room" onPress={onOpen} minHit={44} pressedStyle={{ backgroundColor: t.c.pressed }} style={{ flex: 1, paddingVertical: 12 }}>
+        <PressableScale accessibilityRole="button" accessibilityLabel={label} accessibilityHint="Opens the room" onPress={onOpen} minHit={44} pressedStyle={{ backgroundColor: t.c.pressed }} style={{ flex: 1, minHeight: 62, paddingVertical: 11, paddingHorizontal: 12, justifyContent: "center" }}>
           {body}
         </PressableScale>
       )}
       {editing && !isMain(room) ? (
-        <View style={{ flexDirection: "row" }}>
+        <View style={{ flexDirection: "row", paddingRight: 4 }}>
           <IconButton icon="arrow-up" label={`Move ${room.name} up`} disabled={first} iconSize={18} onPress={() => onMove(-1)} />
           <IconButton icon="arrow-down" label={`Move ${room.name} down`} disabled={last} iconSize={18} onPress={() => onMove(1)} />
         </View>
@@ -168,8 +166,8 @@ export function RoomListScreen() {
         }
         above={
           empty ? null : (
-            <View style={{ marginTop: 12, flexDirection: "row", alignItems: "center", gap: 8, height: 36, paddingHorizontal: 10, borderRadius: radius.button, backgroundColor: t.c.s1, borderWidth: 1, borderColor: t.c.hairline }}>
-              <Icon name="search" size={18} color={t.c.ink3} />
+            <View style={{ marginTop: 14, flexDirection: "row", alignItems: "center", gap: 8, height: 36, paddingHorizontal: 10, borderRadius: 10, backgroundColor: t.c.s1, borderWidth: 1, borderColor: t.c.hairline }}>
+              <Icon name="search" size={17} color={t.c.ink4} />
               <TextInput
                 testID="rooms-find"
                 value={q}
@@ -188,9 +186,9 @@ export function RoomListScreen() {
         {empty ? (
           <EmptyState testID="empty-chats" title={COPY.places.empty.chats.title} sentence={COPY.places.empty.chats.sentence} action={COPY.places.empty.chats.action} onAction={() => router.push("/invite")} />
         ) : (
-          <View style={{ marginTop: 10 }}>
-            <View accessibilityRole="list">
-              {list.map((r) => (
+          <View style={{ marginTop: 14 }}>
+            <View accessibilityRole="list" style={list.length ? { backgroundColor: t.c.s1, borderRadius: radius.card, borderWidth: 1, borderColor: t.c.hairline, overflow: "hidden" } : null}>
+              {list.map((r, i) => (
                 <RoomRow
                   key={r.id}
                   room={r}
@@ -198,6 +196,7 @@ export function RoomListScreen() {
                   // Main is first and fixed: the room under it cannot move up past it.
                   first={all.indexOf(r) <= 1}
                   last={false}
+                  lastRow={i === list.length - 1}
                   onOpen={() => open(r)}
                   onMove={(d) => move(r, d)}
                 />
@@ -213,7 +212,7 @@ export function RoomListScreen() {
                 accessibilityLabel={`Archived, ${rooms.archived.length} ${rooms.archived.length === 1 ? "room" : "rooms"}`}
                 onPress={() => router.push("/archived")}
                 minHit={44}
-                style={{ height: 48, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}
+                style={{ height: 48, marginTop: 8, paddingHorizontal: 4, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}
               >
                 <Txt variant="body" tone="ink3">
                   Archived

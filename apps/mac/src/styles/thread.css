@@ -1,6 +1,6 @@
-/* Ownership: the room thread. One 720 px column centred in the main pane. Agents are flat rows
-   (7 px dot, name, time, text on the ground); the owner is the one bubble on the right. Cards (question, approval, artifact) style themselves;
-   this sheet only places them at the text indent. */
+/* Ownership: the room thread (v7 "Graphite+"). One 720 px column centred in the panel.
+   Agents are rows with a 22 px avatar tile, then name and time, then the text on a 32 px indent; the owner's message is the one filled
+   block (#17181C, radius 12, no edge) with its text on that same indent. Cards hang on the indent. */
 
 /* ---------- Column and list ---------- */
 .thread-wrap {
@@ -9,13 +9,13 @@
 }
 .thread-scroll { height: 100%; }
 .thread-scroll:focus-visible { outline: 2px solid var(--v6-color-line-focus); outline-offset: -2px; }
-.thread-top-pad { min-height: 12px; display: flex; justify-content: center; }
+.thread-top-pad { min-height: 16px; display: flex; justify-content: center; }
 .older-loader { padding: 12px 0 0; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ink-3); }
 .thread-bottom-pad { height: 4px; }
 
 /* Every list item is one row of the 720 column (768 with the 24 gutters). Rows sit 20 apart; the lines that belong to the row
    above (read line, outcome line, a stacked send) sit 6 under it. */
-.row-host { width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin: 0 auto; padding: 20px var(--gutter) 0; }
+.row-host { width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin: 0 auto; padding: 18px var(--gutter) 0; }
 .row-host[data-kind="readline"],
 .row-host[data-kind="notice"],
 .row-host[data-tight="true"] { padding-top: 6px; }
@@ -30,12 +30,12 @@ html[data-shots] .thread-content > * > *:has([data-demo-hover]) { contain: layou
 .thread-content > * > *.has-overlay { contain: layout style !important; z-index: 6 !important; }
 
 .row { position: relative; }
-[data-thread-group="true"]:focus-visible { outline: 2px solid var(--v6-color-line-focus); outline-offset: 2px; border-radius: 8px; }
+[data-thread-group="true"]:focus-visible { outline: 1.5px solid var(--v6-color-line-focus); outline-offset: 2px; border-radius: 9px; }
 
 /* ---------- An agent's message (6.2) ---------- */
-.row-agent { z-index: 0; }
+.row-agent { z-index: 0; padding-left: 32px; }
 .row-agent::before {
-  content: ""; position: absolute; inset: -8px -12px; border-radius: 8px;
+  content: ""; position: absolute; inset: -6px -8px; border-radius: 9px;
   background: transparent; pointer-events: none; z-index: -1;
   transition: background-color var(--dur-fast) var(--ease-out);
 }
@@ -43,15 +43,17 @@ html[data-shots] .thread-content > * > *:has([data-demo-hover]) { contain: layou
 html[data-shots] .row-agent[data-demo-hover]::before { background: var(--hover); } /* data-demo-hover: shots only (hover cannot be scripted) */
 .row-floor::before { display: none; }
 
-.msg-head { display: flex; align-items: center; gap: 8px; height: 18px; margin-bottom: 2px; min-width: 0; }
-.msg-name { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0; color: var(--ink-1); white-space: nowrap; }
-.msg-time, .floor-note { font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.msg-head { display: flex; align-items: center; gap: 8px; height: 20px; margin-bottom: 1px; min-width: 0; }
+/* The avatar sits in the 32 px gutter to the left of the name and the text. */
+.row-agent .msg-head > .dot { position: absolute; left: 0; top: -1px; }
+.msg-name { font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0; color: var(--ink-1); white-space: nowrap; }
+.msg-time, .floor-note { font-size: 11.5px; line-height: 14px; letter-spacing: 0; color: var(--ink-4); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .msg-item { position: relative; }
 .msg-block + .msg-block { margin-top: 6px; }
 .msg-text.is-agent {
-  position: relative; margin-left: 15px;
-  font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-body);
+  position: relative; margin-left: 0;
+  font-size: 13.5px; line-height: 20px; letter-spacing: -0.011em; color: var(--ink-body);
   overflow-wrap: anywhere; text-wrap: pretty;
 }
 .msg-text.is-agent::before {
@@ -60,7 +62,7 @@ html[data-shots] .row-agent[data-demo-hover]::before { background: var(--hover);
 }
 .msg-text.is-agent.is-flash::before { background: var(--selected); }
 .agent-text.plain { margin: 0; white-space: pre-wrap; }
-.msg-text.is-clamped .msg-body { max-height: calc(18 * 21px); overflow: hidden; }
+.msg-text.is-clamped .msg-body { max-height: calc(18 * 20px); overflow: hidden; }
 .show-all { display: block; margin-top: 4px; }
 
 /* Streaming (6.2, 3.8): a 2 x 16 caret in ink 2 after the last word, blinking at 1200 ms; solid under Reduce Motion. */
@@ -73,21 +75,31 @@ html[data-shots] .row-agent[data-demo-hover]::before { background: var(--hover);
 .msg-text.is-streaming .md > :last-child:has(> :is(p, li, h1, h2, h3, h4):last-child)::after { content: none; }
 @keyframes caret-blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
 
-/* ---------- The owner's message: the one bubble (6.1) ---------- */
-.row-owner { display: flex; flex-direction: column; align-items: flex-end; }
-.msg-group.is-owner { display: flex; flex-direction: column; align-items: flex-end; width: 100%; }
-.msg-group.is-owner .msg-block { display: flex; flex-direction: column; align-items: flex-end; width: 100%; }
-.msg-item.is-owner { display: flex; flex-direction: column; align-items: flex-end; width: 100%; }
-.msg-wrap.is-owner { position: relative; width: fit-content; max-width: min(520px, 100%); }
+/* ---------- The owner's message: the one filled message. #17181C, radius 12, no edge, its text on the agents' 32 px
+   indent; a neutral "Y" tile in the gutter, drawn by CSS (no new words). ---------- */
+.row-owner { display: flex; flex-direction: column; align-items: stretch; }
+.msg-group.is-owner { display: flex; flex-direction: column; align-items: stretch; width: 100%; }
+.msg-group.is-owner .msg-block { display: flex; flex-direction: column; align-items: stretch; width: 100%; }
+.msg-item.is-owner { display: flex; flex-direction: column; align-items: stretch; width: 100%; }
+.msg-wrap.is-owner { position: relative; width: auto; max-width: none; margin: 0 -10px; }
 .msg-text.is-owner {
-  background: var(--s2); box-shadow: inset 0 0 0 1px var(--hair);
-  border-radius: 12px 12px 4px 12px; padding: 6px 12px;
-  font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-1);
+  position: relative;
+  background: var(--v7-own); box-shadow: none;
+  border-radius: var(--r-card); padding: 9px 14px 10px 42px; min-height: 40px;
+  font-size: 13.5px; line-height: 20px; letter-spacing: -0.011em; color: var(--ink-1);
   overflow-wrap: anywhere; transition: opacity var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
 }
+.msg-text.is-owner::before {
+  content: "Y";
+  content: "Y" / ""; position: absolute; left: 10px; top: 9px;
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px;
+  background: var(--v7-tile); box-shadow: inset 0 0 0 1px var(--strong);
+  font-size: 12px; line-height: 1; font-weight: 600; color: var(--v7-tile-ink);
+}
+.msg-group.is-owner .msg-block + .msg-block .msg-text.is-owner::before { content: none; }
 .msg-text.is-owner .msg-body { white-space: pre-wrap; }
 .msg-text.is-owner.is-flash { background-image: linear-gradient(var(--selected), var(--selected)); }
-.msg-text.is-owner .show-all { margin-left: auto; }
+.msg-text.is-owner .show-all { margin-left: 0; }
 
 /* Delivery: sending and queued at 0.6; failed at full strength with the line under it. */
 .bubble.is-sending, .bubble.is-queued { opacity: 0.6; }
@@ -112,7 +124,7 @@ html[data-shots] .row-agent[data-demo-hover]::before { background: var(--hover);
 }
 .msg-item.is-lead .row-actions, .msg-item.is-lead .row-actions-slot { top: -40px; }
 /* The owner's bar sits on the bubble's top-left corner, overlapping only the rounded corner, so it never covers the owner's first words. */
-.msg-wrap.is-owner .row-actions, .msg-wrap.is-owner .row-actions-slot { top: -20px; right: calc(100% - 8px); left: auto; transform-origin: top right; }
+.msg-wrap.is-owner .row-actions, .msg-wrap.is-owner .row-actions-slot { top: -18px; right: 8px; left: auto; transform-origin: top right; }
 .row-actions-slot.is-card { top: -20px; right: -4px; left: auto; }
 .msg-item:hover .row-actions,
 .msg-item:focus-within .row-actions,
@@ -141,13 +153,14 @@ html[data-shots] .row-agent[data-demo-hover] .msg-item.is-lead .row-actions {
   font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap;
   transition: opacity var(--dur-fast) var(--ease-out);
 }
-.msg-wrap.is-owner .hover-time { right: calc(100% + 86px); } /* to the left of the owner's three-button bar */
+.msg-wrap.is-owner .hover-time { right: 100px; top: -10px; } /* to the left of the owner's three-button bar */
 .msg-wrap.is-agent .hover-time { right: 146px; }
 .hover-time::before { content: attr(data-time); }
 .msg-item:hover .hover-time { opacity: 1; }
 
 /* ---------- Mentions, inline code, links (6.4) ---------- */
-.mention-token { font-weight: 600; color: var(--ink-1); }
+/* Mentions (v7): an accent-tint chip, radius 4. */
+.mention-token { font-weight: 500; color: var(--accent-text); background: var(--accent-tint); border-radius: 4px; padding: 0 3px; margin: 0 -1px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .mention-token:hover { text-decoration: underline; text-underline-offset: 3px; }
 .inline-code, .md :not(pre) > code {
   font-family: var(--font-mono); font-size: 12px; line-height: 19px; font-weight: 500; letter-spacing: 0;
@@ -180,7 +193,7 @@ html[data-shots] .row-agent[data-demo-hover] .msg-item.is-lead .row-actions {
 /* A fenced block is the code card's body: surface 1, hairline, radius 12, a 32 px header with the language and Copy. */
 .md [data-streamdown="code-block"] {
   margin-top: 8px; overflow: hidden;
-  background: var(--s1); box-shadow: var(--elev-card); border-radius: 12px;
+  background: var(--s1); box-shadow: var(--elev-card); border-radius: var(--r-card);
 }
 .md [data-streamdown="code-block-header"] {
   display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 4px 0 12px; box-shadow: 0 1px 0 var(--hair);
@@ -243,22 +256,22 @@ html[data-shots] .row-agent[data-demo-hover] .msg-item.is-lead .row-actions {
 .msg-quote:focus-visible { outline: 2px solid var(--v6-color-line-focus); outline-offset: 2px; border-radius: 4px; }
 
 /* ---------- Cards hang at the text indent, 8 under the text (6.6) ---------- */
-.card-wrap { position: relative; margin: 8px 0 0 15px; max-width: 560px; }
+.card-wrap { position: relative; margin: 10px 0 0 0; max-width: 560px; }
 .card-wrap.is-wordless { margin-top: 4px; }
-.card-wrap.is-owner { margin-left: 0; width: min(560px, 100%); }
+.card-wrap.is-owner { margin-left: 32px; width: min(560px, calc(100% - 32px)); }
 .card-wrap > .reaction-row { margin-left: 0; }
 
 /* ---------- Reactions (6.14) ---------- */
 .reaction-row { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.reaction-row.is-agent { margin-left: 15px; }
-.reaction-row.is-owner { justify-content: flex-end; }
+.reaction-row.is-agent { margin-left: 0; }
+.reaction-row.is-owner { justify-content: flex-start; margin-left: 32px; }
 .reaction-cap {
   display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border-radius: 6px;
   box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink-2);
   transition: background-color var(--dur-fast) var(--ease-out);
 }
 .reaction-cap .icon { margin-right: 1px; }
-.reaction-cap.is-mine { background: var(--s2); color: var(--ink-1); }
+.reaction-cap.is-mine { background: var(--accent-tint); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); color: var(--accent-text); }
 .reaction-cap:hover, .reaction-cap.is-open { background-image: linear-gradient(var(--hover), var(--hover)); }
 .reaction-cap:focus-visible { outline: 2px solid var(--v6-color-line-focus); outline-offset: 2px; }
 
@@ -296,19 +309,21 @@ html[data-shots] .row-agent[data-demo-hover] .msg-item.is-lead .row-actions {
 .reaction-cell:focus-visible { outline: 2px solid var(--v6-color-line-focus); outline-offset: -2px; }
 
 /* ---------- Day divider, unread line (6.5) ---------- */
-.day-divider { display: flex; justify-content: center; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.05px; color: var(--ink-3); }
+.day-divider { display: flex; align-items: center; gap: 14px; padding: 0 0 0 0; font-size: 11.5px; line-height: 14px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
+.day-divider::before, .day-divider::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
 .unread-divider {
   display: flex; align-items: center; gap: 10px;
   font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.05px; color: var(--ink-2); white-space: nowrap;
 }
-.unread-divider::before, .unread-divider::after { content: ""; flex: 1; height: 1px; background: var(--strong); }
+.unread-divider { color: var(--accent-text); }
+.unread-divider::before, .unread-divider::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--accent) 40%, transparent); }
 
 /* ---------- Read line under the owner's latest message (6.1 Read) ----------
    Scoped under the row host so the older read-line rules still in presence.css (loaded later) do not win. */
 .row-host .row.readline-row { display: flex; flex-direction: column; align-items: flex-end; margin-top: 0; position: relative; }
 .row-host .readline-row .read-line {
-  margin: 0; max-width: 440px; text-align: right; text-wrap: pretty;
-  font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 400; letter-spacing: 0.05px; color: var(--ink-3);
+  margin: 0; max-width: 520px; text-align: right; text-wrap: pretty;
+  font-family: var(--font-sans); font-size: 11.5px; line-height: 15px; font-weight: 400; letter-spacing: 0; color: var(--ink-4);
 }
 .row-host .readline-row .read-line-name {
   display: inline; min-height: 0; padding: 0; margin: 0; border-radius: 2px;
@@ -323,26 +338,27 @@ html[data-shots] .row-agent[data-demo-hover] .msg-item.is-lead .row-actions {
 
 /* ---------- Outcome lines (6.3): caption ink 3 at the text indent, the actor's dot first ---------- */
 .outcome-line {
-  display: flex; align-items: center; gap: 6px; margin: 0 0 0 15px;
-  font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3);
+  display: flex; align-items: center; gap: 6px; margin: 0 0 0 32px;
+  font-size: 11.5px; line-height: 14px; letter-spacing: 0; color: var(--ink-3);
 }
 .outcome-line .link-btn { font-size: 11px; line-height: 14px; margin-left: 4px; }
 .row-notice.is-error .outcome-line { color: var(--danger); }
 .row-notice.is-error .outcome-line .link-btn { color: var(--ink-1); }
 
 /* ---------- Ping row: the dot and the sentence, the fixed line as a quote, text buttons ---------- */
-.ping-prompt { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; line-height: 21px; letter-spacing: -0.08px; color: var(--ink-body); }
-.ping-prompt .dot { margin: 0 0.5px; }
+.ping-prompt { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 13.5px; line-height: 20px; letter-spacing: -0.011em; color: var(--ink-body); }
+.ping-prompt .dot { margin: 0; }
 .ping-quote {
-  margin: 6px 0 0 15px; padding: 1px 0 1px 10px; box-shadow: inset 2px 0 0 var(--strong);
+  margin: 6px 0 0 32px; padding: 1px 0 1px 10px; box-shadow: inset 2px 0 0 var(--strong);
   font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-2);
 }
-.ping-actions { display: flex; align-items: center; gap: 16px; margin: 8px 0 0 15px; }
+.ping-actions { display: flex; align-items: center; gap: 8px; margin: 8px 0 0 32px; }
 
 /* ---------- Roll call: one dot per asked agent, the tally, Compare ---------- */
-.rollcall-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin-left: 15px; }
+.rollcall-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin-left: 32px; }
 .rollcall-seats { display: flex; align-items: center; gap: 12px; }
-.rollcall-seat { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ink-2); }
+.rollcall-seat { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-2); }
+.rollcall-seat > .dot { --tile: 18px; --tile-font: 10px; border-radius: 5px; }
 .rollcall-seat.is-answered { color: var(--ink-1); }
 .rollcall-seat-btn { border-radius: 4px; }
 .rollcall-seat-btn:hover .rollcall-name { text-decoration: underline; text-underline-offset: 2px; }
@@ -357,9 +373,9 @@ html[data-shots] .row-agent[data-demo-hover] .msg-item.is-lead .row-actions {
 .state-title { margin: 0; font-size: 14px; line-height: 21px; font-weight: 600; letter-spacing: -0.1px; color: var(--ink-1); }
 .state-sub { margin: 4px 0 0; max-width: 400px; font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-3); }
 .empty-body > button { margin-top: 16px; }
-.skeleton-row { display: flex; flex-direction: column; gap: 8px; padding-left: 15px; }
+.skeleton-row { display: flex; flex-direction: column; gap: 8px; padding-left: 32px; }
 .skeleton-row + .skeleton-row { margin-top: 28px; }
-.skeleton-row .skeleton-head { width: 120px; margin-left: -15px; }
+.skeleton-row .skeleton-head { width: 120px; margin-left: -32px; }
 .skeleton-row .skeleton:nth-child(3) { width: 100%; }
 .skeleton-row .skeleton:nth-child(4) { width: 92%; }
 .skeleton-row .skeleton:nth-child(5) { width: 60%; }
@@ -382,58 +398,100 @@ html[data-shots] .row-agent[data-demo-hover] .msg-item.is-lead .row-actions {
   .row-actions { transform: none; }
 }
 
-/* ---------- Asides, blind asks, the basis and the verdict ---------- */
-/* An aside is hollow: the ground shows through, a 1 px ink-2 line edge, 6 px corners, a lock and the word. Never a bubble, never a status colour. */
+/* ---------- Asides, blind asks, the basis and the verdict (v7 cards) ---------- */
+/* An aside is hollow: the panel shows through, a 1 px line.2 edge, radius 12, a lock and the word. Never a fill, never a status colour. */
 .aside-note {
-  background: transparent; box-shadow: inset 0 0 0 1px var(--ink-2); border-radius: 6px; padding: 6px 12px 7px; color: var(--ink-1);
-  font-size: 14px; line-height: 21px; letter-spacing: -0.08px; overflow-wrap: anywhere;
+  position: relative;
+  background: transparent; box-shadow: inset 0 0 0 1px var(--strong); border-radius: 12px; padding: 8px 14px 9px 42px; color: var(--ink-1);
+  font-size: 13.5px; line-height: 20px; letter-spacing: -0.011em; overflow-wrap: anywhere;
+}
+.aside-note::before {
+  content: "Y";
+  content: "Y" / ""; position: absolute; left: 10px; top: 9px;
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px;
+  background: var(--v7-tile); box-shadow: inset 0 0 0 1px var(--strong);
+  font-size: 12px; line-height: 1; font-weight: 600; color: var(--v7-tile-ink);
 }
 .aside-note .msg-body { white-space: pre-wrap; }
 .aside-note.is-flash { background-image: linear-gradient(var(--selected), var(--selected)); }
-.aside-label { display: flex; align-items: center; gap: 6px; margin: 0 0 2px; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; font-weight: 600; color: var(--ink-2); }
+.aside-label { display: flex; align-items: center; gap: 6px; margin: 0 0 2px; font-size: 11.5px; line-height: 16px; letter-spacing: 0; font-weight: 500; color: var(--ink-3); }
 .aside-label .icon { flex: none; }
-.aside-line { margin: 4px 0 0; text-align: right; font-size: 11px; line-height: 14px; color: var(--ink-3); }
+.aside-line { margin: 4px 0 0; text-align: right; font-size: 11.5px; line-height: 14px; color: var(--ink-4); }
 .aside-note.is-queued, .aside-note.is-sending { opacity: 0.6; }
 .msg-quote.is-aside-quote .msg-quote-name { display: flex; align-items: center; gap: 4px; color: var(--ink-2); }
 .msg-quote.is-aside-quote .msg-quote-name .icon { flex: none; }
 
-/* In an answer's head: "sealed" with a lock, "Answer 1 of 2", "The basis" with a check. Words and a glyph, never a colour alone. */
-.answer-mark, .answer-basis { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; font-weight: 500; color: var(--ink-3); }
-.answer-basis { color: var(--ink-1); font-weight: 600; }
-.answer-actions, .answer-basis-line { display: flex; align-items: center; gap: 12px; margin: 4px 0 0; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+/* In an answer's head: "sealed" with a lock, "Answer 1 of 2"; "The basis" is an indigo pill with a check. */
+.answer-mark, .answer-basis { display: inline-flex; align-items: center; gap: 4px; margin-left: 2px; font-size: 11.5px; line-height: 14px; letter-spacing: 0; font-weight: 500; color: var(--ink-3); }
+.answer-basis { height: 20px; padding: 0 8px; border-radius: 999px; background: var(--accent-tint); color: var(--accent-text); font-weight: 500; }
+.answer-actions, .answer-basis-line { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+/* "Mark as the basis" and the other actions under an answer are small buttons, never bare text. */
+.answer-actions .link-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: var(--r-btn);
+  background: var(--s3); box-shadow: inset 0 0 0 1px var(--strong); color: var(--ink-1); font-size: 12.5px; font-weight: 500;
+}
+.answer-actions .link-btn:hover:not(:disabled) { background-image: linear-gradient(var(--hover), var(--hover)); }
 .link-btn.quiet { color: var(--ink-2); }
 
 /* "Open to the room since 9:52": a hairline and a caption. */
-.opened-divider { display: flex; align-items: center; gap: 12px; margin: 14px 0 10px 15px; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; color: var(--ink-3); }
+.opened-divider { display: flex; align-items: center; gap: 12px; margin: 14px 0 10px 32px; font-size: 11.5px; line-height: 14px; letter-spacing: 0; color: var(--ink-3); }
 .opened-divider::before { content: ""; flex: none; width: 24px; height: 1px; background: var(--strong); }
 .opened-divider::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
 
-/* The blind roll-call and the verdict card: flat on the ground, the ink-2 line. Agent words are never inside a filled card. */
+/* The blind roll-call and the verdict card (v7 card): bg.2, radius 12, a hairline, a 36 px header, one 40 px row per agent. */
 .blind-card, .verdict-card {
-  display: flex; flex-direction: column; gap: 8px; margin: 8px 0 8px 15px; padding: 10px 12px 12px; max-width: 560px; background: transparent;
-  box-shadow: inset 0 0 0 1px var(--hair); border-radius: 8px; font-size: 13px; line-height: 19px; letter-spacing: -0.05px; color: var(--ink-2);
+  display: flex; flex-direction: column; gap: 0; margin: 8px 0 8px 32px; padding: 0; max-width: 560px; overflow: hidden;
+  background: var(--s1); box-shadow: var(--elev-card); border-radius: var(--r-card);
+  font-size: 13px; line-height: 19px; letter-spacing: -0.006em; color: var(--ink-2);
 }
-.blind-head, .verdict-head { display: flex; align-items: center; gap: 8px; color: var(--ink-1); }
-.blind-square { width: 7px; height: 7px; box-shadow: inset 0 0 0 1px var(--ink-2); border-radius: 1px; }
-.blind-title, .verdict-head b { font-weight: 600; }
+.blind-head, .verdict-head { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; color: var(--ink-1); box-shadow: inset 0 -1px 0 var(--hair); }
+/* The header's lock: a 14 px Lucide lock drawn as a mask in ink 3, in place of the old square. */
+.blind-square {
+  width: 14px; height: 14px; box-shadow: none; border-radius: 0; background: var(--ink-3);
+  -webkit-mask: var(--icon-lock) center / 14px 14px no-repeat; mask: var(--icon-lock) center / 14px 14px no-repeat;
+}
+.blind-card, .verdict-card, .rollcall-quiet {
+  --icon-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E");
+  --icon-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+}
+.blind-title, .verdict-head b { font-size: 13px; font-weight: 600; }
 .blind-tally, .verdict-by { margin-left: auto; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.blind-seats { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.blind-seat { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 24px; color: var(--ink-2); }
-.blind-seat-name { font-weight: 600; color: var(--ink-1); }
+.blind-seats { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
+.blind-seat { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; min-height: 40px; padding: 4px 14px; color: var(--ink-2); }
+.blind-seat + .blind-seat { box-shadow: inset 0 1px 0 var(--hair); }
+.blind-seat > .dot { --tile: 20px; --tile-font: 11px; border-radius: 6px; }
+.blind-seat-name { font-weight: 500; color: var(--ink-1); }
 .blind-seat.is-absent .blind-seat-name, .blind-seat.is-out .blind-seat-name { color: var(--ink-2); }
-.blind-seat-words { font-size: 12px; color: var(--ink-3); }
+.blind-seat-words { margin-left: auto; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+/* An answer that is in: the time, then a green circle-check. */
+.blind-seat:is(.is-in, .is-answered) .blind-seat-words::after {
+  content: ""; display: inline-block; width: 15px; height: 15px; margin-left: 7px; vertical-align: -3px; background: var(--ok);
+  -webkit-mask: var(--icon-check) center / 15px 15px no-repeat; mask: var(--icon-check) center / 15px 15px no-repeat;
+}
+.blind-seat .blind-ping {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--r-btn);
+  background: var(--s3); box-shadow: inset 0 0 0 1px var(--strong); color: var(--ink-1); font-size: 12.5px; font-weight: 500;
+}
+.blind-seat .blind-ping:hover:not(:disabled) { background-image: linear-gradient(var(--hover), var(--hover)); }
+.blind-seat .blind-paste { height: 26px; padding: 0 4px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
 .seat-dash { color: var(--ink-3); }
-.blind-seal, .blind-open { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.blind-seal, .blind-open { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 10px 14px; font-size: 12px; line-height: 16px; color: var(--ink-3); box-shadow: inset 0 1px 0 var(--hair); }
 .blind-open { color: var(--ink-2); }
-.blind-close { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-.blind-close-note { font-size: 12px; line-height: 16px; color: var(--ink-3); }
-.blind-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.blind-close { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 10px 14px 12px; box-shadow: inset 0 1px 0 var(--hair); }
+.blind-close-note { flex: 1 1 220px; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.blind-close .btn-well { order: 2; }
+.blind-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 0 14px 12px; }
+.blind-card .rollcall-offline { padding: 0 14px 10px; }
 .verdict-ask { display: flex; flex-direction: column; gap: 4px; }
 .verdict-wait, .verdict-missing, .verdict-credit, .verdict-absent { margin: 0; font-size: 12px; line-height: 16px; color: var(--ink-3); }
 .verdict-refusal { margin: 0; font-size: 12px; line-height: 16px; color: var(--ink-1); }
-.verdict-label { margin: 6px 0 0; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; font-weight: 600; color: var(--ink-2); }
-.verdict-positions { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
-.verdict-position { display: grid; grid-template-columns: 16px auto 1fr; align-items: baseline; gap: 2px 8px; }
+.verdict-label { margin: 6px 0 0; font-size: 12px; line-height: 16px; letter-spacing: 0; font-weight: 600; color: var(--ink-3); }
+.verdict-card > :not(.verdict-head) { padding-left: 14px; padding-right: 14px; }
+.verdict-card > :last-child { padding-bottom: 12px; }
+.verdict-card > .verdict-head + * { padding-top: 10px; }
+.verdict-positions { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.verdict-position { display: grid; grid-template-columns: 18px auto 1fr; align-items: baseline; gap: 2px 8px; }
 .verdict-n { color: var(--ink-3); font-size: 12px; }
 .verdict-position .answer-basis { margin-left: 0; }
 .verdict-flat { color: var(--ink-1); font-size: 13px; line-height: 19px; overflow-wrap: anywhere; white-space: pre-wrap; }
@@ -443,8 +501,19 @@ html[data-shots] .row-agent[data-demo-hover] .msg-item.is-lead .row-actions {
 .verdict-actions { margin-top: 4px; }
 .blind-answer-mark { background: transparent; }
 
-/* QUIET: "Instinct hasn't answered in 18 min." One line in ink 2, no alarm colour, its text buttons after it. */
-.rollcall-quiet { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0 15px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
-.blind-card .rollcall-quiet { margin: 2px 0 0; }
+/* QUIET: "Instinct hasn't answered in 18 min." In the blind card it is the warm footer: a clock, the sentence in ink 2, then
+   the close button on the same band. The words stay grey; only the clock and the band carry the amber. */
+.rollcall-quiet { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0 32px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.blind-card .rollcall-quiet {
+  position: relative; margin: 0; padding: 11px 14px 4px 40px;
+  background: var(--v7-warn-band); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--warning) 22%, transparent);
+  font-size: 12.5px; line-height: 17px; color: var(--ink-2);
+}
+.blind-card .rollcall-quiet::before {
+  content: ""; position: absolute; left: 14px; top: 12px; width: 16px; height: 16px; background: var(--warning);
+  -webkit-mask: var(--icon-clock) center / 16px 16px no-repeat; mask: var(--icon-clock) center / 16px 16px no-repeat;
+}
+.blind-card .rollcall-quiet-line { color: var(--ink-1); font-weight: 500; }
+.blind-card .rollcall-quiet + .blind-close { background: var(--v7-warn-band); box-shadow: none; padding: 6px 14px 12px 40px; }
 .rollcall-quiet-actions { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; }
-.rollcall-closed { font-size: 11px; line-height: 14px; color: var(--ink-3); }
+.rollcall-closed { font-size: 11.5px; line-height: 14px; color: var(--ink-3); }

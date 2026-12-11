@@ -1,5 +1,5 @@
 // Ownership: Safe minimal markdown → RN Text renderer (web prose, owner text, and the native fallback), set in v6 type
-//: Inter `body` in `ink.body` for agents, 600 in ink 1 for bold and mentions (never colour, never italic),
+// (v7): Inter `body` in `ink.body` for agents, 600 in ink 1 for bold; a mention is indigo on an indigo tint, never italic,
 // JetBrains Mono for inline code on surface 2 with a hairline and radius 6, links in ink 1 with a 1 px ink 3 underline.
 // Handles paragraphs, headings, lists, quotes, **bold**, *italic*, `code`, inert mention links and confirm-gated links.
 import { serif } from "../report/serif";
@@ -76,7 +76,7 @@ function Inline({ text, onLink, onOwner }: { text: string; onLink: (url: string)
           key={k}
           accessibilityRole={mention ? "text" : "link"}
           onPress={mention ? undefined : () => onLink(url)}
-          style={mention ? { fontFamily: fontFamily("sans", 600), color: t.c.ink1 } : { color: t.c.ink1, textDecorationLine: "underline", textDecorationColor: t.c.ink3, ...LINK_UNDERLINE }}
+          style={mention ? { fontFamily: fontFamily("sans", 500), color: t.c.accent, backgroundColor: t.c.accentTint, borderRadius: 4, paddingHorizontal: 3 } : { color: t.c.ink1, textDecorationLine: "underline", textDecorationColor: t.c.ink3, ...LINK_UNDERLINE }}
         >
           {label}
         </Text>,

@@ -18,13 +18,13 @@ import { openPing } from "../../lib/ping";
 import { describePendingAction, humanToolAction, toolCallSentence, toolCardView, type PendingCardModel } from "../../room/pendingActions";
 import { possessive } from "../../room/usePasteReply";
 import { useTheme } from "../../theme/ThemeProvider";
-import { hueFor, radius, space } from "../../theme/theme";
+import { radius, space } from "../../theme/theme";
 import { Icon } from "../icons/Icon";
 import { Button, TextButton } from "../ui/Buttons";
 import { Card, CardDetails, Hairline } from "../ui/Card";
-import { Dot } from "../ui/Dot";
 import { Txt } from "../ui/Txt";
 import { useUi } from "../ui/UiProvider";
+import { Avatar } from "../ui/Avatar";
 
 /** Messages opens only for a tap that was answered this quickly; a slower approval never opens it on its own. */
 export const OPEN_MESSAGES_WITHIN_MS = 5000;
@@ -257,7 +257,7 @@ export function ToolRequestCard({ action: live }: { action: PendingActionView })
     <View style={{ marginTop: space.messageGap, opacity: busy ? 0.6 : 1 }}>
       {/* Duet's request is its message: the header (dot, name, time), then the card hung at the text indent (6.2). */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, height: 20, marginBottom: space.textToCard }}>
-        <Dot color={hueFor(t, action.proposedBy)} />
+        <Avatar handle={action.proposedBy} px={18} />
         <Txt variant="labelStrong">{proposer}</Txt>
         <Txt variant="caption" tone="ink3" tabularNums>
           {formatShortTime(action.createdAt)}
@@ -366,7 +366,7 @@ function SuggestionCard({ action, onSeed }: { action: PendingActionView; onSeed:
   return (
     <View style={{ marginTop: space.messageGap, gap: 6, opacity: busy ? 0.6 : 1 }} accessibilityLabel={`${copy.prompt}${copy.quote ? ` ${copy.quote}` : ""}`}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        {action.proposedBy === "owner" ? null : <Dot color={hueFor(t, action.proposedBy)} />}
+        {action.proposedBy === "owner" ? null : <Avatar handle={action.proposedBy} px={18} />}
         <Txt variant="callout" tone="ink2" style={{ flex: 1 }}>
           {copy.prompt}
         </Txt>

@@ -1,5 +1,5 @@
 // Ownership: the title-only hero a document opens under: the author's dot and name, the kind and place, the title in the
-// display face; a table adds Parley's own row and column count as chips (Inter). The hero is dark in both themes and holds nothing loaded.
+// display face; a table adds Parley's own row and column count as chips (Inter). The hero follows the theme (v7) and holds nothing loaded.
 import { PARTICIPANT_DEFAULTS } from "@parley/core";
 import { ReportHero } from "./ReportView";
 import type { BandFigure } from "./FigureBand";

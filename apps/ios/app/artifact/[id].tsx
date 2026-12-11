@@ -10,7 +10,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Platform, ScrollView, Share, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "../../src/components/icons/Icon";
-import { Dot } from "../../src/components/ui/Dot";
 import { Bar } from "../../src/components/ui/Bar";
 import { IconButton } from "../../src/components/ui/Buttons";
 import { CodeBlock } from "../../src/components/markdown/CodeBlock";
@@ -37,12 +36,13 @@ import { formatClock } from "../../src/lib/format";
 import { draftLabel, fileFooter, footerLabel, isFileKind, isRenderedKind, needsTextContent, parseBlocks, parseCsv, unsupportedKindCopy } from "../../src/room/artifactPreview";
 import { FileViewer } from "../../src/components/viewer/FileViewer";
 import { useTheme } from "../../src/theme/ThemeProvider";
-import { hueFor, radius } from "../../src/theme/theme";
+import { radius } from "../../src/theme/theme";
 import { useRouter } from "expo-router";
 import { Enter } from "../../src/components/ui/Enter";
 import { SuggestionBanner, SuggestionDock, SuggestionList, useSuggestionReview, WrittenNotice, type Written } from "../../src/components/suggest/Suggestions";
 import { useMarkOpened, useOpenSuggestions, useSuggestBackend } from "../../src/data/suggest/SuggestContext";
 import { invalidateShelf } from "../../src/data/placesData";
+import { Avatar } from "../../src/components/ui/Avatar";
 export { RouteError as ErrorBoundary } from "../../src/components/RoomBoundary";
 
 export default function ArtifactRoute() {
@@ -360,7 +360,7 @@ function ArtifactViewer() {
   const header = (
     <View>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 6, minHeight: 20 }}>
-        <Dot color={hueFor(t, a.author)} px={6} />
+        <Avatar handle={a.author} px={16} />
         <Txt variant="label" weight={500} tone="ink2">
           {a.resultCardOf ? "Parley" : a.author === "owner" ? "You" : vm.authorLabel}
         </Txt>

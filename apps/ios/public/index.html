@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- Ownership: Web root HTML for Parley's web build (Expo "single" output uses this template; +html.tsx is static/server only).
      Manifest, icons, iOS Home Screen tags, viewport-fit=cover and the light / dark browser chrome colours (design/tokens-v6.json
-     v6.color.*.ground: light #F6F6F7, dark #0B0B0D). Safe-area insets are read by react-native-safe-area-context
+     v7 "Graphite+" ground: light #FFFFFF, dark #0F1011, src/theme/v7.ts). Safe-area insets are read by react-native-safe-area-context
      (env(safe-area-inset-*)), so the page adds no padding of its own. No service worker in v1 (the app needs the network). -->
 <html lang="%LANG_ISO_CODE%">
   <head>
@@ -17,22 +17,22 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Parley" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="theme-color" content="#F6F6F7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F1011" media="(prefers-color-scheme: dark)" />
     <meta name="format-detection" content="telephone=no" />
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       html,
       body {
         height: 100%;
-        background: #f6f6f7;
+        background: #ffffff;
         overscroll-behavior: none;
         -webkit-text-size-adjust: 100%;
       }
       @media (prefers-color-scheme: dark) {
         html,
         body {
-          background: #0b0b0d;
+          background: #0f1011;
         }
       }
       body {
@@ -40,6 +40,8 @@
         /* v6 3.1: Inter, never a serif; the system sans only while Inter is loading (the app holds its first frame for it). */
         font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
         font-optical-sizing: none;
+        /* v7: Inter with Linear's alternates (open digits, single-storey a off) wherever the face carries them. */
+        font-feature-settings: "cv01", "ss03", "calt";
         -webkit-font-smoothing: antialiased;
       }
       /* No browser button or field chrome anywhere (v6 5.1, 5.2): every control draws its own look. */

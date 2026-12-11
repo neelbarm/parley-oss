@@ -4,19 +4,20 @@
 // rule and whatever Parley adds under it (`after`, the board card). Accept is bound to `text`, so both views count: both are drawn from it.
 import { inspectUntrustedText, presentReport, TASK_COPY, taskFill, type Report, type RBlock, type Section } from "@parley/core";
 import { useCallback, useMemo, useRef, useState } from "react";
-import { ScrollView, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
+import { Platform, ScrollView, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
+import { withAlpha } from "../ui/Dot";
 import { useTheme } from "../../theme/ThemeProvider";
-import { hueFor, radius } from "../../theme/theme";
+import { radius } from "../../theme/theme";
 import { CodeLines } from "../markdown/CodeBlock";
 import { PressableScale } from "../ui/PressableScale";
-import { Dot } from "../ui/Dot";
 import { Txt } from "../ui/Txt";
 import { Table } from "../viewer/Blocks";
 import { Hero, type HeroModel } from "./Hero";
 import { Ledger } from "./Ledger";
 import { Points } from "./Points";
 import { SpanText } from "./Spans";
-import { serif, tooBigToArrange } from "./serif";
+import { tooBigToArrange } from "./serif";
+import { Avatar } from "../ui/Avatar";
 
 export type Credited = { handle: string; name: string };
 
@@ -37,13 +38,12 @@ function paraCount(section: Section): string | null {
 }
 
 function SectionSub({ section }: { section: Section }) {
-  const t = useTheme();
   const h = section.heading!;
   const count = paraCount(section);
   const credit = h.credit ? /^from\s+(.+)$/i.exec(h.credit.words) : null;
   if (!h.unit && !count && !h.credit) return null;
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 2, flexWrap: "wrap" }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
       {h.unit ? <Txt variant="label" tone="ink3">{h.unit}</Txt> : null}
       {h.unit && count ? <Txt variant="label" tone="ink4">·</Txt> : null}
       {count ? <Txt variant="label" tone="ink3">{count}</Txt> : null}
@@ -51,7 +51,7 @@ function SectionSub({ section }: { section: Section }) {
       {h.credit ? (
         <View testID="credit" accessible accessibilityLabel={h.credit.words} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
           <Txt variant="label" tone="ink3" importantForAccessibility="no">{credit ? "from" : h.credit.words}</Txt>
-          <Dot color={hueFor(t, h.credit.handle)} px={6} />
+          <Avatar handle={h.credit.handle} px={16} />
           {credit ? <Txt variant="label" weight={500} tone="ink2" importantForAccessibility="no">{credit[1]}</Txt> : null}
         </View>
       ) : null}
@@ -96,14 +96,15 @@ export function ReportBody({ report, onSectionLayout }: { report: Report; onSect
   return (
     <>
       {report.sections.map((s, i) => (
-        <View key={i} testID={s.heading ? "report-section" : undefined} onLayout={onSectionLayout ? (e: LayoutChangeEvent) => onSectionLayout(i, e.nativeEvent.layout.y) : undefined} style={{ marginTop: s.heading ? 26 : i === 0 ? 20 : 10, gap: 10 }}>
+        <View key={i} testID={s.heading ? "report-section" : undefined} onLayout={onSectionLayout ? (e: LayoutChangeEvent) => onSectionLayout(i, e.nativeEvent.layout.y) : undefined} style={{ marginTop: s.heading ? 24 : i === 0 ? 18 : 10, gap: 8 }}>
           {s.heading ? (
-            <View>
-              <Txt accessibilityRole="header" style={[serif(28, 32, -0.4), { color: ink1 }]}>{s.heading.text}</Txt>
+            // v7: the section's name as a small sans label, its unit, count and credit beside it; the serif is the title's and the points'.
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+              <Txt accessibilityRole="header" variant="labelStrong" style={{ color: ink1, fontSize: 14 }}>{s.heading.text}</Txt>
               <SectionSub section={s} />
             </View>
           ) : null}
-          <View style={{ gap: 10, marginTop: s.heading ? 4 : 0 }}>
+          <View style={{ gap: 10, marginTop: s.heading ? 2 : 0 }}>
             {s.blocks.map((b, j) => (
               <Block key={j} b={b} />
             ))}
@@ -157,6 +158,8 @@ export function ReportView({ text, credited, lead, meta, fallbackTitle, after, c
   const bodyY = useRef(0);
   const ys = useRef<Record<number, number>>({});
   const afterY = useRef(0);
+  /** The sticky tab header's height, measured (one row, two rows, or none when the page is plain). */
+  const headerH = useRef(0);
   const heads = report.sections.map((s, i) => ({ s, i })).filter((x) => x.s.heading);
   const chips = [...heads.map((h) => ({ key: `s${h.i}`, label: h.s.heading!.text, at: () => bodyY.current + (ys.current[h.i] ?? 0) })), ...(after ? [{ key: "board", label: TASK_COPY.present.fromBoard, at: () => bodyY.current + afterY.current, board: true }] : [])];
   const showChips = heads.length >= 2 && !written;
@@ -171,7 +174,7 @@ export function ReportView({ text, credited, lead, meta, fallbackTitle, after, c
 
   const onScroll = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-      const y = e.nativeEvent.contentOffset.y + 70;
+      const y = e.nativeEvent.contentOffset.y + headerH.current + 20; // under the sticky header (measured) and a little air
       let at = 0;
       chips.forEach((c, i) => {
         if (c.at() <= y) at = i;
@@ -182,40 +185,72 @@ export function ReportView({ text, credited, lead, meta, fallbackTitle, after, c
   );
 
   const arranged = !report.plain && !heavy;
+  // v7: two rows held at the top as one sticky header. The tab row is the view toggle,
+  // Arranged | As written (the one toggle as before: a press switches to the other view, its label names that view), the current one
+  // ruled 2 px. Under it, while arranged, the section jumps and From the board as a chip row that scrolls sideways (16 px sides, a fade
+  // at the right edge), the section in view in the active pill. Same controls, labels and test IDs.
+  const strip = showChips || arranged;
+  if (!strip) headerH.current = 0;
+  const viewTab = (on: boolean) => ({ height: 44, paddingHorizontal: 10, justifyContent: "center" as const, borderBottomWidth: 2, borderBottomColor: on ? t.c.ink1 : "transparent" });
   return (
-    <ScrollView ref={ref as never} testID={testID} stickyHeaderIndices={showChips ? [1] : []} onScroll={onScroll} scrollEventThrottle={32} style={{ flex: 1, backgroundColor: t.c.ground }} contentContainerStyle={{ paddingBottom: contentBottom }}>
+    <ScrollView ref={ref as never} testID={testID} stickyHeaderIndices={strip ? [1] : []} onScroll={onScroll} scrollEventThrottle={32} style={{ flex: 1, backgroundColor: t.c.ground }} contentContainerStyle={{ paddingBottom: contentBottom }}>
       <Hero hero={hero} />
-      {showChips ? (
-        <View testID="section-chips" style={{ height: 44, backgroundColor: t.c.ground, borderBottomWidth: 1, borderBottomColor: t.c.hairline }}>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ alignItems: "center", gap: 2, paddingHorizontal: 14, height: 44 }}>
-            {chips.map((c, i) => (
-              <PressableScale
-                key={c.key}
-                accessibilityRole="button"
-                accessibilityLabel={`Go to ${c.label}`}
-                accessibilityState={{ selected: i === current }}
-                onPress={() => ref.current?.scrollTo({ y: Math.max(0, c.at() - 46), animated: true })}
-                visualSize={{ height: 30 }}
-                style={{ height: 30, paddingHorizontal: 10, borderRadius: radius.small, flexDirection: "row", alignItems: "center", gap: 6, ...(i === current ? { backgroundColor: t.c.s2, borderWidth: 1, borderColor: t.c.hairline } : null) }}
-              >
-                {"board" in c ? <ParleySquare /> : null}
-                <Txt variant="label" tone={i === current ? "ink1" : "ink2"} numberOfLines={1}>{c.label}</Txt>
-              </PressableScale>
-            ))}
-          </ScrollView>
+      {strip ? (
+        <View testID="reader-tabs" onLayout={(e: LayoutChangeEvent) => { headerH.current = e.nativeEvent.layout.height; }} style={{ backgroundColor: t.c.ground, borderBottomWidth: 1, borderBottomColor: t.c.hairline }}>
+          {arranged ? (
+            <View style={{ height: 45, flexDirection: "row", alignItems: "stretch", paddingHorizontal: 6, borderBottomWidth: showChips ? 1 : 0, borderBottomColor: t.c.hairline }}>
+              {/* Two tabs: the current one is a plain selected tab (no handler, so a tap on it changes nothing); the other is the
+                  toggle, with the test ID and label the one toggle always had. */}
+              {([false, true] as const).map((view) => {
+                const on = view === written;
+                const label = view ? TASK_COPY.present.asWritten : TASK_COPY.present.arrangedView;
+                const inner = <Txt variant="label" weight={on ? 600 : 500} tone={on ? "ink1" : "ink3"} numberOfLines={1}>{label}</Txt>;
+                return on ? (
+                  <View key={label} testID="view-tab-current" accessible accessibilityRole="tab" accessibilityLabel={label} accessibilityState={{ selected: true }} style={viewTab(true)}>
+                    {inner}
+                  </View>
+                ) : (
+                  <PressableScale key={label} accessibilityRole="button" testID="as-written-toggle" accessibilityLabel={label} onPress={() => setWritten((w) => !w)} minHit={44} visualSize={{ height: 44 }} style={viewTab(false)}>
+                    {inner}
+                  </PressableScale>
+                );
+              })}
+            </View>
+          ) : null}
+          {showChips ? (
+            <View testID="section-chips" style={{ height: 44 }}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flex: 1 }} contentContainerStyle={{ alignItems: "center", gap: 6, paddingHorizontal: 16 }}>
+                {chips.map((c, i) => (
+                  <PressableScale
+                    key={c.key}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Go to ${c.label}`}
+                    accessibilityState={{ selected: i === current }}
+                    onPress={() => ref.current?.scrollTo({ y: Math.max(0, c.at() - headerH.current - 2), animated: true })}
+                    visualSize={{ height: 28 }}
+                    style={{ height: 28, paddingHorizontal: 10, borderRadius: radius.chip, flexDirection: "row", alignItems: "center", gap: 6, borderWidth: 1, borderColor: i === current ? "transparent" : t.c.line2, backgroundColor: i === current ? t.c.accentTint : "transparent" }}
+                  >
+                    {"board" in c ? <ParleySquare /> : null}
+                    <Txt variant="label" color={i === current ? t.c.accent : t.c.ink2} numberOfLines={1}>{c.label}</Txt>
+                  </PressableScale>
+                ))}
+              </ScrollView>
+              {Platform.OS === "web" ? (
+                // The right-edge fade says the row scrolls (decoration; the chips stay whole under it).
+                <View pointerEvents="none" style={{ position: "absolute", top: 0, right: 0, bottom: 0, width: 28, ...({ backgroundImage: `linear-gradient(90deg, ${withAlpha(t.c.ground, 0)}, ${t.c.ground})` } as object) }} />
+              ) : null}
+            </View>
+          ) : null}
         </View>
       ) : (
         <View />
       )}
       {arranged ? (
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginHorizontal: 20, marginTop: 14 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginHorizontal: 16, marginTop: 14 }}>
           <Txt variant="caption" tone="ink3" style={{ flex: 1 }}>{taskFill(TASK_COPY.present.arranged, { name: lead.name })}</Txt>
-          <PressableScale accessibilityRole="button" testID="as-written-toggle" accessibilityLabel={written ? TASK_COPY.present.arrangedView : TASK_COPY.present.asWritten} onPress={() => setWritten((w) => !w)} minHit={44} visualSize={{ height: 20 }}>
-            <Txt variant="label" tone="ink2" style={{ textDecorationLine: "underline", textDecorationColor: t.c.line2 }}>{written ? TASK_COPY.present.arrangedView : TASK_COPY.present.asWritten}</Txt>
-          </PressableScale>
         </View>
       ) : null}
-      <View testID="report-body" onLayout={(e) => (bodyY.current = e.nativeEvent.layout.y)} style={{ paddingHorizontal: 20, paddingBottom: 28 }}>
+      <View testID="report-body" onLayout={(e) => (bodyY.current = e.nativeEvent.layout.y)} style={{ paddingHorizontal: 16, paddingBottom: 28 }}>
         {written ? (
           <Txt variant="read" tone="body" selectable testID="as-written-text" style={{ marginTop: 20 }}>{inspectUntrustedText(text).displayPlainText}</Txt>
         ) : (

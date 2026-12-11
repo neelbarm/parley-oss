@@ -5,10 +5,9 @@
 import type { AgentHandle, SuggestionChip } from "@parley/core";
 import { View } from "react-native";
 import { useTheme } from "../../theme/ThemeProvider";
-import { hueFor } from "../../theme/theme";
-import { Dot } from "../ui/Dot";
 import { Enter } from "../ui/Enter";
 import { IconButton, TextButton } from "../ui/Buttons";
+import { Avatar } from "../ui/Avatar";
 
 /** Who is suggesting: the agent a ping is for, otherwise Host. */
 export function suggesterOf(chip: SuggestionChip): AgentHandle | "host" {
@@ -24,7 +23,7 @@ export function Suggestion({ chip, onPress, onDismiss, dimmed }: Props) {
   return (
     <Enter kind="rise" exit key={chip.id} style={{ flexDirection: "row", alignSelf: "flex-start", alignItems: "center", height: 32, borderRadius: 16, borderWidth: 1, borderColor: t.c.line2, paddingLeft: 10, maxWidth: "100%" }}>
       <View testID="suggestion-content" style={{ flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1, opacity: dimmed ? 0.45 : 1 }}>
-        <Dot color={hueFor(t, who)} />
+        <Avatar handle={who} px={18} />
         <TextButton quiet label={chip.label} accessibilityLabel={chip.label} onPress={() => onPress(chip)} />
       </View>
       <View style={{ opacity: dimmed ? 0.45 : 1 }}>
