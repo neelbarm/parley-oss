@@ -117,3 +117,18 @@ targetRules = ["generic-api-key"]
 paths = [
   '''(^|/)apps/mac/src-tauri/src/runner\.rs$''',
 ]
+
+[[allowlists]]
+description = "the same made-up session token (tok_0123456789abcdef) in the b12 live-room test"
+targetRules = ["generic-api-key"]
+paths = [
+  '''(^|/)apps/ios/src/__tests__/b12Live\.test\.tsx$''',
+]
+
+[[allowlists]]
+description = "RFC 8291 section 5 example values (auth secret BTBZMqHH6r4Tts7J_aSIgg and its keys): the published Web Push test vector, not a credential"
+targetRules = ["generic-api-key"]
+paths = [
+  '''(^|/)convex/pushCrypto\.test\.ts$''',
+  '''(^|/)packages/core/src/__tests__/alerts\.test\.ts$''',
+]
