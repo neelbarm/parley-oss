@@ -38,14 +38,14 @@
     "push:vapid": "node scripts/push-vapid.mjs"
   },
   "devDependencies": {
-    "@types/node": "24.19.4",
-    "convex": "1.51.1",
+    "@types/node": "24.19.5",
+    "convex": "1.51.2",
     "convex-test": "0.0.76",
-    "typescript": "7.0.2",
+    "typescript": "6.0.3",
     "vitest": "5.1.2"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.17.0",
+    "@anthropic-ai/sdk": "1.20.0",
     "@parley/core": "workspace:*",
     "zod": "4.6.7"
   }
